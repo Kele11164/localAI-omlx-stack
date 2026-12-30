@@ -26,3 +26,6 @@ __pycache__/
 
 # unrelated nested repository created outside this project
 artex/
+
+# matplotlib cache
+.mplconfig/
