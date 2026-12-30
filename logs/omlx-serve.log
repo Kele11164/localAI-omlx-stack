@@ -2181,3 +2181,8 @@ INFO:     Application startup complete.
 2026-12-30 07:04:51,469 - omlx.server - INFO - Chat completion: model=Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX, 249 tokens in 6.58s (67.2 tok/s), prompt: 25723, finish_reason=stop, max_tokens=32768, request_max_tokens=32768, stream_model_ttft=2.87s, stream_visible_ttft=2.87s
 2026-12-30 07:04:51,475 - httpx - INFO - HTTP Request: GET http://127.0.0.1:58135/status "HTTP/1.1 200 OK"
 2026-12-30 07:04:52,219 - httpx - INFO - HTTP Request: GET http://127.0.0.1:58135/status "HTTP/1.1 200 OK"
+2026-12-30 07:04:57,229 - httpx - INFO - HTTP Request: GET http://127.0.0.1:58135/status "HTTP/1.1 200 OK"
+2026-12-30 07:05:02,009 - httpx - INFO - HTTP Request: POST http://127.0.0.1:58135/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:05:02,238 - httpx - INFO - HTTP Request: GET http://127.0.0.1:58135/status "HTTP/1.1 200 OK"
+2026-12-30 07:05:04,268 - omlx.server - INFO - Chat completion: model=Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX, 170 tokens in 2.29s (80.9 tok/s), prompt: 25979, finish_reason=stop, max_tokens=32768, request_max_tokens=32768, stream_model_ttft=0.19s, stream_visible_ttft=0.19s
+2026-12-30 07:05:04,275 - httpx - INFO - HTTP Request: GET http://127.0.0.1:58135/status "HTTP/1.1 200 OK"
