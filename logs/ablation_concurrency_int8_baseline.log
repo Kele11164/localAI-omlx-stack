@@ -1,0 +1,6 @@
+conc= 1 wall=  0.11s ok=1/1 out_tokens=27 aggregate=  246.5 tok/s per_req_median= 0.11s p95= 0.11s max= 0.11s
+conc= 4 wall=  0.31s ok=4/4 out_tokens=114 aggregate=  371.3 tok/s per_req_median= 0.22s p95= 0.22s max= 0.30s
+conc= 8 wall=  0.49s ok=8/8 out_tokens=230 aggregate=  468.9 tok/s per_req_median= 0.37s p95= 0.49s max= 0.49s
+conc=16 wall=  0.94s ok=16/16 out_tokens=488 aggregate=  521.9 tok/s per_req_median= 0.56s p95= 0.92s max= 0.93s
+conc=32 wall=  1.90s ok=32/32 out_tokens=1016 aggregate=  535.4 tok/s per_req_median= 1.18s p95= 1.87s max= 1.89s
+conc=64 wall=  2.98s ok=64/64 out_tokens=2072 aggregate=  696.4 tok/s per_req_median= 1.86s p95= 2.79s max= 2.94s
