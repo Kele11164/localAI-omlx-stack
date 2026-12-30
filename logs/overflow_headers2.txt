@@ -1,0 +1,12 @@
+HTTP/1.1 100 Continue
+
+HTTP/1.1 200 OK
+date: Wed, 30 Dec 2026 14:26:32 GMT
+server: uvicorn
+x-omlx-model: Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX
+x-omlx-queue-ms: 0
+cache-control: no-store
+x-omlx-context-guard: trimmed-2767-messages
+content-length: 732
+content-type: application/json
+

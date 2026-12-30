@@ -1,0 +1,25 @@
+# Local model weights & runtimes (restore from public sources; see MODELS.md)
+models/
+apps/
+.venv/
+.uv/
+.tools/
+.hfhome/
+.splashhome/
+omlx-base/
+install/
+.dsh-test/
+
+# Secrets & volatile runtime state
+logs/admin.cookie
+logs/*.pid
+logs/*.done
+logs/*.exit
+*.key
+.env
+.credentials*
+
+# Python / macOS noise
+__pycache__/
+*.pyc
+.DS_Store

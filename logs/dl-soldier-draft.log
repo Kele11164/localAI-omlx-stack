@@ -1,0 +1,3 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Error while downloading from https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2/resolve/c57d1bbcaafd9d1f76926faeec721d46328d4272/model.safetensors: peer closed connection without sending complete message body (received 651525491 bytes, expected 790326328)
+Trying to resume download...

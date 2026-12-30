@@ -1,0 +1,134 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+- id: ui-settings-account
+  name: "@deepseek-ai/dsh-client-ui-settings-account"
+  config:
+    version: 1
+    step: done
+    purpose: development
+    process: detailed
+    completion: completed
+    usage: detailed
+    developerTools: true
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    transcriptView: detailed
+    performanceUsage: detailed
+- id: ui-settings
+  name: "@deepseek-ai/dsh-client-ui-settings"
+  config:
+    enabled: true
+- id: ui-cua
+  name: "@deepseek-ai/dsh-cua"
+  config:
+    blockSystemInput: false
+
+# ===== oMLX Local AI: brain (Muse-Glimmer 1.5 QAD-INT4) + soldier (Qwen4-35B-A3B) =====
+# Both routes go through the fair gateway on :8010, which queues cross-model
+# calls (one model resident at a time on 48 GB), caps soldier at 64 concurrent
+# requests, and lets DSH's compaction-basic handle context overflow natively.
+- id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+  config:
+    providers:
+      omlx-brain:
+        displayName: 'oMLX 大脑 · Glimmer 1.5 30B QAD-INT4'
+        api: openai-completions
+        baseURL: http://127.0.0.1:8010/v1
+        headers:
+          Authorization: Bearer local-omlx
+          X-OMLX-Client: dsh
+        compat:
+          maxTokensField: max_tokens
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsReasoningEffort: true
+          supportsUsageInStreaming: true
+        defaultContextWindow: 262144
+        defaultMaxTokens: 32768
+        timeoutMs: 1200000
+        streamIdleTimeoutMs: 900000
+        reasoning: low
+        retryPolicy:
+          mode: normal
+          maxRetries: 2
+        models:
+          - id: Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX
+            name: '🧠 大脑 Brain · Glimmer 1.5 30B Abliterated QAD-INT4 · 256K'
+            contextWindow: 262144
+            maxTokens: 32768
+            input: [text, image]
+            reasoningEfforts:
+              off: 'none'
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+              max: max
+      omlx-soldier:
+        displayName: 'oMLX 士兵 · Qwen4 35B-A3B UD-Q4_K_M'
+        api: openai-completions
+        baseURL: http://127.0.0.1:8010/v1
+        headers:
+          Authorization: Bearer local-omlx
+          X-OMLX-Client: dsh
+        compat:
+          maxTokensField: max_tokens
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsReasoningEffort: true
+          supportsUsageInStreaming: true
+        defaultContextWindow: 262144
+        defaultMaxTokens: 32768
+        timeoutMs: 1200000
+        streamIdleTimeoutMs: 900000
+        reasoning: off
+        retryPolicy:
+          mode: normal
+          maxRetries: 2
+        models:
+          - id: Qwen4-35B-A3B-abliterated-UD-Q4_K_M
+            name: '🪖 士兵 Soldier · Qwen4 35B-A3B Abliterated UD-Q4_K_M · 256K'
+            contextWindow: 262144
+            maxTokens: 32768
+            input: [text, image]
+            reasoningEfforts:
+              off: 'none'
+              low: low
+              medium: medium
+              high: high
+
+# Primary local brain first, soldier selectable in the picker.  Soldier remains
+# the faster option for bulk edits; brain is the default decision maker.
+- id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+  config:
+    provider: omlx-brain
+    model: Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX
+    reasoningEffort: low
+
+# Overflow handling for the two 256K local routes:
+#   W = 262144, O = 32768 (model maxTokens), headroom B = 16384
+#   threshold = floor(min(W*0.8, W-O-B)) = min(209715, 212992) = 209715 tokens
+#   retain newest 16% of (W-O) = 36700 tokens verbatim, summarise older turns.
+# On a confirmed upstream context_length_exceeded, DSH compacts and retries up
+# to maxOverflowRetries times without surfacing the error to the user.
+- id: compaction-basic
+  name: '@deepseek-ai/dsh-compaction-basic'
+  config:
+    auto: true
+    modelPolicies:
+      - provider: omlx-brain
+        model: Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX
+        thresholdRatio: 0.8
+        headroomTokens: 16384
+        maxTokens: 16384
+        maxOverflowRetries: 2
+      - provider: omlx-soldier
+        model: Qwen4-35B-A3B-abliterated-UD-Q4_K_M
+        thresholdRatio: 0.8
+        headroomTokens: 16384
+        maxTokens: 16384
+        maxOverflowRetries: 2

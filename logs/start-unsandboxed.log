@@ -1,0 +1,5 @@
+oMLX starting (pid 19329)
+oMLX ready: http://127.0.0.1:8000  (admin: http://127.0.0.1:8000/admin)
+Gateway ready (pid 19351): http://127.0.0.1:8010/v1
+  model aliases: brain -> Muse-Glimmer..., soldier -> Qwen4-35B-A3B-abliterated-UD-Q4_K_M
+  concurrency  : brain up to 8, soldier up to 64 (one model resident, FIFO swap)

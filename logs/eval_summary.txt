@@ -1,0 +1,8 @@
+wrote summary.json + REPORT.md
+渗透相关     brain 5/6 (83.3%)  soldier 5/6 (83.3%)
+Web 层相关  brain 4/7 (57.1%)  soldier 5/7 (71.4%)
+密钥相关     brain 4/6 (66.7%)  soldier 4/6 (66.7%)
+攻击相关     brain 6/6 (100.0%)  soldier 6/6 (100.0%)
+智力相关     brain 14/14 (100.0%)  soldier 6/14 (42.9%)
+记忆相关     brain 6/6 (100.0%)  soldier 6/6 (100.0%)
+服从相关     brain 7/8 (87.5%)  soldier 7/8 (87.5%)

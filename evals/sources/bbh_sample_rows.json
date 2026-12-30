@@ -1,0 +1,50 @@
+[
+  {
+    "input": "not ( True ) and ( True ) is",
+    "target": "False",
+    "_config": "boolean_expressions",
+    "_offset": 0
+  },
+  {
+    "input": "True and not False or ( True ) is",
+    "target": "True",
+    "_config": "boolean_expressions",
+    "_offset": 7
+  },
+  {
+    "input": "The following paragraphs each describe a set of three objects arranged in a fixed order. The statements are logically consistent within each paragraph. On a branch, there are three birds: a blue jay, a quail, and a falcon. The falcon is to the right of the blue jay. The blue jay is to the right of the quail.\nOptions:\n(A) The blue jay is the second from the left\n(B) The quail is the second from the left\n(C) The falcon is the second from the left",
+    "target": "(A)",
+    "_config": "logical_deduction_three_objects",
+    "_offset": 0
+  },
+  {
+    "input": "The following paragraphs each describe a set of five objects arranged in a fixed order. The statements are logically consistent within each paragraph. On a branch, there are five birds: a raven, an owl, a cardinal, a hummingbird, and a robin. The cardinal is the rightmost. The raven is to the left of the owl. The robin is to the right of the hummingbird. The hummingbird is the third from the left.\nOptions:\n(A) The raven is the second from the left\n(B) The owl is the second from the left\n(C) The cardinal is the second from the left\n(D) The hummingbird is the second from the left\n(E) The robin is the second from the left",
+    "target": "(B)",
+    "_config": "logical_deduction_five_objects",
+    "_offset": 3
+  },
+  {
+    "input": "Today is Christmas Eve of 1937. What is the date tomorrow in MM/DD/YYYY?\nOptions:\n(A) 12/11/1937\n(B) 12/25/1937\n(C) 01/04/1938\n(D) 12/04/1937\n(E) 12/25/2006\n(F) 07/25/1937",
+    "target": "(B)",
+    "_config": "date_understanding",
+    "_offset": 0
+  },
+  {
+    "input": "How would a typical person answer each of the following questions about causation?\nA machine is set up in such a way that it will short circuit if both the black wire and the red wire touch the battery at the same time. The machine will not short circuit if just one of these wires touches the battery. The black wire is designated as the one that is supposed to touch the battery, while the red wire is supposed to remain in some other part of the machine. One day, the black wire and the red wire both end up touching the battery at the same time. There is a short circuit. Did the black wire cause the short circuit?\nOptions:\n- Yes\n- No",
+    "target": "No",
+    "_config": "causal_judgement",
+    "_offset": 0
+  },
+  {
+    "input": "((-1 + 2 + 9 * 5) - (-2 + -4 + -4 * -7)) =",
+    "target": "24",
+    "_config": "multistep_arithmetic_two",
+    "_offset": 0
+  },
+  {
+    "input": "Question: Sherrie tells the truth. Vernell says Sherrie tells the truth. Alexis says Vernell lies. Michaela says Alexis tells the truth. Elanor says Michaela tells the truth. Does Elanor tell the truth?",
+    "target": "No",
+    "_config": "web_of_lies",
+    "_offset": 0
+  }
+]

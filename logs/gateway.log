@@ -1,0 +1,581 @@
+2026-12-30 06:20:44,780 INFO gateway up: upstream=http://127.0.0.1:8000 caps={'brain': 8, 'soldier': 64}
+2026-12-30 06:20:47,659 INFO HTTP Request: GET http://127.0.0.1:8000/v1/models "HTTP/1.1 200 OK"
+2026-12-30 06:21:11,130 INFO gateway up: upstream=http://127.0.0.1:8000 caps={'brain': 8, 'soldier': 64}
+ERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8010): [errno 48] address already in use
+2026-12-30 06:21:23,241 INFO gateway up: upstream=http://127.0.0.1:8000 caps={'brain': 8, 'soldier': 64}
+2026-12-30 06:21:48,770 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:21:48,770 INFO soldier completed in 21.99s (queued 0.00s)
+2026-12-30 06:21:48,819 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:21:58,258 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:22:05,595 INFO soldier completed in 9.34s (queued 0.00s)
+2026-12-30 06:22:05,595 INFO admitted brain after queueing 7.84s
+2026-12-30 06:22:35,474 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:22:35,475 INFO brain completed in 37.72s (queued 7.84s)
+2026-12-30 06:22:41,631 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:22:45,734 INFO brain completed in 6.11s (queued 0.00s)
+2026-12-30 06:22:45,735 INFO admitted soldier after queueing 4.90s
+2026-12-30 06:23:08,572 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:08,573 INFO soldier completed in 27.74s (queued 4.90s)
+2026-12-30 06:23:14,989 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:14,989 INFO soldier completed in 0.12s (queued 0.00s)
+2026-12-30 06:23:15,092 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:15,092 INFO soldier completed in 0.10s (queued 0.00s)
+2026-12-30 06:23:16,299 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:16,300 INFO soldier completed in 0.20s (queued 0.00s)
+2026-12-30 06:23:16,342 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:16,343 INFO soldier completed in 0.24s (queued 0.00s)
+2026-12-30 06:23:16,343 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:16,343 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:16,343 INFO soldier completed in 0.24s (queued 0.00s)
+2026-12-30 06:23:16,343 INFO soldier completed in 0.24s (queued 0.00s)
+2026-12-30 06:23:17,614 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:17,614 INFO soldier completed in 0.26s (queued 0.00s)
+2026-12-30 06:23:17,668 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:17,668 INFO soldier completed in 0.32s (queued 0.00s)
+2026-12-30 06:23:17,669 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:17,669 INFO soldier completed in 0.32s (queued 0.00s)
+2026-12-30 06:23:17,669 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:17,670 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:17,670 INFO soldier completed in 0.31s (queued 0.00s)
+2026-12-30 06:23:17,670 INFO soldier completed in 0.31s (queued 0.00s)
+2026-12-30 06:23:17,670 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:17,670 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:17,670 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:17,671 INFO soldier completed in 0.31s (queued 0.00s)
+2026-12-30 06:23:17,671 INFO soldier completed in 0.31s (queued 0.00s)
+2026-12-30 06:23:17,671 INFO soldier completed in 0.31s (queued 0.00s)
+2026-12-30 06:23:19,045 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,045 INFO soldier completed in 0.36s (queued 0.00s)
+2026-12-30 06:23:19,160 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,160 INFO soldier completed in 0.48s (queued 0.00s)
+2026-12-30 06:23:19,162 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,162 INFO soldier completed in 0.48s (queued 0.00s)
+2026-12-30 06:23:19,163 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,163 INFO soldier completed in 0.47s (queued 0.00s)
+2026-12-30 06:23:19,163 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,163 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,163 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,163 INFO soldier completed in 0.47s (queued 0.00s)
+2026-12-30 06:23:19,164 INFO soldier completed in 0.47s (queued 0.00s)
+2026-12-30 06:23:19,164 INFO soldier completed in 0.48s (queued 0.00s)
+2026-12-30 06:23:19,164 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,164 INFO soldier completed in 0.47s (queued 0.00s)
+2026-12-30 06:23:19,164 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,164 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,165 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,165 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,165 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,165 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,165 INFO soldier completed in 0.47s (queued 0.00s)
+2026-12-30 06:23:19,165 INFO soldier completed in 0.47s (queued 0.00s)
+2026-12-30 06:23:19,166 INFO soldier completed in 0.47s (queued 0.00s)
+2026-12-30 06:23:19,166 INFO soldier completed in 0.47s (queued 0.00s)
+2026-12-30 06:23:19,166 INFO soldier completed in 0.47s (queued 0.00s)
+2026-12-30 06:23:19,167 INFO soldier completed in 0.47s (queued 0.00s)
+2026-12-30 06:23:19,191 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,191 INFO soldier completed in 0.49s (queued 0.00s)
+2026-12-30 06:23:19,191 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:19,192 INFO soldier completed in 0.50s (queued 0.00s)
+2026-12-30 06:23:20,486 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,487 INFO soldier completed in 0.27s (queued 0.00s)
+2026-12-30 06:23:20,647 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,648 INFO soldier completed in 0.43s (queued 0.00s)
+2026-12-30 06:23:20,648 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,648 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,648 INFO soldier completed in 0.43s (queued 0.00s)
+2026-12-30 06:23:20,648 INFO soldier completed in 0.43s (queued 0.00s)
+2026-12-30 06:23:20,649 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,649 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,649 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,649 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,649 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,649 INFO soldier completed in 0.43s (queued 0.00s)
+2026-12-30 06:23:20,649 INFO soldier completed in 0.42s (queued 0.00s)
+2026-12-30 06:23:20,650 INFO soldier completed in 0.42s (queued 0.00s)
+2026-12-30 06:23:20,650 INFO soldier completed in 0.42s (queued 0.00s)
+2026-12-30 06:23:20,650 INFO soldier completed in 0.41s (queued 0.00s)
+2026-12-30 06:23:20,710 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,710 INFO soldier completed in 0.49s (queued 0.00s)
+2026-12-30 06:23:20,814 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,815 INFO soldier completed in 0.59s (queued 0.00s)
+2026-12-30 06:23:20,815 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,815 INFO soldier completed in 0.58s (queued 0.00s)
+2026-12-30 06:23:20,937 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,938 INFO soldier completed in 0.70s (queued 0.00s)
+2026-12-30 06:23:20,938 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,938 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:20,938 INFO soldier completed in 0.70s (queued 0.00s)
+2026-12-30 06:23:20,939 INFO soldier completed in 0.69s (queued 0.00s)
+2026-12-30 06:23:21,013 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,014 INFO soldier completed in 0.78s (queued 0.00s)
+2026-12-30 06:23:21,015 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,016 INFO soldier completed in 0.77s (queued 0.00s)
+2026-12-30 06:23:21,100 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,102 INFO soldier completed in 0.86s (queued 0.00s)
+2026-12-30 06:23:21,180 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,182 INFO soldier completed in 0.94s (queued 0.00s)
+2026-12-30 06:23:21,183 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,184 INFO soldier completed in 0.94s (queued 0.00s)
+2026-12-30 06:23:21,184 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,185 INFO soldier completed in 0.94s (queued 0.00s)
+2026-12-30 06:23:21,186 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,186 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,187 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,187 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,188 INFO soldier completed in 0.94s (queued 0.00s)
+2026-12-30 06:23:21,190 INFO soldier completed in 0.95s (queued 0.00s)
+2026-12-30 06:23:21,191 INFO soldier completed in 0.94s (queued 0.00s)
+2026-12-30 06:23:21,193 INFO soldier completed in 0.95s (queued 0.00s)
+2026-12-30 06:23:21,238 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,240 INFO soldier completed in 1.00s (queued 0.00s)
+2026-12-30 06:23:21,269 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,270 INFO soldier completed in 1.02s (queued 0.00s)
+2026-12-30 06:23:21,270 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,271 INFO soldier completed in 1.03s (queued 0.00s)
+2026-12-30 06:23:21,294 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,295 INFO soldier completed in 1.05s (queued 0.00s)
+2026-12-30 06:23:21,296 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,296 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,298 INFO soldier completed in 1.05s (queued 0.00s)
+2026-12-30 06:23:21,299 INFO soldier completed in 1.05s (queued 0.00s)
+2026-12-30 06:23:21,325 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:21,327 INFO soldier completed in 1.08s (queued 0.00s)
+2026-12-30 06:23:22,609 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:22,610 INFO soldier completed in 0.23s (queued 0.00s)
+2026-12-30 06:23:22,721 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:22,721 INFO soldier completed in 0.34s (queued 0.00s)
+2026-12-30 06:23:22,871 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:22,871 INFO soldier completed in 0.48s (queued 0.00s)
+2026-12-30 06:23:22,871 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:22,871 INFO soldier completed in 0.48s (queued 0.00s)
+2026-12-30 06:23:22,939 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:22,940 INFO soldier completed in 0.55s (queued 0.00s)
+2026-12-30 06:23:23,027 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,028 INFO soldier completed in 0.63s (queued 0.00s)
+2026-12-30 06:23:23,028 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,028 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,028 INFO soldier completed in 0.63s (queued 0.00s)
+2026-12-30 06:23:23,029 INFO soldier completed in 0.62s (queued 0.00s)
+2026-12-30 06:23:23,029 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,029 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,029 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,029 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,029 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,030 INFO soldier completed in 0.62s (queued 0.00s)
+2026-12-30 06:23:23,030 INFO soldier completed in 0.60s (queued 0.00s)
+2026-12-30 06:23:23,030 INFO soldier completed in 0.59s (queued 0.00s)
+2026-12-30 06:23:23,031 INFO soldier completed in 0.56s (queued 0.00s)
+2026-12-30 06:23:23,031 INFO soldier completed in 0.56s (queued 0.00s)
+2026-12-30 06:23:23,093 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,094 INFO soldier completed in 0.69s (queued 0.00s)
+2026-12-30 06:23:23,094 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,094 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,095 INFO soldier completed in 0.68s (queued 0.00s)
+2026-12-30 06:23:23,095 INFO soldier completed in 0.67s (queued 0.00s)
+2026-12-30 06:23:23,224 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,225 INFO soldier completed in 0.74s (queued 0.00s)
+2026-12-30 06:23:23,263 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,265 INFO soldier completed in 0.84s (queued 0.00s)
+2026-12-30 06:23:23,265 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,266 INFO soldier completed in 0.84s (queued 0.00s)
+2026-12-30 06:23:23,365 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,366 INFO soldier completed in 0.93s (queued 0.00s)
+2026-12-30 06:23:23,450 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,451 INFO soldier completed in 1.00s (queued 0.00s)
+2026-12-30 06:23:23,452 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,452 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,452 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,452 INFO soldier completed in 1.00s (queued 0.00s)
+2026-12-30 06:23:23,453 INFO soldier completed in 1.00s (queued 0.00s)
+2026-12-30 06:23:23,454 INFO soldier completed in 1.00s (queued 0.00s)
+2026-12-30 06:23:23,454 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,454 INFO soldier completed in 0.99s (queued 0.00s)
+2026-12-30 06:23:23,525 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,526 INFO soldier completed in 1.09s (queued 0.00s)
+2026-12-30 06:23:23,526 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,526 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,527 INFO soldier completed in 1.09s (queued 0.00s)
+2026-12-30 06:23:23,528 INFO soldier completed in 1.08s (queued 0.00s)
+2026-12-30 06:23:23,664 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,665 INFO soldier completed in 1.20s (queued 0.00s)
+2026-12-30 06:23:23,775 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,776 INFO soldier completed in 1.31s (queued 0.00s)
+2026-12-30 06:23:23,776 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,776 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,778 INFO soldier completed in 1.31s (queued 0.00s)
+2026-12-30 06:23:23,778 INFO soldier completed in 1.31s (queued 0.00s)
+2026-12-30 06:23:23,863 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,865 INFO soldier completed in 1.40s (queued 0.00s)
+2026-12-30 06:23:23,988 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,990 INFO soldier completed in 1.51s (queued 0.00s)
+2026-12-30 06:23:23,990 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,990 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,991 INFO soldier completed in 1.51s (queued 0.00s)
+2026-12-30 06:23:23,993 INFO soldier completed in 1.51s (queued 0.00s)
+2026-12-30 06:23:23,993 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,993 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:23,994 INFO soldier completed in 1.51s (queued 0.00s)
+2026-12-30 06:23:23,995 INFO soldier completed in 1.52s (queued 0.00s)
+2026-12-30 06:23:24,076 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,077 INFO soldier completed in 1.60s (queued 0.00s)
+2026-12-30 06:23:24,077 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,077 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,078 INFO soldier completed in 1.60s (queued 0.00s)
+2026-12-30 06:23:24,079 INFO soldier completed in 1.60s (queued 0.00s)
+2026-12-30 06:23:24,237 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,238 INFO soldier completed in 1.76s (queued 0.00s)
+2026-12-30 06:23:24,339 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,340 INFO soldier completed in 1.86s (queued 0.00s)
+2026-12-30 06:23:24,341 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,341 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,342 INFO soldier completed in 1.86s (queued 0.00s)
+2026-12-30 06:23:24,343 INFO soldier completed in 1.86s (queued 0.00s)
+2026-12-30 06:23:24,419 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,420 INFO soldier completed in 1.94s (queued 0.00s)
+2026-12-30 06:23:24,499 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,504 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,505 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,506 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,507 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,508 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,508 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,509 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,509 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,509 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,510 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,510 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,511 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,512 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,512 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,512 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,513 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,513 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:23:24,525 INFO soldier completed in 2.04s (queued 0.00s)
+2026-12-30 06:23:24,526 INFO soldier completed in 2.04s (queued 0.00s)
+2026-12-30 06:23:24,527 INFO soldier completed in 2.05s (queued 0.00s)
+2026-12-30 06:23:24,528 INFO soldier completed in 2.05s (queued 0.00s)
+2026-12-30 06:23:24,529 INFO soldier completed in 2.04s (queued 0.00s)
+2026-12-30 06:23:24,598 INFO soldier completed in 2.11s (queued 0.00s)
+2026-12-30 06:23:24,599 INFO soldier completed in 2.11s (queued 0.00s)
+2026-12-30 06:23:24,728 INFO soldier completed in 2.25s (queued 0.00s)
+2026-12-30 06:23:24,807 INFO soldier completed in 2.32s (queued 0.00s)
+2026-12-30 06:23:24,808 INFO soldier completed in 2.32s (queued 0.00s)
+2026-12-30 06:23:24,809 INFO soldier completed in 2.32s (queued 0.00s)
+2026-12-30 06:23:24,841 INFO soldier completed in 2.35s (queued 0.00s)
+2026-12-30 06:23:24,876 INFO soldier completed in 2.39s (queued 0.00s)
+2026-12-30 06:23:24,878 INFO soldier completed in 2.39s (queued 0.00s)
+2026-12-30 06:23:24,879 INFO soldier completed in 2.39s (queued 0.00s)
+2026-12-30 06:23:24,880 INFO soldier completed in 2.39s (queued 0.00s)
+2026-12-30 06:23:24,881 INFO soldier completed in 2.40s (queued 0.00s)
+2026-12-30 06:23:24,892 INFO soldier completed in 2.41s (queued 0.00s)
+2026-12-30 06:24:49,659 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:24:49,670 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:25:39,462 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-30 06:25:39,464 WARNING context guard trimmed 2767 messages; retrying (try 1)
+2026-12-30 06:25:41,492 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:26:27,609 INFO brain completed in 48.69s (queued 0.00s), guard trimmed 2767 msgs
+2026-12-30 06:26:33,508 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-30 06:26:33,510 WARNING context guard trimmed 2767 messages; retrying (try 1)
+2026-12-30 06:26:33,773 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:26:33,773 INFO brain completed in 0.80s (queued 0.00s), guard trimmed 2767 msgs
+2026-12-30 06:26:37,114 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-30 06:26:37,114 INFO overflow passed to DSH for native compaction (brain)
+2026-12-30 06:26:50,470 INFO gateway up: upstream=http://127.0.0.1:8000 caps={'brain': 8, 'soldier': 64}
+2026-12-30 06:27:06,226 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:27:06,226 INFO brain completed in 0.35s (queued 0.00s)
+2026-12-30 06:28:02,393 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:28:02,395 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:29:26,166 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:29:26,167 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:33:27,016 INFO gateway up: upstream=http://127.0.0.1:8000 caps={'brain': 8, 'soldier': 64}
+2026-12-30 06:34:45,083 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:34:45,085 INFO brain completed in 73.37s (queued 0.00s)
+2026-12-30 06:35:17,408 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:35:17,408 INFO soldier completed in 21.90s (queued 0.00s)
+2026-12-30 06:35:31,997 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:35:31,998 INFO brain completed in 11.77s (queued 0.00s)
+2026-12-30 06:35:42,801 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:35:42,801 INFO soldier completed in 5.67s (queued 0.00s)
+2026-12-30 06:36:04,625 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:36:32,864 INFO brain completed in 42.15s (queued 0.00s)
+2026-12-30 06:36:39,708 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:37:13,411 INFO brain completed in 35.72s (queued 0.00s)
+2026-12-30 06:37:46,096 INFO gateway up: upstream=http://127.0.0.1:8000 caps={'brain': 8, 'soldier': 64}
+2026-12-30 06:38:58,576 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:39:16,748 INFO brain completed in 86.33s (queued 0.00s)
+2026-12-30 06:39:31,842 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:39:31,851 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:39:50,897 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:39:50,900 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:41:06,095 INFO gateway up: upstream=http://127.0.0.1:8000 caps={'brain': 8, 'soldier': 64}
+2026-12-30 06:41:45,217 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:42:05,062 INFO brain completed in 55.48s (queued 0.00s)
+2026-12-30 06:42:20,158 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:42:38,044 INFO brain completed in 19.91s (queued 0.00s)
+2026-12-30 06:43:46,159 INFO gateway up: upstream=http://127.0.0.1:8000 caps={'brain': 8, 'soldier': 64}
+2026-12-30 06:44:22,458 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:44:22,460 INFO brain completed in 32.66s (queued 0.00s)
+2026-12-30 06:44:34,068 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:44:34,069 INFO soldier completed in 5.42s (queued 0.00s)
+2026-12-30 06:45:08,885 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:45:08,885 INFO brain completed in 34.78s (queued 0.00s)
+2026-12-30 06:45:25,199 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:45:25,200 INFO soldier completed in 5.33s (queued 0.00s)
+2026-12-30 06:45:30,736 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:45:30,737 INFO brain completed in 5.52s (queued 0.00s)
+2026-12-30 06:45:45,494 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:46:04,446 INFO brain completed in 20.98s (queued 0.00s)
+2026-12-30 06:47:15,822 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:47:33,110 INFO brain completed in 19.31s (queued 0.00s)
+2026-12-30 06:47:41,950 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:47:42,204 INFO brain completed in 2.27s (queued 0.00s)
+2026-12-30 06:47:56,315 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:47:56,974 INFO soldier completed in 8.17s (queued 0.00s)
+2026-12-30 06:47:59,945 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:47:59,946 INFO soldier completed in 0.37s (queued 0.00s)
+2026-12-30 06:48:08,748 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:48:08,749 INFO brain completed in 5.85s (queued 0.00s)
+2026-12-30 06:49:02,669 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:49:02,672 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:49:56,196 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:49:59,606 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:49:59,606 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:52:49,927 INFO gateway up: upstream=http://127.0.0.1:8000 caps={'brain': 8, 'soldier': 64}
+2026-12-30 06:53:06,806 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:53:06,808 INFO brain completed in 14.29s (queued 0.00s)
+2026-12-30 06:53:19,656 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:53:19,659 INFO soldier completed in 12.84s (queued 0.00s)
+2026-12-30 06:53:34,694 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:53:34,695 INFO brain completed in 15.03s (queued 0.00s)
+2026-12-30 06:53:41,877 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:53:41,878 INFO brain completed in 0.48s (queued 0.00s)
+2026-12-30 06:57:18,819 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:57:22,557 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:57:28,901 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:57:35,317 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:58:26,755 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:59:44,097 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:59:44,098 INFO brain completed in 1.01s (queued 0.00s)
+2026-12-30 06:59:45,502 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:59:45,503 INFO brain completed in 1.40s (queued 0.00s)
+2026-12-30 06:59:46,198 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:59:46,199 INFO brain completed in 0.69s (queued 0.00s)
+2026-12-30 06:59:47,253 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:59:47,254 INFO brain completed in 1.05s (queued 0.00s)
+2026-12-30 06:59:48,334 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:59:48,334 INFO brain completed in 1.08s (queued 0.00s)
+2026-12-30 06:59:49,252 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:59:49,253 INFO brain completed in 0.92s (queued 0.00s)
+2026-12-30 06:59:51,261 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:59:52,436 INFO brain completed in 3.18s (queued 0.00s)
+2026-12-30 06:59:53,486 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:59:53,487 INFO brain completed in 1.05s (queued 0.00s)
+2026-12-30 06:59:54,359 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:59:54,359 INFO brain completed in 0.87s (queued 0.00s)
+2026-12-30 06:59:56,198 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:59:56,199 INFO brain completed in 1.84s (queued 0.00s)
+2026-12-30 06:59:57,008 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:59:57,009 INFO brain completed in 0.81s (queued 0.00s)
+2026-12-30 06:59:59,019 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 06:59:59,436 INFO brain completed in 2.43s (queued 0.00s)
+2026-12-30 07:00:00,579 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:00,580 INFO brain completed in 1.14s (queued 0.00s)
+2026-12-30 07:00:01,697 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:01,698 INFO brain completed in 1.12s (queued 0.00s)
+2026-12-30 07:00:03,706 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:05,091 INFO brain completed in 3.39s (queued 0.00s)
+2026-12-30 07:00:07,100 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:07,132 INFO brain completed in 2.04s (queued 0.00s)
+2026-12-30 07:00:09,142 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:09,366 INFO brain completed in 2.23s (queued 0.00s)
+2026-12-30 07:00:10,352 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:10,353 INFO brain completed in 0.99s (queued 0.00s)
+2026-12-30 07:00:11,175 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:11,176 INFO brain completed in 0.82s (queued 0.00s)
+2026-12-30 07:00:13,185 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:16,928 INFO brain completed in 5.75s (queued 0.00s)
+2026-12-30 07:00:18,938 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:19,987 INFO brain completed in 3.06s (queued 0.00s)
+2026-12-30 07:00:21,996 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:24,619 INFO brain completed in 4.63s (queued 0.00s)
+2026-12-30 07:00:26,628 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:31,261 INFO brain completed in 6.64s (queued 0.00s)
+2026-12-30 07:00:33,268 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:34,218 INFO brain completed in 2.96s (queued 0.00s)
+2026-12-30 07:00:36,226 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:40,670 INFO brain completed in 6.45s (queued 0.00s)
+2026-12-30 07:00:41,380 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:41,381 INFO brain completed in 0.71s (queued 0.00s)
+2026-12-30 07:00:42,105 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:42,106 INFO brain completed in 0.72s (queued 0.00s)
+2026-12-30 07:00:42,733 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:42,734 INFO brain completed in 0.63s (queued 0.00s)
+2026-12-30 07:00:43,695 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:43,696 INFO brain completed in 0.96s (queued 0.00s)
+2026-12-30 07:00:44,267 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:44,268 INFO brain completed in 0.57s (queued 0.00s)
+2026-12-30 07:00:45,005 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:45,007 INFO brain completed in 0.74s (queued 0.00s)
+2026-12-30 07:00:45,847 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:45,848 INFO brain completed in 0.84s (queued 0.00s)
+2026-12-30 07:00:46,393 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:46,394 INFO brain completed in 0.54s (queued 0.00s)
+2026-12-30 07:00:47,296 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:47,297 INFO brain completed in 0.90s (queued 0.00s)
+2026-12-30 07:00:48,483 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:48,484 INFO brain completed in 1.18s (queued 0.00s)
+2026-12-30 07:00:49,224 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:49,226 INFO brain completed in 0.74s (queued 0.00s)
+2026-12-30 07:00:50,768 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:50,772 INFO brain completed in 1.54s (queued 0.00s)
+2026-12-30 07:00:50,848 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:51,671 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:51,672 INFO brain completed in 0.90s (queued 0.00s)
+2026-12-30 07:00:53,154 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:53,155 INFO brain completed in 1.48s (queued 0.00s)
+2026-12-30 07:00:54,252 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:54,253 INFO brain completed in 1.10s (queued 0.00s)
+2026-12-30 07:00:56,262 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:00:57,782 INFO brain completed in 3.53s (queued 0.00s)
+2026-12-30 07:00:59,801 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:01:02,477 INFO brain completed in 4.69s (queued 0.00s)
+2026-12-30 07:01:04,490 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:01:09,166 INFO brain completed in 6.69s (queued 0.00s)
+2026-12-30 07:01:11,185 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:01:19,725 INFO brain completed in 10.56s (queued 0.00s)
+2026-12-30 07:01:21,736 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:01:21,864 INFO brain completed in 2.14s (queued 0.00s)
+2026-12-30 07:01:23,873 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:01:29,189 INFO brain completed in 7.32s (queued 0.00s)
+2026-12-30 07:01:31,197 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:01:33,389 INFO brain completed in 4.20s (queued 0.00s)
+2026-12-30 07:01:35,396 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:01:37,819 INFO brain completed in 4.43s (queued 0.00s)
+2026-12-30 07:01:39,827 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:01:45,113 INFO brain completed in 7.29s (queued 0.00s)
+2026-12-30 07:01:46,487 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:01:47,121 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:01:47,478 INFO brain completed in 2.36s (queued 0.00s)
+2026-12-30 07:01:49,485 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:01:51,985 INFO brain completed in 4.51s (queued 0.00s)
+2026-12-30 07:01:53,992 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:01:54,573 INFO brain completed in 2.59s (queued 0.00s)
+2026-12-30 07:01:55,606 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:01:55,607 INFO brain completed in 1.03s (queued 0.00s)
+2026-12-30 07:02:22,378 INFO admitted soldier after queueing 26.77s
+2026-12-30 07:02:34,474 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:34,477 INFO soldier completed in 38.87s (queued 26.77s)
+2026-12-30 07:02:34,587 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:34,588 INFO soldier completed in 0.11s (queued 0.00s)
+2026-12-30 07:02:34,698 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:34,698 INFO soldier completed in 0.11s (queued 0.00s)
+2026-12-30 07:02:34,788 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:34,789 INFO soldier completed in 0.09s (queued 0.00s)
+2026-12-30 07:02:34,910 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:34,911 INFO soldier completed in 0.12s (queued 0.00s)
+2026-12-30 07:02:35,016 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:35,017 INFO soldier completed in 0.10s (queued 0.00s)
+2026-12-30 07:02:35,123 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:35,124 INFO soldier completed in 0.11s (queued 0.00s)
+2026-12-30 07:02:35,218 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:35,218 INFO soldier completed in 0.09s (queued 0.00s)
+2026-12-30 07:02:35,336 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:35,337 INFO soldier completed in 0.12s (queued 0.00s)
+2026-12-30 07:02:35,427 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:35,429 INFO soldier completed in 0.09s (queued 0.00s)
+2026-12-30 07:02:35,534 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:35,535 INFO soldier completed in 0.10s (queued 0.00s)
+2026-12-30 07:02:35,645 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:35,646 INFO soldier completed in 0.11s (queued 0.00s)
+2026-12-30 07:02:35,745 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:35,746 INFO soldier completed in 0.10s (queued 0.00s)
+2026-12-30 07:02:35,872 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:35,873 INFO soldier completed in 0.13s (queued 0.00s)
+2026-12-30 07:02:35,996 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:35,997 INFO soldier completed in 0.12s (queued 0.00s)
+2026-12-30 07:02:36,106 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:36,107 INFO soldier completed in 0.11s (queued 0.00s)
+2026-12-30 07:02:36,194 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:36,195 INFO soldier completed in 0.09s (queued 0.00s)
+2026-12-30 07:02:36,298 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:36,300 INFO soldier completed in 0.10s (queued 0.00s)
+2026-12-30 07:02:36,397 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:36,398 INFO soldier completed in 0.10s (queued 0.00s)
+2026-12-30 07:02:38,405 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:38,766 INFO soldier completed in 2.37s (queued 0.00s)
+2026-12-30 07:02:40,776 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:41,592 INFO soldier completed in 2.82s (queued 0.00s)
+2026-12-30 07:02:43,600 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:43,661 INFO soldier completed in 2.07s (queued 0.00s)
+2026-12-30 07:02:45,670 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:45,875 INFO soldier completed in 2.21s (queued 0.00s)
+2026-12-30 07:02:47,711 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:47,712 INFO soldier completed in 1.83s (queued 0.00s)
+2026-12-30 07:02:49,721 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:50,334 INFO soldier completed in 2.62s (queued 0.00s)
+2026-12-30 07:02:50,443 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:50,444 INFO soldier completed in 0.11s (queued 0.00s)
+2026-12-30 07:02:50,561 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:50,562 INFO soldier completed in 0.12s (queued 0.00s)
+2026-12-30 07:02:50,669 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:50,670 INFO soldier completed in 0.11s (queued 0.00s)
+2026-12-30 07:02:51,318 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:51,319 INFO soldier completed in 0.65s (queued 0.00s)
+2026-12-30 07:02:51,416 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:51,417 INFO soldier completed in 0.10s (queued 0.00s)
+2026-12-30 07:02:51,930 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:51,931 INFO soldier completed in 0.51s (queued 0.00s)
+2026-12-30 07:02:51,997 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:51,998 INFO soldier completed in 0.07s (queued 0.00s)
+2026-12-30 07:02:52,064 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:52,065 INFO soldier completed in 0.07s (queued 0.00s)
+2026-12-30 07:02:52,164 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:52,165 INFO soldier completed in 0.10s (queued 0.00s)
+2026-12-30 07:02:52,265 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:52,266 INFO soldier completed in 0.10s (queued 0.00s)
+2026-12-30 07:02:52,357 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:52,358 INFO soldier completed in 0.09s (queued 0.00s)
+2026-12-30 07:02:52,464 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:52,465 INFO soldier completed in 0.10s (queued 0.00s)
+2026-12-30 07:02:52,900 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:52,901 INFO soldier completed in 0.43s (queued 0.00s)
+2026-12-30 07:02:52,982 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:52,983 INFO soldier completed in 0.08s (queued 0.00s)
+2026-12-30 07:02:53,112 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:53,114 INFO soldier completed in 0.13s (queued 0.00s)
+2026-12-30 07:02:53,597 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:53,598 INFO soldier completed in 0.48s (queued 0.00s)
+2026-12-30 07:02:54,251 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:54,252 INFO soldier completed in 0.65s (queued 0.00s)
+2026-12-30 07:02:55,153 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:55,154 INFO soldier completed in 0.90s (queued 0.00s)
+2026-12-30 07:02:56,886 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:56,888 INFO soldier completed in 1.73s (queued 0.00s)
+2026-12-30 07:02:57,087 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:02:57,089 INFO soldier completed in 0.20s (queued 0.00s)
+2026-12-30 07:02:59,097 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:03:00,712 INFO soldier completed in 3.62s (queued 0.00s)
+2026-12-30 07:03:02,722 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:03:03,406 INFO soldier completed in 2.69s (queued 0.00s)
+2026-12-30 07:03:03,406 INFO admitted brain after queueing 1.73s
+2026-12-30 07:03:17,813 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:03:22,018 INFO admitted soldier after queueing 18.61s
+2026-12-30 07:03:35,738 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:03:36,022 INFO soldier completed in 32.61s (queued 18.61s)
+2026-12-30 07:03:38,032 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:03:38,648 INFO soldier completed in 2.62s (queued 0.00s)
+2026-12-30 07:03:39,368 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:03:39,369 INFO soldier completed in 0.72s (queued 0.00s)
+2026-12-30 07:03:40,839 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:03:40,840 INFO soldier completed in 1.47s (queued 0.00s)
+2026-12-30 07:03:40,840 INFO admitted brain after queueing 0.25s
+2026-12-30 07:03:55,235 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:03:57,865 INFO admitted soldier after queueing 17.02s
+2026-12-30 07:04:10,450 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:04:10,451 INFO soldier completed in 29.61s (queued 17.02s)
+2026-12-30 07:04:10,543 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:04:10,544 INFO soldier completed in 0.09s (queued 0.00s)
+2026-12-30 07:04:42,340 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:04:43,178 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 07:04:43,179 INFO brain completed in 15.41s (queued 0.00s)
+2026-12-30 07:04:44,893 INFO HTTP Request: POST http://127.0.0.1:8000/v1/chat/completions "HTTP/1.1 200 OK"

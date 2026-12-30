@@ -1,0 +1,508 @@
+#!/usr/bin/env python3
+"""oMLX local gateway: one OpenAI-compatible door for the brain and the soldier.
+
+Why this exists
+---------------
+The M5 Max has 48 GB.  The brain (Muse-Glimmer QAD-INT4 + assistant draft)
+plans about 23.7 GB of Metal memory; the soldier (Qwen4 UD-Q4_K_M + incoai
+DFlash2 draft) plans about 28.9 GB.  Only one can be resident at a time.
+
+oMLX's LRU works for requests that arrive one after another.  When two
+*different* models are requested at the same time it either admits both over
+physical memory (guard off) or refuses the newcomer while the first is busy.
+This gateway adds a tiny fair scheduler in front of oMLX:
+
+  * same model: up to its concurrency cap (soldier 64, brain 8) run together;
+  * different model: newcomers queue in FIFO order until the active model
+    drains, then the model swap happens once and the queue runs in that model;
+  * overflow (HTTP 400 context_length_exceeded): requests tagged by DSH
+    (X-OMLX-Client: dsh) pass the standard overflow error straight through so
+    DSH's own compaction-basic summarises and retries invisibly.  Other
+    clients get a context-guard trim of oldest history and one retry.
+
+The gateway never loads a model itself; every byte still comes from oMLX ->
+Splash -> DFlash2.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import copy
+import json
+import logging
+import os
+import time
+from collections import deque
+from contextlib import asynccontextmanager
+
+import httpx
+from fastapi import FastAPI, Request, Response
+from fastapi.responses import JSONResponse, StreamingResponse
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+LOG = logging.getLogger("omlx-gateway")
+
+UPSTREAM = os.environ.get("OMLX_UPSTREAM", "http://127.0.0.1:8000").rstrip("/")
+BRAIN_ID = "Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX"
+SOLDIER_ID = "Qwen4-35B-A3B-abliterated-UD-Q4_K_M"
+BRAIN_ALIASES = {"brain", "muse", "glimmer", "🧠"}
+SOLDIER_ALIASES = {"soldier", "qwen4", "🪖"}
+ALIASES = {
+    "brain": BRAIN_ID,
+    "soldier": SOLDIER_ID,
+    BRAIN_ID: BRAIN_ID,
+    SOLDIER_ID: SOLDIER_ID,
+    BRAIN_ID.lower(): BRAIN_ID,
+    SOLDIER_ID.lower(): SOLDIER_ID,
+}
+CAPS = {
+    BRAIN_ID: int(os.environ.get("OMLX_BRAIN_MAX_CONCURRENCY", "8")),
+    SOLDIER_ID: int(os.environ.get("OMLX_SOLDIER_MAX_CONCURRENCY", "64")),
+}
+MAX_CONTEXT = int(os.environ.get("OMLX_MAX_CONTEXT", "262144"))
+# Conservative character budget used only by the non-DSH context guard.
+# English JSON is near 3-4 chars/token and CJK near 1-1.5 chars/token, so
+# 200k characters stays below 256K tokens with room for tools.
+GUARD_CHARS = int(os.environ.get("OMLX_GUARD_CHARS", "200000"))
+UPSTREAM_RETRY_STATUS = {408, 409, 425, 429, 500, 502, 503, 504}
+
+
+def resolve_model(name: str | None) -> str | None:
+    if not name:
+        return None
+    if name in ALIASES:
+        return ALIASES[name]
+    low = name.strip().lower()
+    if low in ALIASES:
+        return ALIASES[low]
+    if low in BRAIN_ALIASES:
+        return BRAIN_ID
+    if low in SOLDIER_ALIASES:
+        return SOLDIER_ID
+    return None
+
+
+class ModelScheduler:
+    """FIFO admission across models plus per-model concurrency caps."""
+
+    def __init__(self) -> None:
+        self.cond = asyncio.Condition()
+        self.current: str | None = None
+        self.active: dict[str, int] = {m: 0 for m in CAPS}
+        self.waiters: deque[tuple[str, object]] = deque()
+        self.stats = {
+            "requests": 0,
+            "completed": 0,
+            "failed": 0,
+            "switches": 0,
+            "total_queue_seconds": 0.0,
+            "max_queue_seconds": 0.0,
+            "overflows_seen": 0,
+            "context_guard_trims": 0,
+            "overflow_passed_to_dsh": 0,
+            "upstream_retries": 0,
+        }
+
+    def _can_start(self, model: str) -> bool:
+        if self.current == model:
+            return self.active[model] < CAPS[model]
+        # Switching models is allowed only once every other model is idle.
+        return all(count == 0 for name, count in self.active.items() if name != model)
+
+    async def acquire(self, model: str) -> float:
+        """Wait for a slot; returns seconds spent waiting."""
+        started = time.monotonic()
+        async with self.cond:
+            if not self.waiters and self._can_start(model):
+                if self.current != model:
+                    if self.current is not None:
+                        self.stats["switches"] += 1
+                    self.current = model
+                self.active[model] += 1
+                return 0.0
+            token = object()
+            self.waiters.append((model, token))
+            try:
+                while not (self.waiters and self.waiters[0][1] is token and self._can_start(model)):
+                    await self.cond.wait()
+                self.waiters.popleft()
+                if self.current != model:
+                    if self.current is not None:
+                        self.stats["switches"] += 1
+                    self.current = model
+                self.active[model] += 1
+            except BaseException:
+                try:
+                    self.waiters.remove((model, token))
+                except ValueError:
+                    pass
+                self.cond.notify_all()
+                raise
+        waited = time.monotonic() - started
+        self.stats["total_queue_seconds"] += waited
+        self.stats["max_queue_seconds"] = max(self.stats["max_queue_seconds"], waited)
+        return waited
+
+    async def release(self, model: str) -> None:
+        async with self.cond:
+            self.active[model] = max(0, self.active[model] - 1)
+            self.cond.notify_all()
+
+    def snapshot(self) -> dict:
+        return {
+            "active_model": self.current,
+            "active": dict(self.active),
+            "waiting": [m for m, _ in self.waiters],
+            "caps": {("brain" if k == BRAIN_ID else "soldier"): v for k, v in CAPS.items()},
+            "stats": dict(self.stats),
+        }
+
+
+SCHED = ModelScheduler()
+STARTED_AT = time.time()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.client = httpx.AsyncClient(
+        base_url=UPSTREAM,
+        timeout=httpx.Timeout(connect=10.0, read=None, write=60.0, pool=None),
+        limits=httpx.Limits(max_connections=256, max_keepalive_connections=64),
+    )
+    LOG.info("gateway up: upstream=%s caps=%s", UPSTREAM, {("brain" if k == BRAIN_ID else "soldier"): v for k, v in CAPS.items()})
+    try:
+        yield
+    finally:
+        await app.state.client.aclose()
+
+
+app = FastAPI(title="oMLX Brain+Soldier Gateway", lifespan=lifespan)
+
+
+def _error_body(message: str, code: str, status: int = 400) -> JSONResponse:
+    return JSONResponse(status_code=status, content={"error": {"message": message, "type": "invalid_request_error", "code": code}})
+
+
+def _is_overflow(status: int, body: bytes) -> bool:
+    if status not in (400, 413, 422):
+        return False
+    text = body.decode("utf-8", "replace").lower()
+    needles = (
+        "context_length_exceeded",
+        "prompt is too long",
+        "maximum context length",
+        "exceeds the available context size",
+        "exceeds the model's maximum context length",
+        "exceeds the context window",
+        "too many tokens",
+        "token limit exceeded",
+        "context window exceeded",
+    )
+    return any(n in text for n in needles)
+
+
+def _estimate_tokens(payload: dict) -> int:
+    # Only used for the non-DSH guard; deliberately conservative.
+    text = json.dumps({"messages": payload.get("messages"), "tools": payload.get("tools")}, ensure_ascii=False)
+    return int(len(text) / 2.0)
+
+
+def _msg_len(message: dict) -> int:
+    return len(json.dumps(message, ensure_ascii=False))
+
+
+def _shrink_message(message: dict, budget_chars: int) -> dict:
+    """Keep the head and tail of an oversized single message's text."""
+    msg = copy.deepcopy(message)
+    content = msg.get("content")
+    marker = "\n\n[... middle of an oversized message truncated by context guard ...]\n\n"
+    if isinstance(content, str):
+        if len(content) > budget_chars:
+            keep = max(0, budget_chars - len(marker))
+            head = keep // 2
+            tail = keep - head
+            msg["content"] = content[:head] + marker + content[-tail:] if tail else content[:head] + marker
+        return msg
+    if isinstance(content, list):
+        parts = []
+        remaining = budget_chars
+        text_parts = [p for p in content if isinstance(p, dict) and p.get("type") == "text"]
+        other_parts = [p for p in content if isinstance(p, dict) and p.get("type") != "text"]
+        joined = "\n".join(str(p.get("text", "")) for p in text_parts)
+        if len(joined) > remaining:
+            keep = max(0, remaining - len(marker))
+            head = keep // 2
+            tail = keep - head
+            joined = joined[:head] + marker + joined[-tail:] if tail else joined[:head] + marker
+        parts.append({"type": "text", "text": joined})
+        # Keep at most the newest two non-text parts (images) when trimming.
+        parts.extend(other_parts[-2:])
+        msg["content"] = parts
+        return msg
+    return msg
+
+
+def guard_trim(payload: dict, max_chars: int = GUARD_CHARS) -> tuple[dict, int, bool] | None:
+    """Drop oldest non-system messages until the request fits the character budget.
+
+    Returns (new_payload, dropped_messages, changed) or None when no messages.
+    System messages are preserved; if even the newest message is oversized its
+    text is condensed to head+tail. This is the fallback for clients that do
+    not have their own compaction (DSH never takes this path: it compacts).
+    """
+    messages = payload.get("messages")
+    if not isinstance(messages, list) or not messages:
+        return None
+    system = [m for m in messages if isinstance(m, dict) and m.get("role") == "system"]
+    rest = [m for m in messages if not (isinstance(m, dict) and m.get("role") == "system")]
+    changed = False
+    sys_chars = sum(_msg_len(m) for m in system)
+    budget = max(4000, max_chars - sys_chars)
+    if not rest:
+        return payload, 0, False
+    kept: list[dict] = []
+    used = 0
+    for msg in reversed(rest):
+        size = _msg_len(msg)
+        if not kept:
+            # Always keep the newest message; shrink it if it alone overflows.
+            if size + used > budget:
+                msg = _shrink_message(msg, max(1000, budget - used))
+                changed = True
+                size = _msg_len(msg)
+            kept.append(msg)
+            used += size
+            continue
+        if used + size > budget:
+            break
+        kept.append(msg)
+        used += size
+    kept.reverse()
+    dropped = len(rest) - len(kept)
+    if dropped == 0 and not changed:
+        return payload, 0, False
+    note = {
+        "role": "system",
+        "content": (
+            "[Context guard] Older conversation turns were trimmed because this request exceeded the "
+            f"{MAX_CONTEXT}-token context window. Continue with the retained recent turns."
+        ),
+    }
+    new_messages = system + [note] + kept
+    new_payload = dict(payload)
+    new_payload["messages"] = new_messages
+    return new_payload, dropped, True
+
+
+async def _send_upstream(client: httpx.AsyncClient, path: str, payload: dict, stream: bool, extra_headers: dict) -> httpx.Response:
+    headers = {
+        "content-type": "application/json",
+        "accept": "text/event-stream" if stream else "application/json",
+        "accept-encoding": "identity",
+    }
+    headers.update(extra_headers)
+    last_exc: Exception | None = None
+    for attempt in range(1, 4):
+        try:
+            request = client.build_request("POST", path, headers=headers, json=payload)
+            response = await client.send(request, stream=stream)
+            if response.status_code in UPSTREAM_RETRY_STATUS and attempt < 3:
+                await response.aread()
+                await response.aclose()
+                SCHED.stats["upstream_retries"] += 1
+                LOG.warning("upstream %s on %s, retry %d", response.status_code, path, attempt)
+                await asyncio.sleep(0.6 * attempt)
+                continue
+            return response
+        except (httpx.TransportError, httpx.ReadError, httpx.RemoteProtocolError) as exc:  # noqa: PERF203
+            last_exc = exc
+            if attempt >= 3:
+                break
+            SCHED.stats["upstream_retries"] += 1
+            LOG.warning("upstream transport error %r, retry %d", exc, attempt)
+            await asyncio.sleep(0.6 * attempt)
+    raise RuntimeError(f"upstream unreachable: {last_exc}")
+
+
+async def _handle(request: Request, path: str) -> Response:
+    raw = await request.body()
+    try:
+        payload = json.loads(raw) if raw else {}
+    except Exception:  # noqa: BLE001
+        return _error_body("request body is not valid JSON", "invalid_json")
+    if not isinstance(payload, dict):
+        return _error_body("request body must be a JSON object", "invalid_json")
+    requested = payload.get("model")
+    model = resolve_model(requested)
+    if model is None:
+        return _error_body(
+            f"unknown model {requested!r}; use {BRAIN_ID!r}, {SOLDIER_ID!r}, or aliases 'brain'/'soldier'",
+            "model_not_found",
+        )
+    client_tag = request.headers.get("x-omlx-client", "").strip().lower()
+    from_dsh = client_tag == "dsh"
+    stream = bool(payload.get("stream"))
+    payload = dict(payload)
+    payload["model"] = model
+    SCHED.stats["requests"] += 1
+    started = time.monotonic()
+
+    # Queue admission happens before contacting oMLX. A different model waits
+    # here until every in-flight request on the resident model has finished,
+    # so oMLX only ever swaps idle models and never aborts a live stream.
+    waited = await SCHED.acquire(model)
+    if waited > 0.05:
+        LOG.info("admitted %s after queueing %.2fs", "brain" if model == BRAIN_ID else "soldier", waited)
+
+    client: httpx.AsyncClient = request.app.state.client
+    upstream_headers: dict[str, str] = {}
+    # Never forward the gateway's own marker or hop-by-hop headers.
+    if request.headers.get("x-request-id"):
+        upstream_headers["x-request-id"] = request.headers["x-request-id"]
+
+    released = False
+
+    async def release() -> None:
+        nonlocal released
+        if not released:
+            released = True
+            await SCHED.release(model)
+        # A model switch completes only when the old stream is fully closed.
+        # Yield once so queued waiter tasks get scheduled.
+
+    trimmed_dropped = 0
+    tries = 0
+    current_payload = payload
+    while True:
+        tries += 1
+        try:
+            resp = await _send_upstream(client, path, current_payload, stream, upstream_headers)
+        except Exception as exc:  # noqa: BLE001
+            await release()
+            SCHED.stats["failed"] += 1
+            LOG.error("upstream failure: %s", exc)
+            return _error_body(f"oMLX upstream unavailable: {exc}", "upstream_unavailable", 503)
+
+        if resp.status_code == 200:
+            ctype = resp.headers.get("content-type", "application/octet-stream")
+            base_headers = {
+                "X-OMLX-Model": model,
+                "X-OMLX-Queue-Ms": str(int(waited * 1000)),
+                "Cache-Control": "no-cache" if stream else "no-store",
+            }
+            if trimmed_dropped:
+                base_headers["X-OMLX-Context-Guard"] = f"trimmed-{trimmed_dropped}-messages"
+            if stream:
+                async def body_iter():
+                    try:
+                        async for chunk in resp.aiter_raw():
+                            if chunk:
+                                yield chunk
+                    finally:
+                        await resp.aclose()
+                        await release()
+                        SCHED.stats["completed"] += 1
+
+                return StreamingResponse(body_iter(), status_code=200, media_type=ctype, headers=base_headers)
+
+            content = await resp.aread()
+            await resp.aclose()
+            await release()
+            SCHED.stats["completed"] += 1
+            LOG.info("%s completed in %.2fs (queued %.2fs)%s", "brain" if model == BRAIN_ID else "soldier",
+                     time.monotonic() - started, waited, f", guard trimmed {trimmed_dropped} msgs" if trimmed_dropped else "")
+            return Response(content=content, status_code=200, media_type=ctype, headers=base_headers)
+
+        err_body = await resp.aread()
+        await resp.aclose()
+        status = resp.status_code
+
+        if status == 400 and _is_overflow(status, err_body):
+            SCHED.stats["overflows_seen"] += 1
+            if from_dsh:
+                # DSH compaction-basic recognises this standard 400, summarises
+                # the conversation with the same model, then retries. Let it.
+                SCHED.stats["overflow_passed_to_dsh"] += 1
+                LOG.info("overflow passed to DSH for native compaction (%s)", "brain" if model == BRAIN_ID else "soldier")
+            elif tries <= 3:
+                guarded = guard_trim(current_payload)
+                if guarded is not None:
+                    new_payload, dropped, changed = guarded
+                    if changed:
+                        current_payload = new_payload
+                        trimmed_dropped += max(dropped, 0) or 1
+                        SCHED.stats["context_guard_trims"] += 1
+                        LOG.warning("context guard trimmed %d messages; retrying (try %d)", dropped, tries)
+                        continue
+            # Out of recovery options, or a deliberate overflow hand-off to DSH
+            # (which compacts and retries): return the upstream diagnostic.
+            await release()
+            if not from_dsh:
+                SCHED.stats["failed"] += 1
+            return Response(content=err_body, status_code=status, media_type=resp.headers.get("content-type", "application/json"))
+
+        # Not an overflow: pass the upstream error through unchanged.
+        await release()
+        SCHED.stats["failed"] += 1
+        LOG.warning("upstream error %s for %s: %s", status, "brain" if model == BRAIN_ID else "soldier", err_body[:300])
+        return Response(content=err_body, status_code=status, media_type=resp.headers.get("content-type", "application/json"))
+
+
+@app.post("/v1/chat/completions")
+async def chat_completions(request: Request) -> Response:
+    return await _handle(request, "/v1/chat/completions")
+
+
+@app.post("/v1/completions")
+async def completions(request: Request) -> Response:
+    return await _handle(request, "/v1/completions")
+
+
+@app.post("/v1/responses")
+async def responses(request: Request) -> Response:
+    return await _handle(request, "/v1/responses")
+
+
+@app.get("/v1/models")
+async def models(request: Request) -> Response:
+    client: httpx.AsyncClient = request.app.state.client
+    try:
+        resp = await client.get("/v1/models", timeout=10.0)
+        data = resp.json()
+    except Exception as exc:  # noqa: BLE001
+        return JSONResponse(status_code=503, content={"error": {"message": f"oMLX unavailable: {exc}", "type": "server_error", "code": "upstream_unavailable"}})
+    if isinstance(data, dict) and isinstance(data.get("data"), list):
+        seen = {m.get("id") for m in data["data"] if isinstance(m, dict)}
+        for alias, target in (("brain", BRAIN_ID), ("soldier", SOLDIER_ID)):
+            if alias not in seen:
+                data["data"].append({"id": alias, "object": "model", "created": int(STARTED_AT), "owned_by": "omlx-gateway", "target": target})
+    return JSONResponse(content=data)
+
+
+@app.get("/health")
+async def health() -> Response:
+    return JSONResponse({"ok": True, "upstream": UPSTREAM, "gateway": SCHED.snapshot()})
+
+
+@app.get("/__gateway/status")
+async def gateway_status() -> Response:
+    return JSONResponse({
+        "upstream": UPSTREAM,
+        "brain_model": BRAIN_ID,
+        "soldier_model": SOLDIER_ID,
+        "max_context": MAX_CONTEXT,
+        "uptime_seconds": round(time.time() - STARTED_AT, 1),
+        **SCHED.snapshot(),
+    })
+
+
+def main() -> None:
+    import uvicorn
+
+    host = os.environ.get("OMLX_GATEWAY_HOST", "127.0.0.1")
+    port = int(os.environ.get("OMLX_GATEWAY_PORT", "8010"))
+    uvicorn.run(app, host=host, port=port, log_level=os.environ.get("OMLX_GATEWAY_LOG", "warning"), access_log=False)
+
+
+if __name__ == "__main__":
+    main()

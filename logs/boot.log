@@ -1,0 +1,12 @@
+[2026-12-30 06:52:37] [boot] boot launcher starting (uid=501, home=/Users/404jailbreak)
+oMLX starting (pid 20357)
+oMLX ready: http://127.0.0.1:8000  (admin: http://127.0.0.1:8000/admin)
+Gateway ready (pid 20388): http://127.0.0.1:8010/v1
+  model aliases: brain -> Muse-Glimmer..., soldier -> Qwen4-35B-A3B-abliterated-UD-Q4_K_M
+  concurrency  : brain up to 8, soldier up to 64 (one model resident, FIFO swap)
+[2026-12-30 06:52:50] [boot] start-omlx rc=0
+[2026-12-30 06:53:06] [prewarm] brain warm OK in 14.29s prompt=18298 cached=18272 load=13.58 ttft=0.22 gen_tok/s=101.52
+[2026-12-30 06:53:19] [prewarm] soldier warm OK in 12.85s prompt=18315 cached=18304 load=12.49 ttft=0.17 gen_tok/s=151.04
+[2026-12-30 06:53:34] [prewarm] brain warm OK in 15.03s prompt=18298 cached=18272 load=14.43 ttft=0.22 gen_tok/s=103.42
+[2026-12-30 06:53:34] [prewarm] done: both prefixes warm, brain resident
+[2026-12-30 06:53:34] [boot] prewarm rc=0
