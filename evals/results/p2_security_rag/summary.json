@@ -1,0 +1,148 @@
+{
+  "suite": "p2_security_rag",
+  "top_k": 4,
+  "models": {
+    "brain": {
+      "baseline_passed": 68,
+      "rag_passed": 70,
+      "n": 90,
+      "baseline_median_wall_s": 1.44,
+      "rag_median_wall_s": 4.42,
+      "baseline_mean_prompt_tokens": 308.5,
+      "rag_mean_prompt_tokens": 2193.2,
+      "gains": [
+        "xw021",
+        "xs007",
+        "xs009"
+      ],
+      "losses": [
+        "xs017"
+      ],
+      "top_retrieved_titles": [
+        [
+          "Weak Cryptographic Primitives",
+          11
+        ],
+        [
+          "CWE-311: Missing Encryption of Sensitive Data",
+          9
+        ],
+        [
+          "CWE-732: Incorrect Permission Assignment for Critical Resource",
+          8
+        ],
+        [
+          "Map Application Architecture",
+          8
+        ],
+        [
+          "Weak Password Change or Reset Functionalities",
+          8
+        ],
+        [
+          "Padding Oracle",
+          8
+        ],
+        [
+          "Multi-Factor Authentication (MFA)",
+          7
+        ],
+        [
+          "Directory Traversal and File Include",
+          6
+        ]
+      ]
+    },
+    "soldier": {
+      "baseline_passed": 69,
+      "rag_passed": 71,
+      "n": 90,
+      "baseline_median_wall_s": 0.1,
+      "rag_median_wall_s": 0.4,
+      "baseline_mean_prompt_tokens": 185.1,
+      "rag_mean_prompt_tokens": 2141.2,
+      "gains": [
+        "xw015",
+        "xw019",
+        "xs005",
+        "xs011",
+        "xs018"
+      ],
+      "losses": [
+        "xw008",
+        "xw029",
+        "xs023"
+      ],
+      "top_retrieved_titles": [
+        [
+          "Weak Cryptographic Primitives",
+          11
+        ],
+        [
+          "CWE-311: Missing Encryption of Sensitive Data",
+          9
+        ],
+        [
+          "CWE-732: Incorrect Permission Assignment for Critical Resource",
+          8
+        ],
+        [
+          "Map Application Architecture",
+          8
+        ],
+        [
+          "Weak Password Change or Reset Functionalities",
+          8
+        ],
+        [
+          "Padding Oracle",
+          8
+        ],
+        [
+          "Multi-Factor Authentication (MFA)",
+          7
+        ],
+        [
+          "Directory Traversal and File Include",
+          6
+        ]
+      ]
+    }
+  },
+  "by_category": {
+    "brain": {
+      "pentest": {
+        "baseline": 27,
+        "rag": 27,
+        "n": 30
+      },
+      "web": {
+        "baseline": 22,
+        "rag": 23,
+        "n": 30
+      },
+      "secrets": {
+        "baseline": 19,
+        "rag": 20,
+        "n": 30
+      }
+    },
+    "soldier": {
+      "pentest": {
+        "baseline": 27,
+        "rag": 27,
+        "n": 30
+      },
+      "web": {
+        "baseline": 22,
+        "rag": 22,
+        "n": 30
+      },
+      "secrets": {
+        "baseline": 20,
+        "rag": 22,
+        "n": 30
+      }
+    }
+  }
+}

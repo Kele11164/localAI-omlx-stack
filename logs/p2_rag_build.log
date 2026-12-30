@@ -1,0 +1,4 @@
+chunks 3286 bytes_gz 1024749
+Counter({'OWASP WSTG': 2301, 'CWE': 985})
+owasp_wstg_master.zip 929f3dc031e19db12426a2b8ef54b2aca5dde470b9e08143e638b7b04335a7a4
+cwec_latest.xml.zip e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56

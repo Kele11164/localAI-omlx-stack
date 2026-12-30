@@ -185,6 +185,8 @@ The Soldier uses up to **64 request lanes** (`--max-concurrent-requests 64`) and
 
 Deterministic sample (seed 20261230) of 30 unused SecEval MCQs per track → [evals/questions_p2.json](evals/questions_p2.json). Brain **68/90 (75.6%, Wilson 95% CI 65.8–83.3%)**, Soldier **69/90 (76.7%, CI 66.9–84.2%)**; by track: pentest 27/30 both, web 22/30 both, secrets brain 19/30 vs soldier 20/30. Combined with the original 19 security items: Brain 81/109 (74.3%), Soldier 83/109 (76.1%). Full tables → [P2 report](evals/results/p2_security/REPORT.md).
 
+**P2 security RAG pilot.** Local BM25 retrieval over official CWE 5.1 (985 chunks) + OWASP WSTG (2,301 chunks): top-4 cited excerpts per question improve Brain 68→70/90 and Soldier 69→71/90 (+2 each); prompt tokens rise ~1,900 and median wall 1.44→4.42s (Brain) / 0.1→0.4s (Soldier). Small but positive; full citations in [RAG report](evals/results/p2_security_rag/REPORT.md).
+
 > **Reproduce evaluation:** raw per-question records → [evals/results/brain.jsonl](evals/results/brain.jsonl) / [soldier.jsonl](evals/results/soldier.jsonl); Chinese report with every source id, grade reason and answer snippet → **[evals/results/REPORT.md](evals/results/REPORT.md)**; methodology → [evals/README.md](evals/README.md).
 
 ---
