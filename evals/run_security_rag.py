@@ -37,7 +37,7 @@ def diverse_search(bm, docs, query, k=4):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", default="brain,soldier")
-    ap.add_argument("--top-k", type=int, default=4)
+    ap.add_argument("--top-k", type=int, default=2)
     ap.add_argument("--questions", default=os.path.join(EVAL, "questions_p2.json"))
     ap.add_argument("--outdir", default=os.path.join(EVAL, "results", "p2_security_rag"))
     args = ap.parse_args()
