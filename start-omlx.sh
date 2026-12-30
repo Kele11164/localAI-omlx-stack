@@ -44,6 +44,8 @@ export OMLX_GATEWAY_PORT="${OMLX_GATEWAY_PORT:-8010}"
 export OMLX_BRAIN_MAX_CONCURRENCY="${OMLX_BRAIN_MAX_CONCURRENCY:-8}"
 export OMLX_SOLDIER_MAX_CONCURRENCY="${OMLX_SOLDIER_MAX_CONCURRENCY:-64}"
 export OMLX_MAX_CONTEXT="${OMLX_MAX_CONTEXT:-262144}"
+export OMLX_PRIORITY_AGING_SECONDS="${OMLX_PRIORITY_AGING_SECONDS:-60}"
+export OMLX_PRIORITY_AGING_MAX="${OMLX_PRIORITY_AGING_MAX:-2.5}"
 if [ -f "$ROOT/logs/gateway.pid" ] && kill -0 "$(cat "$ROOT/logs/gateway.pid")" 2>/dev/null; then
   echo "Gateway already running (pid $(cat "$ROOT/logs/gateway.pid")) at http://$OMLX_GATEWAY_HOST:$OMLX_GATEWAY_PORT"
 else

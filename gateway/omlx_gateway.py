@@ -59,6 +59,16 @@ CAPS = {
     BRAIN_ID: int(os.environ.get("OMLX_BRAIN_MAX_CONCURRENCY", "8")),
     SOLDIER_ID: int(os.environ.get("OMLX_SOLDIER_MAX_CONCURRENCY", "64")),
 }
+# Admission priorities: foreground (interactive DSH) > normal (scripts) >
+# background (evaluation / batch). Background traffic is capped below the
+# model's full capacity so interactive requests always find a free slot.
+PRIORITY_LEVELS = {"background": 0, "normal": 1, "foreground": 2}
+BACKGROUND_CAPS = {
+    BRAIN_ID: max(1, int(os.environ.get("OMLX_BRAIN_BACKGROUND_CAP", str(max(1, CAPS[BRAIN_ID] // 2))))),
+    SOLDIER_ID: max(1, int(os.environ.get("OMLX_SOLDIER_BACKGROUND_CAP", str(max(1, CAPS[SOLDIER_ID] // 2))))),
+}
+PRIORITY_AGING_SECONDS = float(os.environ.get("OMLX_PRIORITY_AGING_SECONDS", "60"))
+PRIORITY_AGING_MAX = float(os.environ.get("OMLX_PRIORITY_AGING_MAX", "2.5"))
 MAX_CONTEXT = int(os.environ.get("OMLX_MAX_CONTEXT", "262144"))
 # Conservative character budget used only by the non-DSH context guard.
 # English JSON is near 3-4 chars/token and CJK near 1-1.5 chars/token, so
@@ -82,14 +92,41 @@ def resolve_model(name: str | None) -> str | None:
     return None
 
 
+def resolve_priority(request: Request, client_tag: str) -> str:
+    """Map an explicit header or client identity to background/normal/foreground."""
+    raw = request.headers.get("x-omlx-priority", "").strip().lower()
+    aliases = {
+        "vip": "foreground", "high": "foreground", "interactive": "foreground", "foreground": "foreground", "2": "foreground",
+        "normal": "normal", "default": "normal", "1": "normal",
+        "low": "background", "batch": "background", "eval": "background", "background": "background", "0": "background",
+    }
+    if raw in aliases:
+        return aliases[raw]
+    if client_tag in ("dsh", "dsh-desktop", "interactive"):
+        return "foreground"
+    if client_tag in ("eval", "benchmark", "batch", "background"):
+        return "background"
+    return "normal"
+
+
 class ModelScheduler:
-    """FIFO admission across models plus per-model concurrency caps."""
+    """Priority-aware admission across models plus per-model concurrency caps.
+
+    * ``foreground`` and ``normal`` requests may use the full per-model cap.
+    * ``background`` requests are capped at BACKGROUND_CAPS[model], reserving
+      headroom so interactive work never queues behind a saturated batch.
+    * Waiting requests are selected by effective priority (base priority plus
+      bounded aging credit), ties broken by arrival order. A foreground caller
+      therefore jumps ahead of queued background work, while aging prevents
+      indefinite starvation of background jobs under a continuous foreground.
+    """
 
     def __init__(self) -> None:
         self.cond = asyncio.Condition()
         self.current: str | None = None
         self.active: dict[str, int] = {m: 0 for m in CAPS}
-        self.waiters: deque[tuple[str, object]] = deque()
+        self.waiters: list[dict] = []
+        self._seq = 0
         self.stats = {
             "requests": 0,
             "completed": 0,
@@ -101,39 +138,74 @@ class ModelScheduler:
             "context_guard_trims": 0,
             "overflow_passed_to_dsh": 0,
             "upstream_retries": 0,
+            "priority_requests": {name: 0 for name in PRIORITY_LEVELS},
+            "priority_queue_seconds": {name: 0.0 for name in PRIORITY_LEVELS},
+            "priority_max_queue_seconds": {name: 0.0 for name in PRIORITY_LEVELS},
         }
 
-    def _can_start(self, model: str) -> bool:
+    def _capacity(self, model: str, base_priority: int) -> int:
+        if base_priority == 0:
+            return min(CAPS[model], BACKGROUND_CAPS[model])
+        return CAPS[model]
+
+    def _can_start(self, model: str, base_priority: int) -> bool:
+        if self.active[model] >= self._capacity(model, base_priority):
+            return False
         if self.current == model:
-            return self.active[model] < CAPS[model]
+            return True
         # Switching models is allowed only once every other model is idle.
         return all(count == 0 for name, count in self.active.items() if name != model)
 
-    async def acquire(self, model: str) -> float:
+    @staticmethod
+    def _effective_priority(entry: dict, now: float | None = None) -> float:
+        now = time.monotonic() if now is None else now
+        waited = max(0.0, now - entry["enqueued"])
+        # Full aging credit (default 2.5) after PRIORITY_AGING_SECONDS (60 s):
+        # enough for an old background waiter to outrank fresh foreground work,
+        # preventing indefinite starvation under continuous interactive load.
+        aging = min(PRIORITY_AGING_MAX, PRIORITY_AGING_MAX * waited / PRIORITY_AGING_SECONDS) if PRIORITY_AGING_SECONDS > 0 else 0.0
+        return entry["priority"] + aging
+
+    def _choose_locked(self) -> dict | None:
+        now = time.monotonic()
+        eligible = [w for w in self.waiters if self._can_start(w["model"], w["priority"])]
+        if not eligible:
+            return None
+        return max(eligible, key=lambda w: (self._effective_priority(w, now), -w["seq"]))
+
+    def _admit_locked(self, model: str) -> None:
+        if self.current != model:
+            if self.current is not None:
+                self.stats["switches"] += 1
+            self.current = model
+        self.active[model] += 1
+
+    async def acquire(self, model: str, priority: str = "normal") -> float:
         """Wait for a slot; returns seconds spent waiting."""
+        pname = priority if priority in PRIORITY_LEVELS else "normal"
+        base = PRIORITY_LEVELS[pname]
         started = time.monotonic()
+        self.stats["priority_requests"][pname] += 1
         async with self.cond:
-            if not self.waiters and self._can_start(model):
-                if self.current != model:
-                    if self.current is not None:
-                        self.stats["switches"] += 1
-                    self.current = model
-                self.active[model] += 1
+            if not self.waiters and self._can_start(model, base):
+                self._admit_locked(model)
                 return 0.0
-            token = object()
-            self.waiters.append((model, token))
+            self._seq += 1
+            entry = {"model": model, "priority": base, "priority_name": pname, "enqueued": time.monotonic(), "seq": self._seq, "token": object()}
+            self.waiters.append(entry)
             try:
-                while not (self.waiters and self.waiters[0][1] is token and self._can_start(model)):
+                while True:
+                    if self._choose_locked() is entry:
+                        break
                     await self.cond.wait()
-                self.waiters.popleft()
-                if self.current != model:
-                    if self.current is not None:
-                        self.stats["switches"] += 1
-                    self.current = model
-                self.active[model] += 1
+                self.waiters.remove(entry)
+                self._admit_locked(model)
+                # Wake other waiters so same-priority/background peers can fill
+                # remaining slots without waiting for a release.
+                self.cond.notify_all()
             except BaseException:
                 try:
-                    self.waiters.remove((model, token))
+                    self.waiters.remove(entry)
                 except ValueError:
                     pass
                 self.cond.notify_all()
@@ -141,6 +213,8 @@ class ModelScheduler:
         waited = time.monotonic() - started
         self.stats["total_queue_seconds"] += waited
         self.stats["max_queue_seconds"] = max(self.stats["max_queue_seconds"], waited)
+        self.stats["priority_queue_seconds"][pname] += waited
+        self.stats["priority_max_queue_seconds"][pname] = max(self.stats["priority_max_queue_seconds"][pname], waited)
         return waited
 
     async def release(self, model: str) -> None:
@@ -149,12 +223,19 @@ class ModelScheduler:
             self.cond.notify_all()
 
     def snapshot(self) -> dict:
+        now = time.monotonic()
         return {
             "active_model": self.current,
             "active": dict(self.active),
-            "waiting": [m for m, _ in self.waiters],
+            "waiting": [w["model"] for w in self.waiters],
+            "waiting_detail": [
+                {"model": "brain" if w["model"] == BRAIN_ID else "soldier", "priority": w["priority_name"], "waited_s": round(now - w["enqueued"], 3)}
+                for w in self.waiters
+            ],
             "caps": {("brain" if k == BRAIN_ID else "soldier"): v for k, v in CAPS.items()},
-            "stats": dict(self.stats),
+            "background_caps": {("brain" if k == BRAIN_ID else "soldier"): v for k, v in BACKGROUND_CAPS.items()},
+            "priorities": list(PRIORITY_LEVELS),
+            "stats": json.loads(json.dumps(self.stats)),
         }
 
 
@@ -341,6 +422,7 @@ async def _handle(request: Request, path: str) -> Response:
         )
     client_tag = request.headers.get("x-omlx-client", "").strip().lower()
     from_dsh = client_tag == "dsh"
+    priority = resolve_priority(request, client_tag)
     stream = bool(payload.get("stream"))
     payload = dict(payload)
     payload["model"] = model
@@ -350,9 +432,9 @@ async def _handle(request: Request, path: str) -> Response:
     # Queue admission happens before contacting oMLX. A different model waits
     # here until every in-flight request on the resident model has finished,
     # so oMLX only ever swaps idle models and never aborts a live stream.
-    waited = await SCHED.acquire(model)
+    waited = await SCHED.acquire(model, priority)
     if waited > 0.05:
-        LOG.info("admitted %s after queueing %.2fs", "brain" if model == BRAIN_ID else "soldier", waited)
+        LOG.info("admitted %s priority=%s after queueing %.2fs", "brain" if model == BRAIN_ID else "soldier", priority, waited)
 
     client: httpx.AsyncClient = request.app.state.client
     upstream_headers: dict[str, str] = {}
@@ -388,6 +470,7 @@ async def _handle(request: Request, path: str) -> Response:
             base_headers = {
                 "X-OMLX-Model": model,
                 "X-OMLX-Queue-Ms": str(int(waited * 1000)),
+                "X-OMLX-Priority": priority,
                 "Cache-Control": "no-cache" if stream else "no-store",
             }
             if trimmed_dropped:

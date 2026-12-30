@@ -17,6 +17,9 @@ export OMLX_MAX_CONTEXT="262144"
 export OMLX_BRAIN_MAX_CONCURRENCY="8"
 export OMLX_SOLDIER_MAX_CONCURRENCY="64"
 export OMLX_GUARD_CHARS="200000"
+# QoS: interactive DSH=foreground, scripts=normal, eval=background; background gets half caps.
+export OMLX_PRIORITY_AGING_SECONDS="60"
+export OMLX_PRIORITY_AGING_MAX="2.5"
 # CLI tools from the workspace install.
 case ":$PATH:" in
   *":/Users/404jailbreak/localAI/.venv/bin:"*) ;;
