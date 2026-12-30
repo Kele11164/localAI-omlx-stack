@@ -23,3 +23,6 @@ logs/*.exit
 __pycache__/
 *.pyc
 .DS_Store
+
+# unrelated nested repository created outside this project
+artex/
