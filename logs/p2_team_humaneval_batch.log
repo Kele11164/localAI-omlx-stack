@@ -1,0 +1,47 @@
+phase 1: Brain plans (batch)
+plan 01/20 HumanEval/27 2.3s chars=639
+plan 02/20 HumanEval/42 1.6s chars=598
+plan 03/20 HumanEval/49 2.4s chars=201
+plan 04/20 HumanEval/57 2.5s chars=188
+plan 05/20 HumanEval/63 2.2s chars=308
+plan 06/20 HumanEval/67 2.3s chars=728
+plan 07/20 HumanEval/73 2.4s chars=432
+plan 08/20 HumanEval/84 2.0s chars=281
+plan 09/20 HumanEval/85 1.8s chars=287
+plan 10/20 HumanEval/90 2.3s chars=424
+plan 11/20 HumanEval/109 3.0s chars=218
+plan 12/20 HumanEval/110 2.8s chars=0
+plan 13/20 HumanEval/117 2.0s chars=681
+plan 14/20 HumanEval/119 2.6s chars=169
+plan 15/20 HumanEval/139 2.2s chars=254
+plan 16/20 HumanEval/140 2.4s chars=248
+plan 17/20 HumanEval/142 2.0s chars=0
+plan 18/20 HumanEval/143 2.6s chars=592
+plan 19/20 HumanEval/145 2.7s chars=132
+plan 20/20 HumanEval/153 2.5s chars=379
+phase1 total 46.5
+[team_batched 01/20] HumanEval/27 PASS plan=2.31s code=11.58s :: 
+[team_batched 02/20] HumanEval/42 PASS plan=1.6s code=0.3s :: 
+[team_batched 03/20] HumanEval/49 PASS plan=2.44s code=0.27s :: 
+[team_batched 04/20] HumanEval/57 PASS plan=2.48s code=0.35s :: 
+[team_batched 05/20] HumanEval/63 PASS plan=2.2s code=0.51s :: 
+[team_batched 06/20] HumanEval/67 PASS plan=2.28s code=0.54s :: 
+[team_batched 07/20] HumanEval/73 PASS plan=2.41s code=0.43s :: 
+[team_batched 08/20] HumanEval/84 PASS plan=2.02s code=0.34s :: 
+[team_batched 09/20] HumanEval/85 PASS plan=1.81s code=0.23s :: 
+[team_batched 10/20] HumanEval/90 PASS plan=2.3s code=0.46s :: 
+[team_batched 11/20] HumanEval/109 PASS plan=2.98s code=0.83s :: 
+[team_batched 12/20] HumanEval/110 PASS plan=2.77s code=0.55s :: 
+[team_batched 13/20] HumanEval/117 PASS plan=1.99s code=0.62s :: 
+[team_batched 14/20] HumanEval/119 PASS plan=2.59s code=0.58s :: 
+[team_batched 15/20] HumanEval/139 PASS plan=2.19s code=0.34s :: 
+[team_batched 16/20] HumanEval/140 PASS plan=2.36s code=0.39s :: 
+[team_batched 17/20] HumanEval/142 PASS plan=2.0s code=1.11s :: 
+[team_batched 18/20] HumanEval/143 PASS plan=2.61s code=0.57s :: 
+[team_batched 19/20] HumanEval/145 FAIL plan=2.66s code=0.51s :: e 34, in <module>
+  File "<string>", line 22, in check
+AssertionError
+
+[team_batched 20/20] HumanEval/153 PASS plan=2.53s code=0.7s :: 
+===== team_batched: 19 /20 passed =====
+EXIT=0

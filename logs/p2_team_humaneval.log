@@ -1,0 +1,30 @@
+
+===== ARM soldier_direct n=20 =====
+[soldier_direct 01/20] HumanEval/27 PASS 0.2s plan_chars=0 :: 
+[soldier_direct 02/20] HumanEval/42 PASS 0.3s plan_chars=0 :: 
+[soldier_direct 03/20] HumanEval/49 PASS 0.3s plan_chars=0 :: 
+[soldier_direct 04/20] HumanEval/57 PASS 0.4s plan_chars=0 :: 
+[soldier_direct 05/20] HumanEval/63 PASS 0.5s plan_chars=0 :: 
+[soldier_direct 06/20] HumanEval/67 PASS 0.5s plan_chars=0 :: 
+[soldier_direct 07/20] HumanEval/73 PASS 0.4s plan_chars=0 :: 
+[soldier_direct 08/20] HumanEval/84 PASS 0.4s plan_chars=0 :: 
+[soldier_direct 09/20] HumanEval/85 PASS 0.2s plan_chars=0 :: 
+[soldier_direct 10/20] HumanEval/90 PASS 0.3s plan_chars=0 :: 
+[soldier_direct 11/20] HumanEval/109 PASS 0.8s plan_chars=0 :: 
+[soldier_direct 12/20] HumanEval/110 PASS 0.5s plan_chars=0 :: 
+[soldier_direct 13/20] HumanEval/117 PASS 0.6s plan_chars=0 :: 
+[soldier_direct 14/20] HumanEval/119 PASS 0.6s plan_chars=0 :: 
+[soldier_direct 15/20] HumanEval/139 PASS 0.4s plan_chars=0 :: 
+[soldier_direct 16/20] HumanEval/140 PASS 0.4s plan_chars=0 :: 
+[soldier_direct 17/20] HumanEval/142 PASS 0.5s plan_chars=0 :: 
+[soldier_direct 18/20] HumanEval/143 PASS 0.5s plan_chars=0 :: 
+[soldier_direct 19/20] HumanEval/145 FAIL 0.4s plan_chars=0 :: ing>", line 33, in <module>
+  File "<string>", line 21, in check
+AssertionError
+
+[soldier_direct 20/20] HumanEval/153 PASS 0.7s plan_chars=0 :: 
+===== soldier_direct: 19/20 passed =====
+
+===== ARM team n=20 =====
+[team 01/20] HumanEval/27 PASS 28.5s plan_chars=1522 :: 
+[team 02/20] HumanEval/42 PASS 27.1s plan_chars=1235 :: 

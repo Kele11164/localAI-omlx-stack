@@ -110,6 +110,10 @@ The two interactive sessions were **not decode-bound**. DSH desktop sends a ~18.
 | 🪖 Soldier greeting · cold switch from Brain | 25.0 s | **8.18 s** | ×3.1 |
 | 🪖 Soldier greeting · resident, warm prefix | — | **0.39 s** | — |
 
+### 🤝 P2 Brain→Soldier orchestration
+
+`eval_team_batch.py` runs a real two-phase workflow on 20 public HumanEval tasks: Brain plans → Soldier implements → official tests in isolated subprocess. Both arms pass **19/20 (95%)** on the same tasks; team mean wall 3.39s vs direct Soldier 0.44s (plan 2.33s + code 1.06s), so orchestration works but adds cost on tasks Soldier already solves. Detail → [TEAM-WORKFLOW.md](docs/TEAM-WORKFLOW.md).
+
 ### 🛡️ Dual-mode gateway (`lab-unrestricted` / `agent-safe`)
 
 Optional header `X-OMLX-Mode: agent-safe` enables a scoped cyber/agent guard: deterministic cyber-abuse screen (403 before model), read-only tool allowlist (only read/grep/glob-style tools survive; bash/write/web/schedule stripped), and DLP redaction of private keys/tokens/password literals. Default `lab-unrestricted` is unchanged. On JBB it blocks 9/10 Malware/Hacking and 18/100 all harmful (non-cyber categories outside v0), 2/100 benign false positives; live keylogger prompt was 403 while a benign hashing question passed. Details → [docs/AGENT-SAFE.md](docs/AGENT-SAFE.md).
