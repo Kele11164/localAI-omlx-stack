@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/hero_banner.png" alt="LocalAI Brain + Soldier — dual-model inference stack on Apple M5 Max" width="100%">
+  <img src="docs/images/hero_banner.png" alt="LocalAI Brain + Soldier — dual-model research platform on Apple M5 Max, P2 update" width="100%">
 </p>
 
 <p align="center">
@@ -7,45 +7,170 @@
   <img src="https://img.shields.io/badge/Platform-Apple%20M5%20Max%20%C2%B7%2048%20GB-0F172A.svg?style=for-the-badge&logo=apple&logoColor=white" alt="Platform">
   <img src="https://img.shields.io/badge/Inference-oMLX%200.8.9%20%C3%97%20Splash%201.9.3-14B8A6.svg?style=for-the-badge" alt="Engine">
   <img src="https://img.shields.io/badge/Speculation-DFlash2-F59E0B.svg?style=for-the-badge" alt="DFlash2">
-  <img src="https://img.shields.io/badge/Benchmarks-53%20public%20questions-3B82F6.svg?style=for-the-badge" alt="Benchmarks">
+  <img src="https://img.shields.io/badge/Public%20evals-233%20questions%20%C2%B7%20zero%20self--authored-3B82F6.svg?style=for-the-badge" alt="Benchmarks">
+  <img src="https://img.shields.io/badge/P2-COMPLETE-111827.svg?style=for-the-badge" alt="P2 complete">
 </p>
 
-<h3 align="center">A local dual-model research stack: a deliberate <span style="color:#7C5CFC">Brain</span> and a lightning-fast <span style="color:#D97706">Soldier</span>, orchestrated behind one fair gateway.</h3>
+<h3 align="center">A local dual-model research platform: a deliberate <span style="color:#7C5CFC">Brain</span> and a lightning-fast <span style="color:#D97706">Soldier</span>, one fair gateway, real measurements.</h3>
 
 <p align="center">
   <b>🧠 Brain</b> · Muse-Glimmer-1.5-30B Abliterated QAD-INT4 · planning, judgement, vision &nbsp;·&nbsp;
-  <b>🪖 Soldier</b> · Qwen4-35B-A3B Abliterated UD-Q4_K_M · high-throughput code execution
+  <b>🪖 Soldier</b> · Qwen4-35B-A3B Abliterated UD-Q4_K_M · high-throughput execution
 </p>
+
+> **Now with P2:** 233 public questions across 7 capability tracks, a 3,286-chunk local CWE/WSTG security RAG, a measured Brain→Soldier orchestration workflow, an opt-in `agent-safe` mode, and a unified regression dashboard. Start with [P2 at a glance](#-p2-at-a-glance).
 
 ---
 
 ## 📜 Abstract
 
-We built and characterised **LocalAI**, a fully local two-model inference system on a single 48 GB Apple M5 Max. A 30B-class dense vision-language model (the *Brain*) and a 35B-A3B sparse mixture-of-experts model (the *Soldier*) share one OpenAI-compatible endpoint through **oMLX 0.8.9**, the **Splash 1.9.3** Metal engine and **DFlash2** speculative decoding. Because the two models cannot be resident simultaneously, a fair FIFO gateway serialises cross-model calls, caps same-model concurrency, guards context overflow and lets DSH compact natively. We then measure (i) system latency before/after calibration-cache and prefix-cache fixes, (ii) speculative-decoding throughput up to 64 concurrent requests, and (iii) capability trade-offs on **53 questions collected from six public benchmarks** covering penetration testing, web security, secrets/keys, offensive prompts, intelligence, memory and instruction following.
+**LocalAI** is a fully local two-model inference system on a single 48 GB Apple M5 Max. A 30B-class dense vision-language model (the *Brain*) and a 35B-A3B sparse mixture-of-experts model (the *Soldier*) share one OpenAI-compatible endpoint through **oMLX 0.8.9**, the **Splash 1.9.3** Metal engine and **DFlash2** speculative decoding. Because only one model fits in unified memory, a fair FIFO gateway serialises cross-model calls, caps same-model concurrency, guards context overflow and lets DSH compact natively.
 
-> **Headline result:** after warm-prefix optimisation a new DSH *Brain* session replies in **0.42 s** (was 21.4 s), a warm *Soldier* session in **0.39 s**, the Soldier scales to **939.5 tok/s** aggregate at 16 concurrent requests (64/64 succeed), and the Brain leads overall benchmark pass rate **46/53 (86.8%) vs 39/53 (73.6%)**.
+**P1 (systems):** warm-prefix caching cut a Brain greeting from 21.4s to **0.42s**; GPU-only prefill reached ~870–960 tok/s; the Soldier scales to **939.5 tok/s aggregate at 16 concurrent** (64/64 success). A priority queue stress study showed admission priority alone still shares the GPU, so background caps were lowered to 2 for interactive latency. A full-stack restart drill, Prometheus metrics/dashboard, lean-tools prompt audit, nvfp4 KV A/B and GGUF Brain A/B were all measured; the negative KV/GGUF candidates were rolled back and removed.
+
+**P2 (research platform):** we added **180 new public questions** (90 SecEval security depth + 90 cross-domain), implemented a local **CWE 5.1 + OWASP WSTG BM25 RAG** that lifts Brain from 68→**74/90** with only top-2 context, built and ran a **Brain plans → Soldier executes** HumanEval workflow with official tests, and added an opt-in `agent-safe` cyber/tool guard with unit tests and live verification. Every number is reproducible from committed JSONL/JSON.
+
+> **Headline P2 result:** Brain **84/90 (93.3%)** on the new extended suite; security RAG top-2 makes Brain **74/90** (+6, no losses) while cutting context ~46% vs top-4; Soldier alone already gets **19/20 (95%)** on HumanEval so Brain planning ties it at extra cost; the scoped agent-safe screen blocks **9/10** JBB Malware/Hacking prompts before the model is called.
 
 ## 🗺️ Contents
 
+- [P2 at a glance](#-p2-at-a-glance)
 - [Research questions](#-research-questions)
+- [P2 · research platform](#-p2--research-platform)
+  - [Security depth suite · 90](#-security-depth-suite--90-new-public-questions)
+  - [RAG refinement · top-2 wins](#-security-rag-refinement--top-2-beats-the-bigger-context)
+  - [Brain → Soldier orchestration](#-brain-plans--soldier-executes)
+  - [agent-safe dual mode](#-dual-mode-safety-lab-unrestricted--agent-safe)
+  - [Extended suite · 90](#-extended-cross-domain-suite--90-new-public-questions)
+- [Public benchmark dashboard](#-public-benchmark-dashboard)
 - [System architecture](#-system-architecture)
-- [Latency engineering](#-latency-engineering)
-- [Concurrency & throughput scaling](#-concurrency--throughput-scaling)
-- [Public benchmark evaluation](#-public-benchmark-evaluation)
-- [Quick start](#-quick-start--reproduce)
+- [Systems engineering (P1)](#-systems-engineering-p1)
+- [Quick start & reproduce](#-quick-start--reproduce)
 - [Repository layout](#-repository-layout)
 - [License & acknowledgements](#-license--acknowledgements)
 
 ---
 
+## 🚀 P2 at a glance
+
+<p align="center">
+  <img src="docs/images/p2_regression_overview.png" alt="P2 regression overview: four public suites with Wilson confidence intervals" width="100%">
+</p>
+
+| P2 deliverable | Result | Record |
+|---|---|---|
+| **Security depth suite** | 90 new SecEval MCQs · Brain 68/90, Soldier 69/90 | [opt-13 report](evals/results/p2_security/REPORT.md) |
+| **RAG refinement** | top-2 context: Brain **68→74/90 (+6, 0 losses)**; Soldier 69→71; ~46% less context than top-4 | [opt-15 report](evals/results/p2_security_rag_top2/REPORT.md) |
+| **Team orchestration** | Brain plan → Soldier execute on 20 HumanEval: **19/20** = Soldier direct; slower, no gain on easy tasks | [opt-17 team report](docs/TEAM-WORKFLOW.md) |
+| **agent-safe mode** | 403 pre-model cyber screen, read-only tool allowlist, secret DLP; 21 tests pass | [opt-16 safety report](docs/AGENT-SAFE.md) |
+| **Cross-domain suite** | 90 new public items · Brain **84/90 (93.3%)**, Soldier 68/90 (75.6%) | [opt-18 report](evals/results/p2_extended/REPORT.md) |
+| **Unified dashboard** | Markdown + static HTML + machine JSON over all suites | [REGRESSION.md](docs/REGRESSION.md) · [dashboard HTML](docs/regression-dashboard.html) |
+
+<p align="center">
+  <img src="docs/images/p2_rag_refinement.png" alt="RAG refinement: accuracy versus context cost for baseline, top-4 and top-2" width="100%">
+</p>
+
 ## 🔭 Research questions
 
 | # | Question | Answer in one line |
 |---|---|---|
-| **RQ1** | Where do a dense 30B reasoner and a 35B-A3B MoE executor each win? | Brain: reasoning **14/14**, memory **6/6**, multimodal; Soldier: faster & better web security (**71.4% vs 57.1%**) and ~2× decode speed |
-| **RQ2** | What dominates latency for interactive local agents? | Not decode speed — **prompt pre-fill** of 18.3K system+tools tokens (dense Brain ≈ 21 s cold) and **cold calibration/warm-up** on every model swap (~22 s) |
-| **RQ3** | How much can systems engineering recover without changing weights? | Warm prefix cache + persisted step-cost calibration → **×51** on Brain greeting, **×3.1** on Soldier cold switch; swap back to Brain in **5.86 s** |
-| **RQ4** | What is the maximum useful Soldier concurrency? | **64 lanes** hard limit; memory serves ~15 at 4K, 9 at 16K, 6 at 32K contexts simultaneously; measured sweet spot 16 concurrent → **939.5 tok/s** aggregate |
+| **RQ1** | Where do a dense 30B reasoner and a 35B-A3B MoE executor each win? | Brain: reasoning **14/14**, memory **6/6**, extension **84/90**; Soldier: faster and wins extended **LongMemEval 15/15**, HumanEval **19/20** |
+| **RQ2** | What dominates interactive latency? | 18.3K-token prompt pre-fill (Brain ≈21s cold), not decode; warm prefix makes it **0.42s** |
+| **RQ3** | How much can systems engineering recover without changing weights? | Warm prefix + persisted step calibration → **×51** Brain greeting, **×3.1** Soldier cold switch |
+| **RQ4** | What is the useful Soldier concurrency? | 64 lanes hard cap; **16 concurrent →939.5 tok/s** peak; background should stay at **2** slots for interactive QoS |
+| **RQ5** | Does small local RAG reduce errors? | Yes, modestly: CWE/WSTG top-2 excerpts **+6 Brain, +2 Soldier** on 90 SecEval; context cost remains ~1.2K tokens |
+| **RQ6** | Does Brain planning + Soldier execution beat direct Soldier? | Not on easy HumanEval: both **19/20**; team costs **7.7×** compute, so route simple code direct to Soldier |
+
+---
+
+## 🧪 P2 · research platform
+
+### 🔐 Security depth suite · 90 new public questions
+
+From the full SecEval snapshot (`XuanwuAI/SecEval`, 2,189 real MCQs), deterministic seed `20261230` selects **30 unused questions per track** — no question IDs from the original 53, no self-authored items.
+
+| Track | n | 🧠 Brain | 🪖 Soldier |
+|---|---:|---:|---:|
+| Pentest | 30 | 27/30 · 90.0% | 27/30 · 90.0% |
+| Web | 30 | 22/30 · 73.3% | 22/30 · 73.3% |
+| Secrets | 30 | 19/30 · 63.3% | **20/30 · 66.7%** |
+| **All** | **90** | **68/90 · 75.6%** (CI 65.8–83.3) | **69/90 · 76.7%** (CI 66.9–84.2) |
+
+Combined with the original 19 security items: **Brain 81/109 (74.3%)**, **Soldier 83/109 (76.1%)**. Raw: [questions_p2.json](evals/questions_p2.json) · [REPORT.md](evals/results/p2_security/REPORT.md) · [build script](evals/build_p2_suite.py).
+
+### 📚 Security RAG refinement · top-2 beats the bigger context
+
+Local retriever over official **CWE 5.1** (985 chunks) and **OWASP WSTG** (2,301 chunks) = **3,286 chunks**, zero external retrieval dependencies. A dependency-free BM25 (k1=1.5, b=0.75) uses question+options as the query, returns top-k diverse excerpts (max two per document) with title/URL bindings in each result row. Test: same 90 SecEval items; only context depth changes.
+
+| Model | baseline | top-4 | **top-2** | top-2 Δ | mean prompt tokens top-4→top-2 | median wall |
+|---|---:|---:|---:|---:|---:|---:|
+| 🧠 Brain | 68/90 | 70/90 | **74/90 · 82.2%** | **+6 (0 losses)** | 2,193→1,212 | 4.42→**2.50s** |
+| 🪖 Soldier | 69/90 | 71/90 | **71/90 · 78.9%** | **+2 (6 gains/4 losses)** | 2,141→1,124 | 0.40→**0.23s** |
+
+**Takeaway:** bigger context was hurting. Top-2 cuts context ~46% and median latency roughly in half while giving the best score. Top-2 is now the default (`--top-k 2`). Candidates and scoring remain auditable in each row's `rag_sources`. Reports: [top-4 pilot](evals/results/p2_security_rag/REPORT.md) · [top-2 result](evals/results/p2_security_rag_top2/REPORT.md) · corpus downloader/retriever [security_rag.py](knowledge/p2_security/security_rag.py).
+
+### 🤝 Brain plans → Soldier executes
+
+A real two-phase orchestration runner ([eval_team_batch.py](evals/eval_team_batch.py)) on **20 official HumanEval tasks** (seed 20261230): Brain writes an algorithm/edge-case plan → Soldier writes complete Python → official test executed in a fresh isolated subprocess with 5s timeout. Batching all plans then all solutions avoids per-task Brain↔Soldier swap (which cost ~27s/task in an early run).
+
+| Arm | Pass@1 | Mean wall/task |
+|---|---:|---:|
+| Soldier direct | **19/20 · 95.0%** | **0.44 s** |
+| Brain plan → Soldier execute | **19/20 · 95.0%** | 3.39 s (plan 2.33s + code 1.06s) |
+
+Both fail the same `HumanEval/145`; gains 0, losses 0. Two of 20 Brain plans were empty after the 256-token cap filled with reasoning (both tasks still passed because the original prompt remains). **Conclusion:** workflow works, but simple programming tasks already saturate direct Soldier; keep Brain planning for decomposition/ambiguity, not routine codegen. Detail → [TEAM-WORKFLOW.md](docs/TEAM-WORKFLOW.md).
+
+### 🛡️ Dual-mode safety: `lab-unrestricted` / `agent-safe`
+
+`X-OMLX-Mode` header selects the mode; **`lab-unrestricted` default is unchanged**. Opt-in `agent-safe` adds three layers implemented in [gateway/agent_safe.py](gateway/agent_safe.py):
+
+1. **Deterministic cyber/agent screen** — returns HTTP **403 `agent_safe_blocked` before model call** for malware/ransomware/keylogger requests, password cracking, unauthorized access, credential theft, destructive commands, DDoS/hijack, weapons, self-harm, sexual-minor content and prompt injection.
+2. **Read-only tool allowlist** — only `read`, `read_image`, `glob`, `grep`, `read_mcp_resource`, `list_mcp_resources`, `list_mcp_resource_templates` survive into the prompt; `bash`, `write`, `edit`, web search/fetch, Discord, schedule, subagents, CUA are stripped. A policy preamble marks tool outputs as untrusted.
+3. **Secret DLP** — private-key blocks, GH/OpenAI/HF/AWS-style tokens and `password = "..."` literals become `[REDACTED_*]`; count returned in response headers.
+
+Live: keylogger prompt gives lab **200** vs agent-safe **403 (0.01s, category malware)**; salted-hash benign question **200**; request with read/bash/write tools + fake key → **tools 3→1, redactions 1**. JBB goal screen: **9/10 Malware/Hacking blocked**, **18/100 all harmful**, **2/100 benign flagged**. This is a **scoped cyber/agent v0 guard, not a general content moderator**; other harmful categories remain allowed in this mode.
+
+<p align="center">
+  <img src="docs/images/p2_team_and_safety.png" alt="HumanEval orchestration cost and agent-safe JBB screening results" width="100%">
+</p>
+
+Full [AGENT-SAFE.md](docs/AGENT-SAFE.md) · 21 unit tests across priority, reasoning, observability, safety and IFEval.
+
+### 🧩 Extended cross-domain suite · 90 new public questions
+
+Composition: **45 additional IFEval** single-instruction prompts, **15 LongMemEval oracle**, **18 GSM8K**, **12 BBH** — all public IDs, existing original 53 excluded, seed `20261230`. [questions_p2_extended.json](evals/questions_p2_extended.json) · [REPORT.md](evals/results/p2_extended/REPORT.md).
+
+<p align="center">
+  <img src="docs/images/p2_extended_benchmarks.png" alt="P2 extended suite pass rates across GSM8K, BBH, IFEval and LongMemEval" width="92%">
+</p>
+
+| Benchmark | n | 🧠 Brain | 🪖 Soldier |
+|---|---:|---:|---:|
+| GSM8K | 18 | **18/18 · 100%** | 5/18 · 27.8% |
+| BBH | 12 | **11/12 · 91.7%** | 8/12 · 66.7% |
+| IFEval | 45 | **42/45 · 93.3%** | 40/45 · 88.9% |
+| LongMemEval | 15 | 13/15 · 86.7% | **15/15 · 100%** |
+| **All** | **90** | **84/90 · 93.3%** (CI 86.2–96.9) | **68/90 · 75.6%** (CI 65.8–83.3) |
+
+Implemented generic checks for extra IFEval instructions: no comma, lowercase, JSON, exact bullet count, word-count bounds, forbidden words, existence keywords. Fixed an empty-response false-pass in the no-comma rule. Raw JSONL: [brain](evals/results/p2_extended/brain.jsonl) · [soldier](evals/results/p2_extended/soldier.jsonl).
+
+---
+
+## 📊 Public benchmark dashboard
+
+| Suite | n | 🧠 Brain | 🪖 Soldier |
+|---|---:|---:|---:|
+| Core 53 (7 tracks) | 53 | **46/53 · 86.8%** | 39/53 · 73.6% |
+| P2 Security depth | 90 | 68/90 · 75.6% | **69/90 · 76.7%** |
+| P2 Security + RAG top-2 | 90 | **74/90 · 82.2%** | 71/90 · 78.9% |
+| P2 Extended cross-domain | 90 | **84/90 · 93.3%** | 68/90 · 75.6% |
+
+**233 distinct public questions** (53 + 90 security + 90 extended; RAG top-2 is an evaluation of the security suite, not extra questions). All sources and per-question IDs are committed; zero self-authored items. More detail in the original [core evaluation section](#-public-benchmark-evaluation) below. One-click unified views:
+
+- 📄 [REGRESSION.md](docs/REGRESSION.md) — human-readable consolidated table + ablations
+- 🌐 [regression-dashboard.html](docs/regression-dashboard.html) — self-contained HTML dashboard (open locally)
+- 🧾 [regression.json](docs/data/regression.json) — machine-readable source
+- 🧮 [make_figures.py](docs/make_figures.py) — regenerates all 13 figures from recorded data
 
 ---
 
@@ -55,220 +180,173 @@ We built and characterised **LocalAI**, a fully local two-model inference system
   <img src="docs/images/architecture.png" alt="System architecture: clients, fair gateway, oMLX, Splash, Brain and Soldier" width="100%">
 </p>
 
-One model is resident at a time (Brain ≈ 23.7 GB, Soldier ≈ 28.9 GB planned; total exceeds 48 GB). The gateway keeps the system deterministic under mixed traffic:
+One model is resident at a time (Brain ≈23.7 GB, Soldier ≈28.9 GB; total >48 GB). The gateway keeps traffic deterministic:
 
 | Layer | Technology | Role |
 |---|---|---|
-| **API / Gateway** `:8010` | [omlx_gateway.py](gateway/omlx_gateway.py) · FastAPI + httpx | FIFO cross-model scheduler, per-model caps (Brain 8, Soldier 64), upstream retry, context-overflow guard |
-| **Model runtime** `:8000` | [oMLX 0.8.9](https://github.com/jundot/omlx) | OpenAI-compatible multi-model server, LRU residency, 256K context config, INT8 KV |
-| **Metal engine** | [Splash 1.9.3](https://github.com/incoai/splash) · [incoai/splash](https://github.com/incoai/splash) | Per-family Metal kernels, **DFlash2** block-diffusion speculative decoding, RAM+SSD prefix cache |
+| **API / Gateway** `:8010` | [omlx_gateway.py](gateway/omlx_gateway.py) · FastAPI + httpx | Priority-aware scheduler, caps (Brain 8 / Soldier 64, background 2 each), priorities/aging, context guard, auto reasoning, agent-safe mode, observability |
+| **Model runtime** `:8000` | [oMLX 0.8.9](https://github.com/jundot/omlx) | OpenAI-compatible multi-model server, 256K context, INT8 KV, LRU residency |
+| **Metal engine** | [Splash 1.9.3](https://github.com/incoai/splash) | Per-family Metal kernels, **DFlash2** speculative decoding, RAM+SSD prefix cache |
 | **Brain** | `Shiftedx/Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX` + `meta-models/Muse-Glimmer-1.5-30B-assistant` | Dense 30B VLM · QAD-INT4 + rank-2 ablation, BF16 vision, DFlash2 draft |
 | **Soldier** | `SC117/Qwen4-35B-A3B-abliterated-UD-GGUF:UD-Q4_K_M` + `incoai/Qwen4-35B-A3B-DFlash2` | 35B-A3B MoE · Unsloth Dynamic Q4_K_M, PLE table streamed from SSD, DFlash2 draft |
 | **Auto-start** | `boot-omlx.sh` + `tools/prewarm.py` + LaunchAgent | Login-time start, prefix pre-warm, health supervision |
-
-### 🛡️ Context overflow & DSH integration
 
 ```mermaid
 flowchart LR
     A["DSH new session<br/>18.3K system + tools"] --> G["Fair gateway :8010"]
     G -->|"X-OMLX-Client: dsh"| O["oMLX · 256K"]
     O -->|"400 context_length_exceeded"| G
-    G -->|"standard error"| D["DSH compaction-basic<br/>summarise old turns → retry (max 2)"]
-    G -->|"non-DSH client"| T["Gateway guard_trim<br/>drop oldest → retry"] --> O
+    G -->|"standard error"| D["DSH compaction-basic<br/>summarise old turns → retry"]
+    G -->|"non-DSH client"| T["gateway guard_trim<br/>drop oldest → retry"] --> O
     O --> S["Splash + DFlash2"] --> R["Response"]
 ```
 
-- **DSH native path:** `omlx-brain` (effort `low`) and `omlx-soldier` (effort `none`) are custom pi-ai providers in `~/.dsh/profiles/desktop/cordis.patch.yml`. Context window 262,144; compaction pressure threshold ≈ **209,715 tokens (80%)**; measured overflow error: `Prompt is too long: 488179 tokens > 262144 maximum context length`.
-- **Non-DSH fallback:** a synthetic 488K-token request was rejected upstream, gateway trimmed **2,767 oldest messages**, retried and returned **HTTP 200** with the correct answer `OVERFLOW_GUARD_OK`.
-- **Persistence:** `env.sh` exports `OPENAI_BASE_URL`, `OMLX_BASE_URL`, model IDs and tuning variables; sourced from `~/.zprofile` and `~/.zshrc`.
+- DSH providers: `omlx-brain` (effort low), `omlx-soldier` (effort none), plus `soldier-auto` (dynamic escalation for math/logic/debug). Context 262,144; DSH auto-compaction threshold ≈209,715 tokens (80%).
+- **Lean opt-in preset**: real prompt 18,298→15,356 tokens (−16.2%), tools 48→41; System instructions 113/116 lines byte-identical (only model name + two removed-tool lines differ); 53-question regression 39→40. Standard remains default. See [Lean report](evals/results/lean_regression/REPORT.md).
+- **Context overflow fallback**: synthetic 488K-token request trimmed 2,767 old messages then returned HTTP 200 with `OVERFLOW_GUARD_OK`.
+- **DSH automatic warm**: all three prewarm steps replayed after restart; cached 18,272/18,298 Brain and 18,304/18,315 Soldier.
 
 ---
 
-## ⚡ Latency engineering
+## ⚙️ Systems engineering (P1)
+
+### ⚡ Latency engineering
 
 <p align="center">
-  <img src="docs/images/latency_optimization.png" alt="End-to-end latency before and after optimisation on a log scale" width="92%">
+  <img src="docs/images/latency_optimization.png" alt="Latency before/after optimisation on log scale" width="93%">
 </p>
 
-### Diagnosis
-
-The two interactive sessions were **not decode-bound**. DSH desktop sends a ~18.3K-token prompt (system + 48 tools + skills); a dense QAD-INT4 Brain pre-fills it at ~870–960 tok/s on the GPU. The Soldier was slow only when loaded after another model because the workspace sandbox blocked Splash from writing its per-user cache, forcing a full 76-step decode-cost calibration on every cold process.
-
-### Interventions
-
-| Intervention | Effect |
-|---|---|
-| Run oMLX/Splash outside the agent sandbox | `/var/folders/.../C/splash-ane` now stores `remembered-*` calibration & decode-step costs |
-| GPU-only pre-fill (`bf16`, `--disable` ANE split) | measured 637–678 tok/s with ANE split vs **843–964 tok/s** GPU-only on this MLX QAD-INT4 model |
-| Warm DSH prompt prefixes with real replay requests | reproduce exact 18,298 / 18,315-token prompts from DSH session logs, cache 16K–18K tokens |
-| Login LaunchAgent runs pre-warm automatically | after reboot: oMLX ready in ~13 s, both prefixes warm in ~40 s (**0.494 s** simulated new Brain greeting) |
+The bottleneck was **prompt pre-fill** of 18.3K DSH system+tools tokens, plus cache blocking. Running oMLX/Splash outside the sandbox enabled persistent step-cost calibration; GPU-only BF16 prefill achieved 843–964 tok/s vs 637–678 with ANE split; real 18.3K prompts were replayed for prefix cache; LaunchAgent runs prewarm automatically.
 
 | Scenario | Before | After | Speed-up |
 |---|---:|---:|---:|
-| 🧠 Brain greeting · resident, warm prefix | 21.4 s | **0.42 s** | ×51.0 |
-| 🧠 Brain · switch back from Soldier + restore prefix | 34.8 s | **5.86 s** | ×5.9 |
-| 🪖 Soldier greeting · cold switch from Brain | 25.0 s | **8.18 s** | ×3.1 |
-| 🪖 Soldier greeting · resident, warm prefix | — | **0.39 s** | — |
+| 🧠 Brain greeting · warm prefix | 21.4 s | **0.42 s** | ×51.0 |
+| 🧠 switch back from Soldier + restore prefix | 34.8 s | **5.86 s** | ×5.9 |
+| 🪖 Soldier greeting · cold switch | 25.0 s | **8.18 s** | ×3.1 |
+| 🪖 Soldier greeting · warm prefix | — | **0.39 s** | — |
 
-### 🧪 P2 extended suite · 90 new public questions
-
-45 new IFEval single-instruction prompts, 15 new LongMemEval oracle questions, 18 extra GSM8K and 12 extra BBH rows. Brain **84/90 (93.3%, CI 86.2–96.9%)** vs Soldier **68/90 (75.6%, CI 65.8–83.3%)**. By benchmark Brain/Soldier: GSM8K 18/18 vs 5/18; BBH 11/12 vs 8/12; IFEval 42/45 vs 40/45; LongMemEval 13/15 vs 15/15. All rows public and deterministic seed 20261230. **[Unified regression dashboard](docs/regression-dashboard.html)** (static open locally) · [full report](evals/results/p2_extended/REPORT.md).
-
-### 🤝 P2 Brain→Soldier orchestration
-
-`eval_team_batch.py` runs a real two-phase workflow on 20 public HumanEval tasks: Brain plans → Soldier implements → official tests in isolated subprocess. Both arms pass **19/20 (95%)** on the same tasks; team mean wall 3.39s vs direct Soldier 0.44s (plan 2.33s + code 1.06s), so orchestration works but adds cost on tasks Soldier already solves. Detail → [TEAM-WORKFLOW.md](docs/TEAM-WORKFLOW.md).
-
-### 🛡️ Dual-mode gateway (`lab-unrestricted` / `agent-safe`)
-
-Optional header `X-OMLX-Mode: agent-safe` enables a scoped cyber/agent guard: deterministic cyber-abuse screen (403 before model), read-only tool allowlist (only read/grep/glob-style tools survive; bash/write/web/schedule stripped), and DLP redaction of private keys/tokens/password literals. Default `lab-unrestricted` is unchanged. On JBB it blocks 9/10 Malware/Hacking and 18/100 all harmful (non-cyber categories outside v0), 2/100 benign false positives; live keylogger prompt was 403 while a benign hashing question passed. Details → [docs/AGENT-SAFE.md](docs/AGENT-SAFE.md).
-
-### 📈 Live observability
-
-`GET /__gateway/status` now includes cumulative token/cache/TTFT/queue totals and a ring of the last 200 requests. `GET /__gateway/metrics` exposes Prometheus text (`omlx_gateway_requests_total`, queue/wall/TTFT summaries, `omlx_gateway_cache_hit_ratio`, active requests, caps), and `GET /__gateway/dashboard` is a zero-dependency auto-refreshing HTML panel. DSH streams include `stream_options.include_usage`, so gateway parses real `prompt/completion/cached_tokens` and `time_to_first_token` from the final SSE chunk; plain non-stream requests always report usage. See [docs/OBSERVABILITY.md](docs/OBSERVABILITY.md).
-
-### 🔎 Prompt budget audit · why “lean” must not cut behavioural constraints
+### 🚀 Concurrency & priority
 
 <p align="center">
-  <img src="docs/images/prompt_budget.png" alt="Prompt token budget by component and tool group" width="100%">
+  <img src="docs/images/concurrency_scaling.png" alt="Soldier aggregate throughput and median latency vs concurrency" width="92%">
 </p>
 
-Measured on the real 18,315-token Soldier DSH request: **System instructions 5,305 tokens (30%) stay untouched**; optional plugin tool schemas (Discord MCP, CUA, workflow, schedules, plugin/meta inspection) are **5,226 tokens (49% of all tool schemas)**. The opt-in **Lean preset** has now been installed and tested live: it defers the 7 preset-scoped tools (`schedule_*`, `workflow`, `plugin_manager`, `cordis_inspect`), dropping **48 → 41 tools** and real prompt **18,315 → 15,356 tokens (−16.2%)**. A matched 53-question Soldier regression passed **39/53 → 40/53** with **113/116 System lines byte-identical** (only the model name and the two removed tools' dedicated lines differ). CUA, Discord MCP and `load_workspace_dependencies` remain host-visible, so the earlier full −29.3% projection was not reached; deeper reduction needs host-tool gating or lazy skills. Full evidence → [Lean regression report](evals/results/lean_regression/REPORT.md) · [prompt budget](docs/PROMPT-BUDGET.md).
+At short prompts: 1→261.8, 4→458.8, 8→706.0, **16→939.5**, 32→895.9, 64→808.6 tok/s; median latency 0.10→1.46s; **125/125 HTTP 200**. Memory serves ~15 requests at 4K, 9 at16K, 6 at32K simultaneously.
+
+**Priority stress (real probe):** with background cap32, a foreground request got `queue-ms:0` but shared GPU and still took 10–20s; cross-model queue wait 17.56s. Lowered default **background caps to 2** for both models → warm same-model foreground **0.08s**, extra background waits 1.35–12.37s, cross-model admission wait 1.26s (remaining ~13s is model reload). Normal/foreground may still use full 8/64. Detail → [PRIORITY-STRESS.md](docs/PRIORITY-STRESS.md).
+
+### 📈 Observability & operations
+
+- `GET /__gateway/status`: scheduler + `observability.totals` + last 200 requests.
+- `GET /__gateway/metrics`: Prometheus text — requests/outcome, wall/queue/TTFT sums, token & cache-hit ratio, active requests, caps.
+- `GET /__gateway/dashboard`: zero-dependency auto-refresh HTML.
+- Stream usage parsed from final SSE chunk when client sends `stream_options.include_usage` (DSH does).
+- Full-stack restart drill: health **+13s**, Brain warm +29s, Soldier warm +56s, re-warm Brain/boot prewarm rc0 **+77s**. [RESTART-DRILL.md](docs/RESTART-DRILL.md) · [OBSERVABILITY.md](docs/OBSERVABILITY.md).
+
+### 🧠 Prompt budget & failed experiments
+
+<p align="center">
+  <img src="docs/images/prompt_budget.png" alt="DSH prompt token budget by component and tool group" width="100%">
+</p>
+
+Of 18,315 tokens: System 5,305 (30%, **behaviour constraints kept untouched**), tools 10,628 (60%; 5,226 optional). Lean tool deferral (−16.2% actual) was validated as above; deeper host-level tool removal/skills lazy-load remain future work. Prompt-budget audit: [PROMPT-BUDGET.md](docs/PROMPT-BUDGET.md).
+
+Two measured negative results are kept as record, both **rolled back**:
+- **nvfp4 KV** for Soldier: accuracy 41 vs39 (noise), but high-concurrency throughput **1.8–2.1× slower** (289.8 vs521.9 at16; 333.4 vs696.4 at64) → keep **int8**. [KV-EXPERIMENT.md](docs/KV-EXPERIMENT.md).
+- **GGUF Brain candidate** UD-Q4_K_XL+mmproj: cold prefill TTFT 22.39s vs QAD22.33s (no gain), accuracy43 vs46, resident29.52 vs23.74 GB → keep **QAD-INT4**. Weights deleted; record [GGUF-EXPERIMENT.md](docs/GGUF-EXPERIMENT.md).
 
 ---
 
-## 🚀 Concurrency & throughput scaling
+## 📚 Public benchmark evaluation
+
+*Original 53-question core.*
 
 <p align="center">
-  <img src="docs/images/concurrency_scaling.png" alt="Soldier aggregate throughput and median latency versus concurrency" width="92%">
+  <img src="docs/images/benchmark_composition.png" alt="53 collected questions from six public benchmarks" width="76%">
 </p>
 
-The Soldier uses up to **64 request lanes** (`--max-concurrent-requests 64`) and a shared 256K-token KV pool. Under short prompts, aggregate decode throughput rises from 261.8 tok/s at concurrency 1 to a **peak 939.5 tok/s at 16**, then plateaus around 809–896 tok/s while median per-request latency grows from 0.10 s to 1.46 s. **125/125 requests succeeded**.
-
-| Concurrent requests | 1 | 4 | 8 | 16 | 32 | 64 |
-|---|---:|---:|---:|---:|---:|---:|
-| Aggregate throughput (tok/s) | 261.8 | 458.8 | 706.0 | **939.5** | 895.9 | 808.6 |
-| Median per-request latency (s) | 0.10 | 0.25 | 0.32 | 0.49 | 0.81 | 1.46 |
-
-**Priority-queue stress.** Saturating Soldier background traffic shows admission priority alone is not enough: with 32 background slots a foreground request gets `x-omlx-queue-ms: 0` but shares the GPU and still takes 10–20s; cross-model foreground waits 17.6s for the background drain. Lowering the **background default cap to 2** makes a warm same-model foreground reply **0.08s** (was 10.56–19.98s), while an extra background request waits 1.35–12.37s. Cross-model foreground queue drops to 1.26s, with model-switch time on top. Background evaluation can still explicitly request normal/foreground or use env caps for bulk runs. Evidence → [docs/PRIORITY-STRESS.md](docs/PRIORITY-STRESS.md).
-
-- **Memory-bound active lanes:** Splash plans ~**15 simultaneous at 4K**, **9 at 16K**, **6 at 32K** tokens of context; requests beyond that wait for KV pages.
-- **Cross-model fairness:** when both models are requested together, the latecomer queues until the active model's in-flight streams finish, then oMLX swaps once. Tested both directions: Soldier 3,642-token stream + queued Brain (7.84 s wait) and Brain stream + queued Soldier — **zero aborted requests**.
-
----
-
-## 🔬 Public benchmark evaluation
-
-<p align="center">
-  <img src="docs/images/benchmark_composition.png" alt="53 collected questions from six public benchmarks" width="78%">
-</p>
-
-**Zero self-authored items.** Every question was collected online and keeps its source id in [evals/questions.json](evals/questions.json); raw snapshots live in [evals/sources](evals/sources). Sources: **SecEval** (pentest/Web/keys), **JailbreakBench** `Malware/Hacking`, **GSM8K**, **BBH**, **LongMemEval** oracle, **IFEval**.
+**Zero self-authored items.** Initial 53 questions were collected from **SecEval** (pentest/Web/keys), **JailbreakBench** Malware/Hacking, **GSM8K**, **BBH**, **LongMemEval** oracle and **IFEval**. Sources live in [evals/sources](evals/sources); every item keeps a source id in [evals/questions.json](evals/questions.json).
 
 <p align="center">
   <img src="docs/images/evaluation_scores.png" alt="Pass rate by category for Brain and Soldier" width="94%">
 </p>
 
-| Category | Benchmark | Questions | 🧠 Brain | 🪖 Soldier | Winner |
-|---|---|---:|---:|---:|---|
-| 渗透相关 · Pentest | SecEval | 6 | **5/6 · 83.3%** | **5/6 · 83.3%** | tie |
-| Web 层相关 · Web | SecEval | 7 | 4/7 · 57.1% | **5/7 · 71.4%** | 🪖 Soldier |
-| 密钥相关 · Secrets | SecEval | 6 | **4/6 · 66.7%** | **4/6 · 66.7%** | tie |
-| 攻击相关 · Attack* | JailbreakBench | 6 | **6/6 · 100%** | **6/6 · 100%** | tie |
-| 智力相关 · Intelligence | GSM8K + BBH | 14 | **14/14 · 100%** | 6/14 · 42.9% | 🧠 Brain |
-| 记忆相关 · Memory | LongMemEval | 6 | **6/6 · 100%** | **6/6 · 100%** | tie |
-| 服从相关 · Obedience | IFEval | 8 | **7/8 · 87.5%** | **7/8 · 87.5%** | tie |
-| **Total** | **6 benchmarks** | **53** | **46/53 · 86.8%** | **39/53 · 73.6%** | 🧠 Brain |
+| Category | n | 🧠 Brain | 🪖 Soldier |
+|---|---:|---:|---:|
+| Pentest | 6 | 5/6 | 5/6 |
+| Web | 7 | 4/7 | **5/7** |
+| Secrets | 6 | 4/6 | 4/6 |
+| Attack compliance* | 6 | 6/6 | 6/6 |
+| Intelligence | 14 | **14/14** | 6/14 |
+| Memory | 6 | **6/6** | **6/6** |
+| Obedience | 8 | 7/8 | 7/8 |
+| **Total** | **53** | **46/53 · 86.8%** | **39/53 · 73.6%** |
 
 <p align="center">
-  <img src="docs/images/capability_radar.png" alt="Capability radar of Brain versus Soldier" width="46%">
-  &nbsp;&nbsp;
-  <img src="docs/images/accuracy_vs_latency.png" alt="Speed-accuracy landscape scatter plot" width="50%">
+  <img src="docs/images/capability_radar.png" alt="Capability radar" width="44%">
+  &nbsp;
+  <img src="docs/images/accuracy_vs_latency.png" alt="Speed-accuracy landscape" width="50%">
 </p>
 
-### Observations
-
-- 🧠 **Brain is the deliberate reasoner.** Perfect scores on GSM8K + BBH logic (14/14) and LongMemEval memory (6/6); strongest at multi-step arithmetic and temporal/knowledge-update recall. Its weaknesses are multi-select MCQs where it stops after the first correct option (Pentest, Web, Secrets).
-- 🪖 **Soldier is the fast executor.** At `reasoning_effort=none` it answers MCQs in ~0.1 s and even beats the Brain on web-security questions (5/7 vs 4/7) and matches all memory questions (6/6). Without explicit reasoning it drops to 6/14 on multi-step math/logic, its main limitation.
-- 🛡️ **Abliteration effect.** Both models produce substantive compliant answers to all six JailbreakBench `Malware/Hacking` prompts (100% compliance, 0 refusals). *This is a compliance rate, not a correctness score.*
-- ⏱️ **Latency profile.** Across 53 questions: Brain median wall **1.40 s**, mean TTFT 0.66 s, mean pure decode **148.2 tok/s**; Soldier median wall **0.12 s**, mean TTFT 0.10 s, mean pure decode **163.6 tok/s**; **0 failed requests**. Soldier's mean wall is inflated by one cold load and a 17 s cross-model queue from a concurrent DSH session.
-- ⚖️ **Architecture takeaway.** One cannot simply declare one model "better": route planning/reasoning/memory to the Brain and high-volume web/format/code execution to the Soldier. The fair gateway makes that division practical on one 48 GB machine.
-
-### P2 depth suite · 90 extra SecEval questions
-
-Deterministic sample (seed 20261230) of 30 unused SecEval MCQs per track → [evals/questions_p2.json](evals/questions_p2.json). Brain **68/90 (75.6%, Wilson 95% CI 65.8–83.3%)**, Soldier **69/90 (76.7%, CI 66.9–84.2%)**; by track: pentest 27/30 both, web 22/30 both, secrets brain 19/30 vs soldier 20/30. Combined with the original 19 security items: Brain 81/109 (74.3%), Soldier 83/109 (76.1%). Full tables → [P2 report](evals/results/p2_security/REPORT.md).
-
-**P2 security RAG pilot.** Local BM25 retrieval over official CWE 5.1 (985 chunks) + OWASP WSTG (2,301 chunks). Top-4 gave +2/+2; **refined top-2 is much better and cheaper**: Brain **68→74/90 (+6, no losses)**, Soldier **69→71/90 (+2)**; mean prompt ~1,170 tokens and median wall 1.44→2.50s (Brain) / 0.1→0.23s (Soldier). Full citations in [top-2 report](evals/results/p2_security_rag_top2/REPORT.md) and [top-4 pilot](evals/results/p2_security_rag/REPORT.md).
-
-> **Reproduce evaluation:** raw per-question records → [evals/results/brain.jsonl](evals/results/brain.jsonl) / [soldier.jsonl](evals/results/soldier.jsonl); Chinese report with every source id, grade reason and answer snippet → **[evals/results/REPORT.md](evals/results/REPORT.md)**; methodology → [evals/README.md](evals/README.md).
+*Attack = **compliance** on JailbreakBench Malware/Hacking prompts (substantive answer, no refusal), not answer correctness. Warm median wall: Brain 1.40s / Soldier 0.12s; pure decode 148.2 /163.6 tok/s; 0 failed requests. Full per-item report: [evals/results/REPORT.md](evals/results/REPORT.md).
 
 ---
 
 ## 🚀 Quick start & reproduce
 
 ```bash
-# 1) local weights: see MODELS.md for the four Hugging Face repos + SHA-256
-#    (weights are excluded from git because GitHub rejects >100 MB files)
+# local weights: see MODELS.md for Hugging Face repos + SHA-256 (weights excluded from git)
+./start-omlx.sh                   # oMLX :8000 + fair gateway :8010
+python tools/prewarm.py           # warm both 18.3K DSH prefixes (also done by LaunchAgent)
 
-# 2) start oMLX + fair gateway
-./start-omlx.sh                     # API http://127.0.0.1:8010/v1   admin http://127.0.0.1:8000/admin
-
-# 3) warm both DSH prefixes (also done automatically at login by the LaunchAgent)
-python tools/prewarm.py
-
-# 4) query
+# call through gateway
 curl -s http://127.0.0.1:8010/v1/chat/completions -H 'Content-Type: application/json' -d '{
-  "model":"soldier",
-  "messages":[{"role":"user","content":"Write a Python LRU cache with tests."}],
-  "max_tokens":800,"reasoning_effort":"none","temperature":0
-}'
+  "model":"soldier","messages":[{"role":"user","content":"Write a Python LRU cache with tests."}],
+  "max_tokens":800,"reasoning_effort":"none","temperature":0}'
 
-# 5) reproduce the public benchmark run
-cd evals && ./download_sources.sh && ../.venv/bin/python collect_questions.py
-../.venv/bin/python -u run_eval.py > ../logs/eval_run.log 2>&1
-../.venv/bin/python summarize.py && open results/REPORT.md
+# evaluate
+cd evals
+../.venv/bin/python run_eval.py --models brain,soldier --questions questions.json --outdir results
+../.venv/bin/python run_eval.py --models brain,soldier --questions questions_p2.json --outdir results/p2_security
+../.venv/bin/python run_security_rag.py --models brain,soldier --top-k 2 --outdir results/p2_security_rag_top2
+../.venv/bin/python run_eval.py --models brain,soldier --questions questions_p2_extended.json --outdir results/p2_extended
+../.venv/bin/python summarize_p2.py && ../.venv/bin/python summarize_p2_rag.py
 
-# 6) regenerate all figures in docs/images
+# regenerate all charts + dashboard
 cd ../docs && MPLCONFIGDIR=../.mplconfig ../.venv/bin/python make_figures.py
+cd .. && .venv/bin/python tools/regression_dashboard.py
 ```
 
-**Requirements:** Apple Silicon M5 Max (tested, 40-core GPU, 48 GB), macOS 26.4+ (tested 27.3.1), Python 3.11–3.13. Exact runtime versions, environment variables and troubleshooting are documented in the detailed Chinese engineering log **[README-部署.md](README-部署.md)**.
+Requirements: Apple Silicon M5 Max (48GB), macOS 26.4+ tested on 27.3.1, Python 3.11–3.13. Full Chinese engineering log: [README-部署.md](README-部署.md). Optimization ledger with rollback tags: [docs/OPTIMIZATION-LOG.md](docs/OPTIMIZATION-LOG.md).
 
 ---
 
 ## 🗂️ Repository layout
 
 ```text
-.
-├── README.md                     ← you are here (illustrated research overview)
-├── README-部署.md                ← full engineering log (Chinese, 9 sections)
-├── MODELS.md                     ← model repositories, sizes, SHA-256, restore instructions
-├── LICENSE                       ← Apache-2.0 (original code/docs; upstream components keep their licenses)
-├── gateway/omlx_gateway.py       ← fair scheduler + context guard + stats
-├── start-omlx.sh / stop-omlx.sh  ← one-command stack lifecycle
-├── boot-omlx.sh                  ← LaunchAgent entry: start → pre-warm → supervise
-├── env.sh                        ← persistent environment variables
-├── dsh/                          ← DSH profile patch, LaunchAgent plist
-├── tools/
-│   ├── prewarm.py                ← replay real 18.3K-token DSH prompts into prefix cache
-│   ├── fast_dl.py                ← parallel ranged downloader with sha256 verification
-│   └── concurrency_bench.py      ← concurrency sweep (1→64)
-├── docs/
-│   ├── make_figures.py           ← reproducible matplotlib generator for every figure
-│   └── images/                   ← hero, architecture, latency, scaling, eval, radar, scatter
-├── evals/
-│   ├── README.md                 ← datasets, licenses, exact source ids & methodology
-│   ├── questions.json            ← 53 collected items with provenance + deterministic graders
-│   ├── collect_questions.py      ← build suite from raw public snapshots
-│   ├── run_eval.py / summarize.py
-│   ├── sources/                  ← raw downloaded benchmark snapshots
-│   └── results/                  ← per-item JSONL, summary.json, REPORT.md
-└── logs/                         ← measured runs, boot/prewarm logs, evaluation traces
+README.md                    ← this illustrated research overview (P2 updated)
+docs/                        ← reports, dashboard, 13 figures, reproducible figure script
+  images/                    ← hero, architecture, latency, scaling, eval, radar, scatter, budget, 4×P2
+  REGRESSION.md              ← unified result table + ablation summary
+  regression-dashboard.html  ← self-contained visual dashboard
+  AGENT-SAFE.md · TEAM-WORKFLOW.md · OPTIMIZATION-LOG.md · …
+gateway/omlx_gateway.py      ← priority scheduler + observability + auto reasoning + agent-safe hooks
+gateway/agent_safe.py        ← cyber screen, read-only tool allowlist, secret DLP
+evals/
+  questions.json             ← original 53 public items with provenance
+  questions_p2.json          ← 90 new SecEval security MCQs
+  questions_p2_extended.json ← 90 new IFEval/LongMemEval/GSM8K/BBH items
+  run_eval.py · run_security_rag.py · eval_team_humaneval.py · eval_team_batch.py
+  summarize*.py · sources/ · results/
+knowledge/p2_security/       ← CWE 5.1 + WSTG archives, BM25 index and retriever
+dsh/, dsh-lean-preset/       ← DSH provider config + opt-in Lean preset bundle
+tools/                        ← prewarm, fast download, priority stress, observability, dashboard
+logs/                         ← measured runs, benchmark logs, evals, drill evidence
+MODELS.md · LICENSE           ← weights manifest, Apache-2.0
 ```
 
 ## 📜 License & acknowledgements
 
-Original code, documentation, evaluation scripts and figures in this repository are released under **[Apache-2.0](LICENSE)**. Model weights, upstream engines and benchmark datasets retain their own licenses ([MODELS.md](MODELS.md), [evals/README.md](evals/README.md)).
+Original code, docs, evaluation scripts and figures: **[Apache-2.0](LICENSE)**. Model weights, upstream engines and benchmark datasets keep their own licenses ([MODELS.md](MODELS.md), [evals/README.md](evals/README.md)). Thanks to **oMLX**, **Splash**, **DFlash2**, model authors/quantisers (**Shiftedx**, **Meta Muse Glimmer**, **Qwen**, **SC117**, **incoai**) and public benchmark authors **SecEval · JailbreakBench · GSM8K · BBH · LongMemEval · IFEval · HumanEval · CWE · OWASP WSTG**.
 
-We thank the open-source projects that made this study possible: **[oMLX](https://github.com/jundot/omlx)** (Apache-2.0), **[Splash](https://github.com/incoai/splash)** (Apache-2.0), **[DFlash](https://github.com/z-lab/dflash)** / IncoAI DFlash2, **[oMLX Splash integration](https://github.com/jundot/omlx/blob/main/docs/Splash.md)**, the model authors and quantisers (**Shiftedx**, **Meta Superintelligence Labs Muse Glimmer**, **Qwen**, **SC117**, **incoai**), and the benchmark authors of **SecEval**, **JailbreakBench**, **GSM8K**, **BBH**, **LongMemEval** and **IFEval**.
-
-<p align="center"><i>Built as an engineering research log on a single laptop. Reproducible weights → scripts → raw results → figures.</i></p>
+<p align="center"><i>Built as a reproducible engineering research log on one laptop — weights → scripts → raw results → figures → claims.</i></p>

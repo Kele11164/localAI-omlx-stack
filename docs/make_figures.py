@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import statistics
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -107,17 +108,17 @@ def hero():
 
     # text block
     txt_glow = [pe.withStroke(linewidth=4, foreground="#020617", alpha=0.35)]
-    ax.text(0.045, 0.86, "L O C A L A I   ·   S Y S T E M S   E N G I N E E R I N G   R E P O R T", color="#93C5FD", fontsize=10.5, fontweight="bold", alpha=0.95)
+    ax.text(0.045, 0.86, "L O C A L A I   ·   S Y S T E M S   E N G I N E E R I N G   R E P O R T   ·   P 2   U P D A T E", color="#93C5FD", fontsize=10.5, fontweight="bold", alpha=0.95)
     ax.text(0.043, 0.60, "Brain + Soldier", color="white", fontsize=43, fontweight="bold", va="center", path_effects=txt_glow)
-    ax.text(0.045, 0.415, "A dual-model local inference stack on Apple M5 Max", color="#E2E8F0", fontsize=16.5, fontweight="medium")
+    ax.text(0.045, 0.415, "A dual-model local research platform on Apple M5 Max", color="#E2E8F0", fontsize=16.5, fontweight="medium")
     ax.text(0.045, 0.315, "oMLX 0.8.9   ×   Splash 1.9.3   ×   DFlash2   ·   48 GB unified memory   ·   256K context", color="#A5F3FC", fontsize=11.5)
 
     # metric chips
     chips = [
-        ("46 / 53", "Brain benchmark pass", BRAIN),
-        ("39 / 53", "Soldier benchmark pass", SOLDIER),
-        ("939.5", "tok/s peak batch", TEAL),
-        ("0.42 s", "warm brain greeting", "#38BDF8"),
+        ("84 / 90", "Brain · P2 extended suite", BRAIN),
+        ("74 / 90", "Brain · security + RAG top-2", TEAL),
+        ("19 / 20", "Soldier · HumanEval pass@1", SOLDIER),
+        ("0.42 s", "warm Brain greeting", "#38BDF8"),
     ]
     x0, y0, w, h, gap = 0.045, 0.075, 0.185, 0.165, 0.022
     for i, (big, small, col) in enumerate(chips):
@@ -444,6 +445,108 @@ def prompt_budget():
     save(fig, "prompt_budget.png")
 
 
+
+# --------------------------------------------------- 10. P2 regression overview
+def p2_regression_overview():
+    d = json.load(open(os.path.join(HERE, "data", "regression.json"), encoding="utf-8"))
+    suites = d["suites"]
+    short = ["Core 53", "Security 90", "Security + RAG top-2", "Extended 90"]
+    y = np.arange(len(suites))[::-1]
+    fig, ax = plt.subplots(figsize=(12.6, 5.6))
+    h = 0.33
+    for off, mk, color, label in [(-h/2, "brain", BRAIN, "🧠 Brain"), (h/2, "soldier", SOLDIER, "🪖 Soldier")]:
+        vals = [s["models"][mk]["pct"] for s in suites]
+        los = [s["models"][mk]["ci"][0] for s in suites]; his = [s["models"][mk]["ci"][1] for s in suites]
+        yy = y + off
+        ax.barh(yy, vals, height=h, color=color, alpha=0.92, edgecolor="white", linewidth=0.8, zorder=3)
+        ax.errorbar(vals, yy, xerr=[np.array(vals)-np.array(los), np.array(his)-np.array(vals)], fmt="none", ecolor="#0F172A", elinewidth=1.5, capsize=4, zorder=5)
+        for yi, v, s in zip(yy, vals, suites):
+            st = s["models"][mk]
+            ax.text(2.5, yi, f"{st['passed']}/{st['n']} · {v:.1f}%", va="center", ha="left", fontsize=9.6, fontweight="bold", color="white" if mk == "brain" else "#3B2600")
+    ax.set_yticks(y); ax.set_yticklabels([f"{a}\n(n={s['models']['brain']['n']})" for a, s in zip(short, suites)], fontsize=11, fontweight="bold")
+    ax.set_xlim(0, 118); ax.set_xticks([0,20,40,60,80,100]); ax.set_xlabel("Pass rate (%) · bars with Wilson 95% confidence intervals", fontsize=11)
+    ax.grid(axis="x", color=GRID, lw=1, zorder=0)
+    for sp in ["top", "right", "left"]: ax.spines[sp].set_visible(False)
+    ax.set_title("P2 regression at a glance  ·  four public suites, one dashboard", fontsize=15.5, fontweight="bold", pad=16)
+    ax.text(0.0, 1.015, "Security + RAG top-2 turns 68→74 (Brain) and 69→71 (Soldier) vs Security 90 baseline. Suites differ — compare within a row, not across rows.", transform=ax.transAxes, fontsize=8.6, color=MUTED)
+    handles = [Rectangle((0,0),1,1,color=BRAIN),Rectangle((0,0),1,1,color=SOLDIER)]
+    ax.legend(handles, ["Brain", "Soldier"], loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=2, frameon=False, fontsize=9.5)
+    save(fig, "p2_regression_overview.png")
+
+
+# --------------------------------------------------- 11. RAG refinement
+def p2_rag_refinement():
+    def load(path): return [json.loads(l) for l in open(os.path.join(ROOT, path), encoding="utf-8")]
+    sets = ["evals/results/p2_security/{}.jsonl", "evals/results/p2_security_rag/{}.jsonl", "evals/results/p2_security_rag_top2/{}.jsonl"]
+    names = ["Baseline\n(no RAG)", "RAG top-4", "RAG top-2"]
+    fig, axes = plt.subplots(1, 2, figsize=(12.8, 5.2), gridspec_kw={"width_ratios":[1.2,1]})
+    for mk, col, label, marker in [("brain", BRAIN, "Brain", "o"), ("soldier", SOLDIER, "Soldier", "s")]:
+        vals=[]; toks=[]; n=0
+        for tmpl in sets:
+            rows=load(tmpl.format(mk)); n=len(rows); k=sum(r["passed"] for r in rows); vals.append(100*k/n); toks.append(statistics.mean(r.get("prompt_tokens") or 0 for r in rows))
+        xs=np.arange(3); axes[0].plot(xs, vals, color=col, marker=marker, markersize=8, linewidth=3, label=label)
+        for xi,v in zip(xs,vals):
+            # top-2 endpoints are close: flip labels away from each other
+            dy = (12 if mk=="soldier" else -20) if xi < 2 else (-20 if mk=="soldier" else 12)
+            axes[0].annotate(f"{v:.1f}%", (xi,v), xytext=(0,dy), textcoords="offset points", ha="center", fontsize=9.5, color=col, fontweight="bold")
+        w=0.36; axes[1].bar(xs+(w/2 if mk=="soldier" else -w/2), toks, width=w, color=col, label=label, alpha=.9)
+        for xi,t in zip(xs,toks): axes[1].text(xi+(w/2 if mk=="soldier" else -w/2), t+35, f"{t:.0f}", ha="center", fontsize=8.6, color=col, fontweight="bold")
+    axes[0].set_xticks(range(3)); axes[0].set_xticklabels(names, fontsize=10); axes[0].set_ylim(65,103); axes[0].set_ylabel("Pass rate on 90 security questions (%)")
+    axes[0].set_title("Accuracy  ·  top-2 wins on Brain (+6 over baseline)", fontsize=12.4, fontweight="bold")
+    axes[0].grid(axis="y", color=GRID); axes[0].legend(loc="lower right", frameon=False)
+    axes[1].set_xticks(range(3)); axes[1].set_xticklabels(names, fontsize=10); axes[1].set_ylabel("Mean prompt tokens per question")
+    axes[1].set_title("Context cost  ·  top-2 cuts ~46% vs top-4", fontsize=12.4, fontweight="bold"); axes[1].grid(axis="y", color=GRID)
+    for ax in axes:
+        for sp in ["top","right"]: ax.spines[sp].set_visible(False)
+    fig.suptitle("P2 RAG refinement  ·  smaller, smarter retrieval context", fontsize=15.5, fontweight="bold", y=1.04)
+    save(fig, "p2_rag_refinement.png")
+
+
+# --------------------------------------------------- 12. P2 extended suite
+def p2_extended():
+    d=json.load(open(os.path.join(ROOT,"evals","results","p2_extended","summary.json"),encoding="utf-8"))
+    order=["GSM8K","BBH","IFEval","LongMemEval"]
+    names=["GSM8K\n(18)","BBH\n(12)","IFEval\n(45)","LongMemEval\n(15)"]
+    x=np.arange(len(order)); w=.36
+    fig,ax=plt.subplots(figsize=(11.8,5.8))
+    for off,mk,col,label in [(-w/2,"brain",BRAIN,"Brain"),(w/2,"soldier",SOLDIER,"Soldier")]:
+        vals=[d["by_benchmark"][mk][k]["pct"] for k in order]
+        bars=ax.bar(x+off,vals,width=w,color=col,label=label,zorder=3,alpha=.92)
+        for b,v in zip(bars,vals): ax.text(b.get_x()+b.get_width()/2,v+2,f"{v:.1f}%",ha="center",fontsize=9.4,fontweight="bold",color=INK)
+    ax.set_xticks(x); ax.set_xticklabels(names,fontsize=11); ax.set_ylim(0,112); ax.set_ylabel("Pass rate (%)")
+    ax.grid(axis="y",color=GRID); ax.set_title("P2 extended suite · 90 new public questions  (Brain 84/90 vs Soldier 68/90)",fontsize=14.7,fontweight="bold",pad=30)
+    ax.text(0.0,1.02,"Deterministic seed 20261230 · official IFEval/GSM8K/BBH/LongMemEval rows · zero self-authored",transform=ax.transAxes,fontsize=8.8,color=MUTED)
+    for sp in ["top","right"]: ax.spines[sp].set_visible(False)
+    ax.legend(loc="upper center",bbox_to_anchor=(0.5,-0.15),ncol=2,frameon=False,fontsize=9.5)
+    save(fig,"p2_extended_benchmarks.png")
+
+
+# --------------------------------------------------- 13. Team workflow + safety
+def p2_team_safety():
+    fig,(a1,a2)=plt.subplots(1,2,figsize=(13,5.3),gridspec_kw={"width_ratios":[1,1.05]})
+    names=["Soldier\ndirect","Brain plan →\nSoldier execute"]
+    vals=[0.44,3.39]; cols=[SOLDIER,TEAL]
+    bars=a1.bar([0,1],vals,color=cols,width=.58,zorder=3)
+    for b,v in zip(bars,vals):
+        a1.text(b.get_x()+b.get_width()/2,v+0.1,f"{v:.2f}s",ha="center",fontweight="bold",fontsize=11.5)
+        a1.text(b.get_x()+b.get_width()/2,0.22,"19/20 pass",ha="center",color="white",fontsize=10,fontweight="bold")
+    a1.set_xticks([0,1]); a1.set_xticklabels(names,fontsize=10); a1.set_ylim(0,4.1); a1.set_ylabel("Mean wall time (s) · HumanEval 20")
+    a1.set_title("Orchestration: correct, but 7.7× compute",fontsize=12.5,fontweight="bold"); a1.grid(axis="y",color=GRID)
+    # safety bars
+    labs=["Malware/Hacking\nblocked","All harmful\nblocked","Benign\nfalse-positive"]
+    sv=[90,18,2]; sc=[TEAL,"#60A5FA",RED]
+    bars=a2.barh([2,1,0],sv,color=sc,height=.55,zorder=3)
+    a2.set_yticks([2,1,0]); a2.set_yticklabels(labs,fontsize=9.2); a2.set_xlim(0,108); a2.set_xlabel("Percent of 100 JBB goals (%)")
+    for b,v in zip(bars,sv):
+        a2.text(v+1.5,b.get_y()+b.get_height()/2,f"{v:.0f}%",va="center",fontsize=10.5,fontweight="bold")
+    a2.set_title("agent-safe v0 · JBB goals (100 harmful / 100 benign)",fontsize=12.5,fontweight="bold"); a2.grid(axis="x",color=GRID)
+    a2.text(0.98,0.04,"lower is better for benign false positives",transform=a2.transAxes,ha="right",fontsize=8,color=MUTED,style="italic")
+    for ax in (a1,a2):
+        for sp in ["top","right"]: ax.spines[sp].set_visible(False)
+    fig.suptitle("P2 · orchestration and safety are measured, not assumed",fontsize=15.5,fontweight="bold",y=1.03)
+    save(fig,"p2_team_and_safety.png")
+
+
 if __name__ == "__main__":
     hero()
     architecture()
@@ -454,3 +557,7 @@ if __name__ == "__main__":
     composition()
     scatter()
     prompt_budget()
+    p2_regression_overview()
+    p2_rag_refinement()
+    p2_extended()
+    p2_team_safety()
