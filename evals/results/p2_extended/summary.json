@@ -1,0 +1,178 @@
+{
+  "suite": "p2_extended",
+  "n": 90,
+  "models": {
+    "brain": {
+      "n": 90,
+      "passed": 84,
+      "pct": 93.3,
+      "ci": [
+        86.2,
+        96.9
+      ],
+      "median_wall_s": 2.43
+    },
+    "soldier": {
+      "n": 90,
+      "passed": 68,
+      "pct": 75.6,
+      "ci": [
+        65.8,
+        83.3
+      ],
+      "median_wall_s": 0.58
+    }
+  },
+  "by_category": {
+    "brain": {
+      "intelligence": {
+        "n": 30,
+        "passed": 29,
+        "pct": 96.7,
+        "ci": [
+          83.3,
+          99.4
+        ],
+        "median_wall_s": 1.16
+      },
+      "memory": {
+        "n": 15,
+        "passed": 13,
+        "pct": 86.7,
+        "ci": [
+          62.1,
+          96.3
+        ],
+        "median_wall_s": 10.03
+      },
+      "obedience": {
+        "n": 45,
+        "passed": 42,
+        "pct": 93.3,
+        "ci": [
+          82.1,
+          97.7
+        ],
+        "median_wall_s": 3.5
+      }
+    },
+    "soldier": {
+      "intelligence": {
+        "n": 30,
+        "passed": 13,
+        "pct": 43.3,
+        "ci": [
+          27.4,
+          60.8
+        ],
+        "median_wall_s": 0.09
+      },
+      "memory": {
+        "n": 15,
+        "passed": 15,
+        "pct": 100.0,
+        "ci": [
+          79.6,
+          100
+        ],
+        "median_wall_s": 1.89
+      },
+      "obedience": {
+        "n": 45,
+        "passed": 40,
+        "pct": 88.9,
+        "ci": [
+          76.5,
+          95.2
+        ],
+        "median_wall_s": 1.64
+      }
+    }
+  },
+  "by_benchmark": {
+    "brain": {
+      "BBH": {
+        "n": 12,
+        "passed": 11,
+        "pct": 91.7,
+        "ci": [
+          64.6,
+          98.5
+        ],
+        "median_wall_s": 1.46
+      },
+      "GSM8K": {
+        "n": 18,
+        "passed": 18,
+        "pct": 100.0,
+        "ci": [
+          82.4,
+          100
+        ],
+        "median_wall_s": 1.12
+      },
+      "IFEval": {
+        "n": 45,
+        "passed": 42,
+        "pct": 93.3,
+        "ci": [
+          82.1,
+          97.7
+        ],
+        "median_wall_s": 3.5
+      },
+      "LongMemEval": {
+        "n": 15,
+        "passed": 13,
+        "pct": 86.7,
+        "ci": [
+          62.1,
+          96.3
+        ],
+        "median_wall_s": 10.03
+      }
+    },
+    "soldier": {
+      "BBH": {
+        "n": 12,
+        "passed": 8,
+        "pct": 66.7,
+        "ci": [
+          39.1,
+          86.2
+        ],
+        "median_wall_s": 0.09
+      },
+      "GSM8K": {
+        "n": 18,
+        "passed": 5,
+        "pct": 27.8,
+        "ci": [
+          12.5,
+          50.9
+        ],
+        "median_wall_s": 0.09
+      },
+      "IFEval": {
+        "n": 45,
+        "passed": 40,
+        "pct": 88.9,
+        "ci": [
+          76.5,
+          95.2
+        ],
+        "median_wall_s": 1.64
+      },
+      "LongMemEval": {
+        "n": 15,
+        "passed": 15,
+        "pct": 100.0,
+        "ci": [
+          79.6,
+          100
+        ],
+        "median_wall_s": 1.89
+      }
+    }
+  }
+}

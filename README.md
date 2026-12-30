@@ -110,6 +110,10 @@ The two interactive sessions were **not decode-bound**. DSH desktop sends a ~18.
 | 🪖 Soldier greeting · cold switch from Brain | 25.0 s | **8.18 s** | ×3.1 |
 | 🪖 Soldier greeting · resident, warm prefix | — | **0.39 s** | — |
 
+### 🧪 P2 extended suite · 90 new public questions
+
+45 new IFEval single-instruction prompts, 15 new LongMemEval oracle questions, 18 extra GSM8K and 12 extra BBH rows. Brain **84/90 (93.3%, CI 86.2–96.9%)** vs Soldier **68/90 (75.6%, CI 65.8–83.3%)**. By benchmark Brain/Soldier: GSM8K 18/18 vs 5/18; BBH 11/12 vs 8/12; IFEval 42/45 vs 40/45; LongMemEval 13/15 vs 15/15. All rows public and deterministic seed 20261230. **[Unified regression dashboard](docs/regression-dashboard.html)** (static open locally) · [full report](evals/results/p2_extended/REPORT.md).
+
 ### 🤝 P2 Brain→Soldier orchestration
 
 `eval_team_batch.py` runs a real two-phase workflow on 20 public HumanEval tasks: Brain plans → Soldier implements → official tests in isolated subprocess. Both arms pass **19/20 (95%)** on the same tasks; team mean wall 3.39s vs direct Soldier 0.44s (plan 2.33s + code 1.06s), so orchestration works but adds cost on tasks Soldier already solves. Detail → [TEAM-WORKFLOW.md](docs/TEAM-WORKFLOW.md).

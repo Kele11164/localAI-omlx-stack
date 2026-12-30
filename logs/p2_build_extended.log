@@ -1,0 +1,7 @@
+ifeval 45
+memory 15
+gsm8k 18
+bbh 12
+total 90
+by category {'obedience': 45, 'memory': 15, 'intelligence': 30} bench {'IFEval': 45, 'LongMemEval': 15, 'GSM8K': 18, 'BBH': 12}
+wrote questions_p2_extended.json

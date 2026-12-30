@@ -1,0 +1,16 @@
+gsm 200 /Users/404jailbreak/localAI/evals/sources/gsm8k_extra_rows.json
+bbh boolean_expressions 100
+bbh logical_deduction_three_objects 100
+bbh logical_deduction_five_objects 100
+bbh date_understanding 100
+bbh causal_judgement 100
+bbh multistep_arithmetic_two 100
+bbh web_of_lies 100
+bbh disambiguation_qa 100
+bbh formal_fallacies 100
+bbh navigate 100
+bbh penguins_in_a_table 100
+bbh reasoning_about_colored_objects 100
+bbh salient_translation_error_detection 100
+bbh temporal_sequences 100
+bbh total 1400

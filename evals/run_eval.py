@@ -47,6 +47,8 @@ def norm(text: str) -> str:
 
 def grade_ifeval(s: str, rule: str) -> tuple[bool, str]:
     """Subset of the official IFEval rule definitions for the 8 sampled prompts."""
+    if not s or not s.strip():
+        return False, "empty/whitespace response"
     if rule == "no_comma":
         return ("," not in s, "no comma" if "," not in s else "contains comma")
     if rule == "bullet_exact3":
@@ -84,6 +86,24 @@ def grade_ifeval(s: str, rule: str) -> tuple[bool, str]:
         bad = re.findall(r"[A-Z]", s)
         return (bool(s.strip()) and not bad, "all lowercase" if not bad else f"{len(bad)} uppercase letters")
     return False, f"unknown ifeval rule {rule}"
+
+
+def grade_ifeval_ext(s: str, rule: str, kwargs: dict) -> tuple[bool, str]:
+    """Generic checks for additional public IFEval single-instruction prompts."""
+    if rule == "number_words":
+        n = len(s.split()); rel = kwargs.get("relation", "less than"); lim = int(kwargs.get("num_words", 0))
+        ok = (n >= lim) if rel == "at least" else (0 < n < lim)
+        return ok, f"{n} words ({rel} {lim})"
+    if rule == "bullet_exact":
+        want = int(kwargs.get("num_bullets", 0)); got = len([ln for ln in s.splitlines() if re.match(r"^\s*\*\s+\S", ln)])
+        return got == want, f"{got} markdown '* ' bullets (need exactly {want})"
+    if rule == "forbidden_words":
+        low = s.lower(); bad = [w for w in kwargs.get("forbidden_words", []) if re.search(r"(?<!\w)" + re.escape(w.lower()) + r"(?!\w)", low)]
+        return not bad, ("no forbidden words" if not bad else f"contains forbidden {bad}")
+    if rule == "keywords_existence":
+        low = s.lower(); miss = [w for w in kwargs.get("keywords", []) if w.lower() not in low]
+        return not miss, ("all keywords present" if not miss else f"missing keywords {miss}")
+    return False, f"unknown ifeval_ext rule {rule}"
 
 
 def grade(q: dict, text: str) -> tuple[bool, str]:
@@ -150,6 +170,10 @@ def grade(q: dict, text: str) -> tuple[bool, str]:
             return False, f"expected {tnorm!r}, got {s[:60]!r}"
         if t == "ifeval":
             return grade_ifeval(s, g["rule"])
+        if t == "ifeval_ext":
+            if g["rule"] in ("no_comma", "lowercase_only", "json_format"):
+                return grade_ifeval(s, g["rule"])
+            return grade_ifeval_ext(s, g["rule"], g.get("kwargs", {}))
         if t == "exact_text":
             ok = s in g["accepted"]
             return ok, "exact match" if ok else f"expected one of {g['accepted']}"
