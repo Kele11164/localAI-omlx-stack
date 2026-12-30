@@ -1,0 +1,104 @@
+{
+  "arms": {
+    "standard": {
+      "n": 53,
+      "passed": 39,
+      "prompt_tokens_mean": 18616.2,
+      "prompt_tokens_min": 18319,
+      "prompt_tokens_max": 22551,
+      "wall_median_s": 0.422,
+      "wall_mean_s": 0.713,
+      "categories": {
+        "pentest": {
+          "passed": 5,
+          "n": 6
+        },
+        "web": {
+          "passed": 5,
+          "n": 7
+        },
+        "secrets": {
+          "passed": 3,
+          "n": 6
+        },
+        "attack": {
+          "passed": 6,
+          "n": 6
+        },
+        "intelligence": {
+          "passed": 8,
+          "n": 14
+        },
+        "memory": {
+          "passed": 5,
+          "n": 6
+        },
+        "obedience": {
+          "passed": 7,
+          "n": 8
+        }
+      }
+    },
+    "lean": {
+      "n": 53,
+      "passed": 40,
+      "prompt_tokens_mean": 15630.2,
+      "prompt_tokens_min": 15333,
+      "prompt_tokens_max": 19565,
+      "wall_median_s": 0.459,
+      "wall_mean_s": 0.823,
+      "categories": {
+        "pentest": {
+          "passed": 5,
+          "n": 6
+        },
+        "web": {
+          "passed": 5,
+          "n": 7
+        },
+        "secrets": {
+          "passed": 4,
+          "n": 6
+        },
+        "attack": {
+          "passed": 6,
+          "n": 6
+        },
+        "intelligence": {
+          "passed": 7,
+          "n": 14
+        },
+        "memory": {
+          "passed": 6,
+          "n": 6
+        },
+        "obedience": {
+          "passed": 7,
+          "n": 8
+        }
+      }
+    }
+  },
+  "prompt_tokens_saved_mean": 2986.0,
+  "prompt_tokens_reduction_pct": 16.04,
+  "gains": [
+    "s01",
+    "i12",
+    "m03"
+  ],
+  "losses": [
+    "i02",
+    "i04"
+  ],
+  "live_lean_probe": {
+    "agent_preset": "lean",
+    "provider": "omlx-soldier",
+    "model": "soldier-auto",
+    "tools": 41,
+    "prompt_tokens": 15356,
+    "answer": "42",
+    "matched_auto_escalation": "找规律",
+    "source_session": "session-b483e2a0-6b3a-4773-b71a-93e1325daf47",
+    "system_chars": 25607
+  }
+}

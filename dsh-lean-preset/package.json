@@ -1,0 +1,8 @@
+{
+  "name": "@local/dsh-local-lean-preset",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Opt-in Lean agent preset for LocalAI: full standard constraints, optional plugin tool schemas deferred.",
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}
