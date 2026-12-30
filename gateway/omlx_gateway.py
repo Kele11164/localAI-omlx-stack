@@ -31,6 +31,7 @@ import copy
 import json
 import logging
 import os
+import re
 import time
 from collections import deque
 from contextlib import asynccontextmanager
@@ -47,9 +48,11 @@ BRAIN_ID = "Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX"
 SOLDIER_ID = "Qwen4-35B-A3B-abliterated-UD-Q4_K_M"
 BRAIN_ALIASES = {"brain", "muse", "glimmer", "🧠"}
 SOLDIER_ALIASES = {"soldier", "qwen4", "🪖"}
+AUTO_REASON_ALIASES = {"soldier-auto", "soldier-smart", "smart-soldier", "soldier-reason"}
 ALIASES = {
     "brain": BRAIN_ID,
     "soldier": SOLDIER_ID,
+    "soldier-auto": SOLDIER_ID,
     BRAIN_ID: BRAIN_ID,
     SOLDIER_ID: SOLDIER_ID,
     BRAIN_ID.lower(): BRAIN_ID,
@@ -90,6 +93,72 @@ def resolve_model(name: str | None) -> str | None:
     if low in SOLDIER_ALIASES:
         return SOLDIER_ID
     return None
+
+
+AUTO_REASON_HARD_PATTERNS = (
+    # arithmetic / math / logic puzzles (CN + EN)
+    r"计算|求解|证明|推导|数列|概率|排列组合|方程|不等式|找规律|进制|多少小时|多少天|多少钱|总共多少|等于多少|逻辑推理|说谎|谁最矮|谁最高|脑筋急转弯|是否必然|真假",
+    r"\b(calculate|compute|solve|prove|derive|equation|inequality|probability|permutation|combinatorics|number sequence|find the pattern|how many|how much|how long|how old|how far|how fast|who is lying|who tells the truth|true or false|logical deduction|deduce|arithmetic)\b",
+    # debugging / algorithmic reasoning
+    r"为什么|错在哪|报错原因|代码审查|复杂度|算法题|手写推导|逐步推理|一步步",
+    r"\b(root cause|stack trace|traceback|debug this|debug why|why does (this|the) .* (fail|error|crash)|why is (this|the) .* (wrong|failing)|time complexity|space complexity|step by step|reason carefully|chain of thought)\b",
+    # calendar / date arithmetic
+    r"\b(what|which) (is the )?(date|day|weekday|year)\b|\bcalendar\b|几月几|星期几|哪一年|几号",
+)
+
+
+def _message_text(content: object) -> str:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(str(p.get("text", "")) for p in content if isinstance(p, dict) and p.get("type") == "text")
+    return ""
+
+
+def last_real_user_text(payload: dict) -> str:
+    """Last user message that is not a DSH injected <system-reminder> block."""
+    for msg in reversed(payload.get("messages") or []):
+        if not isinstance(msg, dict) or msg.get("role") != "user":
+            continue
+        text = _message_text(msg.get("content")).strip()
+        if not text:
+            continue
+        if text.startswith("<system-reminder>"):
+            continue
+        return text
+    return ""
+
+
+def needs_reasoning(payload: dict) -> tuple[bool, str]:
+    """Opt-in classifier used only by the soldier-auto alias.
+
+    Returns (needs_low_effort, matched_pattern). It is intentionally narrow:
+    plain code writing, greetings, format tasks and chat stay at effort=none.
+    """
+    text = last_real_user_text(payload).lower()
+    if not text:
+        return False, ""
+    for pat in AUTO_REASON_HARD_PATTERNS:
+        m = re.search(pat, text, re.I | re.S)
+        if m:
+            return True, m.group(0)[:40]
+    return False, ""
+
+
+def apply_auto_reasoning(payload: dict, requested_model: object, default_effort: str = "low") -> tuple[dict, bool, str]:
+    """For the soldier-auto alias, escalate none/omitted effort on hard prompts."""
+    name = requested_model.strip().lower() if isinstance(requested_model, str) else ""
+    if name not in AUTO_REASON_ALIASES:
+        return payload, False, ""
+    current = str(payload.get("reasoning_effort", "") or "").strip().lower()
+    if current and current not in ("none", "off", "auto"):
+        return payload, False, ""
+    hit, matched = needs_reasoning(payload)
+    if not hit:
+        return payload, False, ""
+    new_payload = dict(payload)
+    new_payload["reasoning_effort"] = default_effort
+    return new_payload, True, matched
 
 
 def resolve_priority(request: Request, client_tag: str) -> str:
@@ -141,6 +210,8 @@ class ModelScheduler:
             "priority_requests": {name: 0 for name in PRIORITY_LEVELS},
             "priority_queue_seconds": {name: 0.0 for name in PRIORITY_LEVELS},
             "priority_max_queue_seconds": {name: 0.0 for name in PRIORITY_LEVELS},
+            "auto_reasoning_escalations": 0,
+            "auto_reasoning_kept_none": 0,
         }
 
     def _capacity(self, model: str, base_priority: int) -> int:
@@ -425,7 +496,17 @@ async def _handle(request: Request, path: str) -> Response:
     priority = resolve_priority(request, client_tag)
     stream = bool(payload.get("stream"))
     payload = dict(payload)
+    auto_effort = os.environ.get("OMLX_AUTO_REASON_EFFORT", "low")
+    requested_name = requested.strip().lower() if isinstance(requested, str) else ""
+    auto_requested = requested_name in AUTO_REASON_ALIASES
+    payload, escalated, auto_hit = apply_auto_reasoning(payload, requested, auto_effort)
     payload["model"] = model
+    if auto_requested:
+        if escalated:
+            SCHED.stats["auto_reasoning_escalations"] += 1
+            LOG.info("soldier-auto escalated reasoning_effort=%s (matched %r)", auto_effort, auto_hit)
+        else:
+            SCHED.stats["auto_reasoning_kept_none"] += 1
     SCHED.stats["requests"] += 1
     started = time.monotonic()
 
@@ -471,6 +552,7 @@ async def _handle(request: Request, path: str) -> Response:
                 "X-OMLX-Model": model,
                 "X-OMLX-Queue-Ms": str(int(waited * 1000)),
                 "X-OMLX-Priority": priority,
+                "X-OMLX-Auto-Reasoning": ("escalated:" + str(payload.get("reasoning_effort"))) if escalated else ("kept" if auto_requested else "off"),
                 "Cache-Control": "no-cache" if stream else "no-store",
             }
             if trimmed_dropped:
@@ -556,7 +638,7 @@ async def models(request: Request) -> Response:
         return JSONResponse(status_code=503, content={"error": {"message": f"oMLX unavailable: {exc}", "type": "server_error", "code": "upstream_unavailable"}})
     if isinstance(data, dict) and isinstance(data.get("data"), list):
         seen = {m.get("id") for m in data["data"] if isinstance(m, dict)}
-        for alias, target in (("brain", BRAIN_ID), ("soldier", SOLDIER_ID)):
+        for alias, target in (("brain", BRAIN_ID), ("soldier", SOLDIER_ID), ("soldier-auto", SOLDIER_ID)):
             if alias not in seen:
                 data["data"].append({"id": alias, "object": "model", "created": int(STARTED_AT), "owned_by": "omlx-gateway", "target": target})
     return JSONResponse(content=data)

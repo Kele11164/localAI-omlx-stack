@@ -258,7 +258,13 @@ def main() -> int:
     ap.add_argument("--models", default="brain,soldier")
     ap.add_argument("--outdir", default=os.path.join(EVAL, "results"))
     ap.add_argument("--only", default="", help="comma separated question ids")
+    ap.add_argument("--brain-effort", default="", help="override Brain reasoning effort for this run")
+    ap.add_argument("--soldier-effort", default="", help="override Soldier reasoning effort for this run")
     args = ap.parse_args()
+    if args.brain_effort:
+        MODELS["brain"]["effort"] = args.brain_effort
+    if args.soldier_effort:
+        MODELS["soldier"]["effort"] = args.soldier_effort
     os.makedirs(args.outdir, exist_ok=True)
     questions = json.load(open(os.path.join(EVAL, "questions.json"), encoding="utf-8"))
     if args.only:
