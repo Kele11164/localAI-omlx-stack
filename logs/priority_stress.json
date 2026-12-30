@@ -1,0 +1,180 @@
+{
+  "started_at": "2026-12-30 07:47:57",
+  "settings": {
+    "rounds": 2,
+    "bg": 2,
+    "bg_max_tokens": 192,
+    "no_cross": false
+  },
+  "same_model_rounds": [
+    {
+      "round": 1,
+      "active_at_saturation": 2,
+      "waiting_after_extra_submit": [
+        {
+          "model": "soldier",
+          "priority": "background",
+          "waited_s": 0.354
+        }
+      ],
+      "foreground": {
+        "ok": true,
+        "status": 200,
+        "wall": 10.757669249998798,
+        "queue_ms": 0.0,
+        "priority": "foreground",
+        "auto": "off",
+        "text": "FOREGROUND_OK"
+      },
+      "extra_background": {
+        "ok": true,
+        "status": 200,
+        "wall": 13.59089741599928,
+        "queue_ms": 12368.0,
+        "priority": "background",
+        "auto": "off",
+        "text": "Mountains are towering landforms sculpted by the relentless interplay of tectonic forces, erosion, and deep-earth magmat"
+      },
+      "extra_done_when_foreground_done": false,
+      "background_ok": 2,
+      "background_n": 2,
+      "background_wall_max": 12.551,
+      "stats_after": {
+        "requests": 4,
+        "completed": 1,
+        "failed": 0,
+        "switches": 0,
+        "total_queue_seconds": 1.5166999219218269e-05,
+        "max_queue_seconds": 1.5166999219218269e-05,
+        "overflows_seen": 0,
+        "context_guard_trims": 0,
+        "overflow_passed_to_dsh": 0,
+        "upstream_retries": 0,
+        "priority_requests": {
+          "background": 3,
+          "normal": 0,
+          "foreground": 1
+        },
+        "priority_queue_seconds": {
+          "background": 0.0,
+          "normal": 0.0,
+          "foreground": 1.5166999219218269e-05
+        },
+        "priority_max_queue_seconds": {
+          "background": 0.0,
+          "normal": 0.0,
+          "foreground": 1.5166999219218269e-05
+        },
+        "auto_reasoning_escalations": 0,
+        "auto_reasoning_kept_none": 0
+      }
+    },
+    {
+      "round": 2,
+      "active_at_saturation": 2,
+      "waiting_after_extra_submit": [
+        {
+          "model": "soldier",
+          "priority": "background",
+          "waited_s": 0.351
+        }
+      ],
+      "foreground": {
+        "ok": true,
+        "status": 200,
+        "wall": 0.08124620899980073,
+        "queue_ms": 0.0,
+        "priority": "foreground",
+        "auto": "off",
+        "text": "FOREGROUND_OK"
+      },
+      "extra_background": {
+        "ok": true,
+        "status": 200,
+        "wall": 3.355647083000804,
+        "queue_ms": 1345.0,
+        "priority": "background",
+        "auto": "off",
+        "text": "Mountains are towering landforms sculpted by the relentless interplay of tectonic forces, erosion, and deep-earth proces"
+      },
+      "extra_done_when_foreground_done": false,
+      "background_ok": 2,
+      "background_n": 2,
+      "background_wall_max": 1.511,
+      "stats_after": {
+        "requests": 8,
+        "completed": 5,
+        "failed": 0,
+        "switches": 0,
+        "total_queue_seconds": 12.368692209000073,
+        "max_queue_seconds": 12.368665542000599,
+        "overflows_seen": 0,
+        "context_guard_trims": 0,
+        "overflow_passed_to_dsh": 0,
+        "upstream_retries": 0,
+        "priority_requests": {
+          "background": 6,
+          "normal": 0,
+          "foreground": 2
+        },
+        "priority_queue_seconds": {
+          "background": 12.368665542000599,
+          "normal": 0.0,
+          "foreground": 2.6666999474400654e-05
+        },
+        "priority_max_queue_seconds": {
+          "background": 12.368665542000599,
+          "normal": 0.0,
+          "foreground": 1.5166999219218269e-05
+        },
+        "auto_reasoning_escalations": 0,
+        "auto_reasoning_kept_none": 0
+      }
+    }
+  ],
+  "cross_model": {
+    "active_at_saturation": 2,
+    "waiting_before_fg": [],
+    "foreground": {
+      "ok": true,
+      "status": 200,
+      "wall": 14.257081708999976,
+      "queue_ms": 1264.0,
+      "priority": "foreground",
+      "auto": "off",
+      "text": "BRAIN_FOREGROUND_OK"
+    },
+    "background_ok": 2,
+    "background_n": 2,
+    "background_wall_max": 1.371,
+    "stats_after": {
+      "requests": 11,
+      "completed": 11,
+      "failed": 0,
+      "switches": 1,
+      "total_queue_seconds": 14.978958501998932,
+      "max_queue_seconds": 12.368665542000599,
+      "overflows_seen": 0,
+      "context_guard_trims": 0,
+      "overflow_passed_to_dsh": 0,
+      "upstream_retries": 0,
+      "priority_requests": {
+        "background": 8,
+        "normal": 0,
+        "foreground": 3
+      },
+      "priority_queue_seconds": {
+        "background": 13.714597375999801,
+        "normal": 0.0,
+        "foreground": 1.2643611259991303
+      },
+      "priority_max_queue_seconds": {
+        "background": 12.368665542000599,
+        "normal": 0.0,
+        "foreground": 1.264334458999656
+      },
+      "auto_reasoning_escalations": 0,
+      "auto_reasoning_kept_none": 0
+    }
+  }
+}

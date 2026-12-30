@@ -67,8 +67,8 @@ CAPS = {
 # model's full capacity so interactive requests always find a free slot.
 PRIORITY_LEVELS = {"background": 0, "normal": 1, "foreground": 2}
 BACKGROUND_CAPS = {
-    BRAIN_ID: max(1, int(os.environ.get("OMLX_BRAIN_BACKGROUND_CAP", str(max(1, CAPS[BRAIN_ID] // 2))))),
-    SOLDIER_ID: max(1, int(os.environ.get("OMLX_SOLDIER_BACKGROUND_CAP", str(max(1, CAPS[SOLDIER_ID] // 2))))),
+    BRAIN_ID: max(1, int(os.environ.get("OMLX_BRAIN_BACKGROUND_CAP", "2"))),
+    SOLDIER_ID: max(1, int(os.environ.get("OMLX_SOLDIER_BACKGROUND_CAP", "2"))),
 }
 PRIORITY_AGING_SECONDS = float(os.environ.get("OMLX_PRIORITY_AGING_SECONDS", "60"))
 PRIORITY_AGING_MAX = float(os.environ.get("OMLX_PRIORITY_AGING_MAX", "2.5"))

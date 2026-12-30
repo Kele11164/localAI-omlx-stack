@@ -48,6 +48,9 @@ export OMLX_PRIORITY_AGING_SECONDS="${OMLX_PRIORITY_AGING_SECONDS:-60}"
 export OMLX_PRIORITY_AGING_MAX="${OMLX_PRIORITY_AGING_MAX:-2.5}"
 export OMLX_AUTO_REASON_EFFORT="${OMLX_AUTO_REASON_EFFORT:-low}"
 export PREWARM_MIN_CACHE_RATIO="${PREWARM_MIN_CACHE_RATIO:-0.75}"
+# Background/eval traffic keeps only two slots; stress showed 32/8 background slots hurt interactive latency.
+export OMLX_BRAIN_BACKGROUND_CAP="${OMLX_BRAIN_BACKGROUND_CAP:-2}"
+export OMLX_SOLDIER_BACKGROUND_CAP="${OMLX_SOLDIER_BACKGROUND_CAP:-2}"
 if [ -f "$ROOT/logs/gateway.pid" ] && kill -0 "$(cat "$ROOT/logs/gateway.pid")" 2>/dev/null; then
   echo "Gateway already running (pid $(cat "$ROOT/logs/gateway.pid")) at http://$OMLX_GATEWAY_HOST:$OMLX_GATEWAY_PORT"
 else

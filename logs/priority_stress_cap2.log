@@ -1,0 +1,11 @@
+== same-model round 1: starting 2 background requests
+   active=2 waiting=0
+   foreground: ok=True wall=10.56s queue=0ms text='FOREGROUND_OK'
+   extra background: done_before_fg_finished=False wall=13.45s queue=12192ms; bg ok=2/2
+== same-model round 2: starting 2 background requests
+   active=2 waiting=0
+   foreground: ok=True wall=0.08s queue=0ms text='FOREGROUND_OK'
+   extra background: done_before_fg_finished=False wall=2.51s queue=1293ms; bg ok=2/2
+== cross-model: Soldier background saturation then foreground Brain
+   brain foreground: ok=True wall=13.85s queue=674ms text='BRAIN_FOREGROUND_OK'; bg ok=2/2
+wrote /Users/404jailbreak/localAI/logs/priority_stress.json

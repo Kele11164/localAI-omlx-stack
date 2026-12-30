@@ -133,6 +133,8 @@ The Soldier uses up to **64 request lanes** (`--max-concurrent-requests 64`) and
 | Aggregate throughput (tok/s) | 261.8 | 458.8 | 706.0 | **939.5** | 895.9 | 808.6 |
 | Median per-request latency (s) | 0.10 | 0.25 | 0.32 | 0.49 | 0.81 | 1.46 |
 
+**Priority-queue stress.** Saturating Soldier background traffic shows admission priority alone is not enough: with 32 background slots a foreground request gets `x-omlx-queue-ms: 0` but shares the GPU and still takes 10–20s; cross-model foreground waits 17.6s for the background drain. Lowering the **background default cap to 2** makes a warm same-model foreground reply **0.08s** (was 10.56–19.98s), while an extra background request waits 1.35–12.37s. Cross-model foreground queue drops to 1.26s, with model-switch time on top. Background evaluation can still explicitly request normal/foreground or use env caps for bulk runs. Evidence → [docs/PRIORITY-STRESS.md](docs/PRIORITY-STRESS.md).
+
 - **Memory-bound active lanes:** Splash plans ~**15 simultaneous at 4K**, **9 at 16K**, **6 at 32K** tokens of context; requests beyond that wait for KV pages.
 - **Cross-model fairness:** when both models are requested together, the latecomer queues until the active model's in-flight streams finish, then oMLX swaps once. Tested both directions: Soldier 3,642-token stream + queued Brain (7.84 s wait) and Brain stream + queued Soldier — **zero aborted requests**.
 
