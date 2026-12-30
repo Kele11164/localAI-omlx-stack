@@ -1,0 +1,81 @@
+{
+  "label": "qad_mlx",
+  "model_id": "Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX",
+  "at": "2026-12-30 08:25:24",
+  "load_probe": {
+    "ok": true,
+    "http": 200,
+    "client_wall_s": 13.916,
+    "model": "Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX",
+    "usage": {
+      "prompt_tokens": 157,
+      "completion_tokens": 1,
+      "total_tokens": 158,
+      "input_tokens": 157,
+      "output_tokens": 1,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "model_load_duration": 13.7,
+      "total_time": 0.19,
+      "generation_duration": 0.19,
+      "generation_tokens_per_second": 5.36
+    },
+    "content": ""
+  },
+  "cold": {
+    "ok": true,
+    "http": 200,
+    "client_wall_s": 22.453,
+    "model": "Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX",
+    "usage": {
+      "prompt_tokens": 18316,
+      "completion_tokens": 8,
+      "total_tokens": 18324,
+      "input_tokens": 18316,
+      "output_tokens": 8,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 5
+      },
+      "time_to_first_token": 22.33,
+      "total_time": 22.37,
+      "prompt_eval_duration": 22.33,
+      "generation_duration": 0.05,
+      "prompt_tokens_per_second": 820.38,
+      "generation_tokens_per_second": 177.08
+    },
+    "content": ""
+  },
+  "warm": {
+    "ok": true,
+    "http": 200,
+    "client_wall_s": 0.2,
+    "model": "Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX",
+    "usage": {
+      "prompt_tokens": 18316,
+      "completion_tokens": 8,
+      "total_tokens": 18324,
+      "input_tokens": 18316,
+      "output_tokens": 8,
+      "prompt_tokens_details": {
+        "cached_tokens": 18304
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 5
+      },
+      "time_to_first_token": 0.1,
+      "total_time": 0.14,
+      "prompt_eval_duration": 0.1,
+      "generation_duration": 0.04,
+      "prompt_tokens_per_second": 116.99,
+      "generation_tokens_per_second": 199.29
+    },
+    "content": ""
+  }
+}

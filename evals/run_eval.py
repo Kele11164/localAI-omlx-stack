@@ -260,7 +260,10 @@ def main() -> int:
     ap.add_argument("--only", default="", help="comma separated question ids")
     ap.add_argument("--brain-effort", default="", help="override Brain reasoning effort for this run")
     ap.add_argument("--soldier-effort", default="", help="override Soldier reasoning effort for this run")
+    ap.add_argument("--brain-id", default="", help="override Brain model id for an ablation (e.g. GGUF candidate)")
     args = ap.parse_args()
+    if args.brain_id:
+        MODELS["brain"]["id"] = args.brain_id
     if args.brain_effort:
         MODELS["brain"]["effort"] = args.brain_effort
     if args.soldier_effort:

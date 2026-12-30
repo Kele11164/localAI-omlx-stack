@@ -1,0 +1,29 @@
+Muse-Glimmer-1.5-30B-abliterated-UD-Q4_K_XL.gguf: 15.69GB, 1870 chunks, 1870 to fetch
+  progress 100 chunks, 0.84GB this run
+  progress 200 chunks, 1.68GB this run
+  progress 300 chunks, 2.52GB this run
+Muse-Glimmer-1.5-30B-abliterated-UD-Q4_K_XL.gguf: 15.69GB, 1870 chunks, 1541 to fetch
+  progress 100 chunks, 0.84GB this run
+  progress 200 chunks, 1.68GB this run
+  progress 300 chunks, 2.52GB this run
+  progress 400 chunks, 3.36GB this run
+  progress 500 chunks, 4.19GB this run
+  progress 600 chunks, 5.03GB this run
+  progress 700 chunks, 5.87GB this run
+  progress 800 chunks, 6.71GB this run
+  progress 900 chunks, 7.55GB this run
+  progress 1000 chunks, 8.39GB this run
+  progress 1100 chunks, 9.23GB this run
+  progress 1200 chunks, 10.07GB this run
+  progress 1300 chunks, 10.91GB this run
+  progress 1400 chunks, 11.74GB this run
+  progress 1500 chunks, 12.58GB this run
+COMPLETE Muse-Glimmer-1.5-30B-abliterated-UD-Q4_K_XL.gguf 15686273120 sha256 26aa5ea995cfb4c4
+mmproj-Muse-Glimmer-1.5-30B-BF16.gguf: 3.85GB, 460 chunks, 460 to fetch
+  progress 1600 chunks, 13.42GB this run
+  progress 1700 chunks, 14.26GB this run
+  progress 1800 chunks, 15.10GB this run
+  progress 1900 chunks, 15.94GB this run
+  progress 2000 chunks, 16.77GB this run
+COMPLETE mmproj-Muse-Glimmer-1.5-30B-BF16.gguf 3852786720 sha256 96ae317bb6741636
+EXIT=0

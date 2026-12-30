@@ -1,0 +1,4 @@
+load_probe ok= True wall= 87.34 prompt= 157 cached= 0 ttft= None gen_tps= 5.21 load= 87.11 
+cold ok= True wall= 22.506 prompt= 18320 cached= 0 ttft= 22.39 gen_tps= 181.67 load= None 
+warm ok= True wall= 0.238 prompt= 18320 cached= 18304 ttft= 0.15 gen_tps= 186.19 load= None 
+wrote logs/gguf_brain_bench_gguf.json

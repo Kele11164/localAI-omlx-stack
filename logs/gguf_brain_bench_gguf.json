@@ -1,0 +1,81 @@
+{
+  "label": "gguf_q4_k_xl",
+  "model_id": "Muse-Glimmer-1.5-30B-abliterated-UD-Q4_K_XL",
+  "at": "2026-12-30 08:23:31",
+  "load_probe": {
+    "ok": true,
+    "http": 200,
+    "client_wall_s": 87.34,
+    "model": "Muse-Glimmer-1.5-30B-abliterated-UD-Q4_K_XL",
+    "usage": {
+      "prompt_tokens": 157,
+      "completion_tokens": 1,
+      "total_tokens": 158,
+      "input_tokens": 157,
+      "output_tokens": 1,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "model_load_duration": 87.11,
+      "total_time": 0.19,
+      "generation_duration": 0.19,
+      "generation_tokens_per_second": 5.21
+    },
+    "content": ""
+  },
+  "cold": {
+    "ok": true,
+    "http": 200,
+    "client_wall_s": 22.506,
+    "model": "Muse-Glimmer-1.5-30B-abliterated-UD-Q4_K_XL",
+    "usage": {
+      "prompt_tokens": 18320,
+      "completion_tokens": 8,
+      "total_tokens": 18328,
+      "input_tokens": 18320,
+      "output_tokens": 8,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 5
+      },
+      "time_to_first_token": 22.39,
+      "total_time": 22.43,
+      "prompt_eval_duration": 22.39,
+      "generation_duration": 0.04,
+      "prompt_tokens_per_second": 818.19,
+      "generation_tokens_per_second": 181.67
+    },
+    "content": ""
+  },
+  "warm": {
+    "ok": true,
+    "http": 200,
+    "client_wall_s": 0.238,
+    "model": "Muse-Glimmer-1.5-30B-abliterated-UD-Q4_K_XL",
+    "usage": {
+      "prompt_tokens": 18320,
+      "completion_tokens": 8,
+      "total_tokens": 18328,
+      "input_tokens": 18320,
+      "output_tokens": 8,
+      "prompt_tokens_details": {
+        "cached_tokens": 18304
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 5
+      },
+      "time_to_first_token": 0.15,
+      "total_time": 0.19,
+      "prompt_eval_duration": 0.15,
+      "generation_duration": 0.04,
+      "prompt_tokens_per_second": 110.05,
+      "generation_tokens_per_second": 186.19
+    },
+    "content": ""
+  }
+}

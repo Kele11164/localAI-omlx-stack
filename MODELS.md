@@ -24,3 +24,7 @@ LFS sha256 values). Total local weights: ~57 GB.
 ## Runtimes
 - oMLX 0.8.9 (cp312 wheel) — `install/omlx-0.8.9-py3-none-any.whl` locally
 - Splash 1.9.3 arm64-macos26 — `install/splash-1.9.3.tar.gz`, SHA-256 `d6af21edb269290b286c270b1e5f9e866561f49c56eb65f7e15e3ed6d1b19756`
+
+## Experimental / rejected candidates (not production)
+
+- **Brain GGUF candidate** `SC117/Muse-Glimmer-1.5-30B-abliterated-UD-GGUF` UD-Q4_K_XL + BF16 mmproj — tested 2026-12-30, **rejected**: no prefill gain (cold TTFT 22.39s vs QAD 22.33s), 43/53 vs 46/53, resident 29.52GB vs 23.74GB. Files retained locally ~19.5GB, gitignored. See `docs/GGUF-EXPERIMENT.md`.
