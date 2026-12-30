@@ -59,7 +59,7 @@
             name: '🧠 大脑 Brain · Glimmer 1.5 30B Abliterated QAD-INT4 · 256K'
             contextWindow: 262144
             maxTokens: 32768
-            input: [text, image]
+            input: [ text, image ]
             reasoningEfforts:
               off: 'none'
               low: low
@@ -93,7 +93,17 @@
             name: '🪖 士兵 Soldier · Qwen4 35B-A3B Abliterated UD-Q4_K_M · 256K'
             contextWindow: 262144
             maxTokens: 32768
-            input: [text, image]
+            input: [ text, image ]
+            reasoningEfforts:
+              off: 'none'
+              low: low
+              medium: medium
+              high: high
+          - id: soldier-auto
+            name: '🪖 士兵 Soldier-Auto · Qwen4 35B 动态推理（数学/逻辑/调试自动 low）'
+            contextWindow: 262144
+            maxTokens: 32768
+            input: [ text, image ]
             reasoningEfforts:
               off: 'none'
               low: low
@@ -107,7 +117,6 @@
   config:
     provider: omlx-brain
     model: Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX
-    reasoningEffort: low
 
 # Overflow handling for the two 256K local routes:
 #   W = 262144, O = 32768 (model maxTokens), headroom B = 16384
@@ -128,6 +137,12 @@
         maxOverflowRetries: 2
       - provider: omlx-soldier
         model: Qwen4-35B-A3B-abliterated-UD-Q4_K_M
+        thresholdRatio: 0.8
+        headroomTokens: 16384
+        maxTokens: 16384
+        maxOverflowRetries: 2
+      - provider: omlx-soldier
+        model: soldier-auto
         thresholdRatio: 0.8
         headroomTokens: 16384
         maxTokens: 16384
