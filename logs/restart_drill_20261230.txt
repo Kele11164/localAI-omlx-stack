@@ -1,0 +1,6 @@
+drill_start=2026-12-30 07:57:48
+oMLX + gateway stopped
+kickstarted at +3s
+health_ready +13s
+prewarm_ready +77s
+health_ready=13 prewarm_ready=77 total=77s
