@@ -1,6 +1,6 @@
 # Unified regression dashboard · public benchmarks
 
-Generated 2026-12-30 09:18:12 by `tools/regression_dashboard.py`. All scores from recorded per-question JSONL; no new numbers invented.
+Generated 2026-12-30 09:49:23 by `tools/regression_dashboard.py`. All scores from recorded per-question JSONL; no new numbers invented.
 
 | Suite | n | 🧠 Brain | 🪖 Soldier | Brain 95% CI | Soldier 95% CI | Median wall B/S |
 |---|---:|---:|---:|---:|---:|---:|
@@ -22,6 +22,11 @@ Generated 2026-12-30 09:18:12 by `tools/regression_dashboard.py`. All scores fro
 | team_batched | 19/20 (95.0%) | 2.82s median |
 
 Brain plan → Soldier execute matched direct Soldier 19/20 (same failure HumanEval/145); team adds planning overhead. See [TEAM-WORKFLOW.md](TEAM-WORKFLOW.md).
+
+## One Brain + three Soldiers swarm (233 questions)
+
+Brain single 198/233=85.0%; Soldier single176/233=75.5%; **Brain+3×Soldier judge 206/233=88.4%** (+8 over best single; gains 18/losses 10; McNemar p=0.1849; bootstrap 95% CI -0.86..+8.15pp). **Promising point estimate, not statistically proven.**
+
 
 ## Safety switch
 

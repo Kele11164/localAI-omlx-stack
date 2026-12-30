@@ -547,6 +547,33 @@ def p2_team_safety():
     save(fig,"p2_team_and_safety.png")
 
 
+# --------------------------------------------------- 14. One Brain + three Soldiers
+def p2_swarm():
+    d = json.load(open(os.path.join(ROOT, "evals", "results", "p2_swarm", "summary.json"), encoding="utf-8"))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13.0, 5.2))
+    labels = ["Brain single", "Soldier single", "Soldier ×3\nany correct", "Brain + 3×Soldier\njudge"]
+    names = ["brain_single", "soldier_single", "soldier_any3", "brain_judge"]
+    vals = [d["pct"][k] for k in names]; cols = [BRAIN, SOLDIER, "#94A3B8", TEAL]
+    bars = a1.bar(range(4), vals, color=cols, width=.62, zorder=3)
+    for b, v, k in zip(bars, vals, names):
+        a1.text(b.get_x() + b.get_width()/2, v + 1.6, f"{d['arms'][k]}/233\n{v:.1f}%", ha="center", va="bottom", fontsize=9, fontweight="bold")
+    a1.set_xticks(range(4)); a1.set_xticklabels(labels, fontsize=8.8); a1.set_ylim(0, 108); a1.set_ylabel("Pass rate (%)")
+    a1.set_title("All 233 public questions", fontsize=12.5, fontweight="bold"); a1.grid(axis="y", color=GRID)
+    a1.text(0.02, 0.96, "+8 vs best single (85.0→88.4%)\nMcNemar p=0.185 · n.s.", transform=a1.transAxes, va="top", fontsize=8.8, color="#334155", bbox=dict(boxstyle="round,pad=.3", fc="#F8FAFC", ec="#CBD5E1"))
+    hv = [d["hard71"]["brain_single"], d["hard71"]["soldier_single"], d["hard71"]["soldier_any3"], d["hard71"]["brain_judge"]]
+    hv = [100*x/d["hard71"]["n"] for x in hv]
+    bars = a2.bar(range(4), hv, color=cols, width=.62, zorder=3)
+    for b, v in zip(bars, hv):
+        a2.text(b.get_x()+b.get_width()/2, v+1.8, f"{v:.1f}%", ha="center", va="bottom", fontsize=9.5, fontweight="bold")
+    a2.set_xticks(range(4)); a2.set_xticklabels(labels, fontsize=8.8); a2.set_ylim(0, 88); a2.set_ylabel("Pass rate (%)")
+    a2.set_title("Hard subset · 71 questions with ≥1 single-model miss", fontsize=12.0, fontweight="bold"); a2.grid(axis="y", color=GRID)
+    a2.text(0.02, 0.96, "Brain 36→45 (+9)\ngains 18 / losses 9 · p=0.122", transform=a2.transAxes, va="top", fontsize=8.8, color="#334155", bbox=dict(boxstyle="round,pad=.3", fc="#F8FAFC", ec="#CBD5E1"))
+    for ax in (a1, a2):
+        for sp in ["top", "right"]: ax.spines[sp].set_visible(False)
+    fig.suptitle("One Brain + three Soldiers  ·  promising point estimate, not yet statistically proven", fontsize=14.3, fontweight="bold", y=1.03)
+    save(fig, "p2_swarm.png")
+
+
 if __name__ == "__main__":
     hero()
     architecture()
@@ -561,3 +588,4 @@ if __name__ == "__main__":
     p2_rag_refinement()
     p2_extended()
     p2_team_safety()
+    p2_swarm()

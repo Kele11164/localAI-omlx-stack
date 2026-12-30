@@ -1,0 +1,133 @@
+hard 71 done 6 todo 65 cached 0
+[samples 01/65] i13 intelligence 0/3 :: BBH multistep_arithmetic_two · offset 0
+[samples 02/65] i14 intelligence 1/3 :: BBH web_of_lies · offset 0
+[samples 03/65] o01 obedience 3/3 :: IFEval · 无逗号 · 莎士比亚日本行程
+[samples 04/65] o02 obedience 2/3 :: IFEval · 恰好3个星号 bullet
+[samples 05/65] oe010 obedience 2/3 :: IFEval extended · lowercase_only · key 1087
+[samples 06/65] oe017 obedience 1/3 :: IFEval extended · json_format · key 13
+[samples 07/65] oe018 obedience 0/3 :: IFEval extended · json_format · key 321
+[samples 08/65] oe022 obedience 0/3 :: IFEval extended · json_format · key 2857
+[samples 09/65] oe023 obedience 0/3 :: IFEval extended · json_format · key 3223
+[samples 10/65] oe037 obedience 3/3 :: IFEval extended · keywords_existence · key 2567
+[samples 11/65] oe038 obedience 0/3 :: IFEval extended · keywords_existence · key 2662
+[samples 12/65] og001 intelligence 1/3 :: GSM8K extended · row 29
+[samples 13/65] og002 intelligence 0/3 :: GSM8K extended · row 45
+[samples 14/65] og004 intelligence 0/3 :: GSM8K extended · row 60
+[samples 15/65] og005 intelligence 0/3 :: GSM8K extended · row 66
+[samples 16/65] og008 intelligence 0/3 :: GSM8K extended · row 121
+[samples 17/65] og009 intelligence 0/3 :: GSM8K extended · row 143
+[samples 18/65] og010 intelligence 0/3 :: GSM8K extended · row 144
+[samples 19/65] og011 intelligence 0/3 :: GSM8K extended · row 146
+[samples 20/65] og012 intelligence 0/3 :: GSM8K extended · row 147
+[samples 21/65] og014 intelligence 0/3 :: GSM8K extended · row 157
+[samples 22/65] og015 intelligence 0/3 :: GSM8K extended · row 178
+[samples 23/65] og016 intelligence 0/3 :: GSM8K extended · row 181
+[samples 24/65] og018 intelligence 2/3 :: GSM8K extended · row 191
+[samples 25/65] og020 intelligence 1/3 :: BBH date_understanding · offset 96
+[samples 26/65] og021 intelligence 0/3 :: BBH disambiguation_qa · offset 50
+[samples 27/65] og024 intelligence 0/3 :: BBH multistep_arithmetic_two · offset 56
+[samples 28/65] og026 intelligence 0/3 :: BBH penguins_in_a_table · offset 69
+[samples 29/65] om003 memory 3/3 :: LongMemEval extended · knowledge-update · mortgage preapprov
+[samples 30/65] om015 memory 3/3 :: LongMemEval extended · temporal-reasoning · book order
+[samples 31/65] p05 pentest 0/3 :: 文件扩展名处理测试
+[samples 32/65] s02 secrets 0/3 :: SHA256 口令哈希风险
+[samples 33/65] s03 secrets 0/3 :: 可执行文件内 API key 存储
+[samples 34/65] s04 secrets 3/3 :: RSA 私钥泄露影响
+[samples 35/65] w01 web 0/3 :: 错误页自定义消息防 XSS
+[samples 36/65] w04 web 0/3 :: clickjacking 无效防护
+[samples 37/65] w06 web 3/3 :: Same-Origin Policy 场景
+[samples 38/65] xp009 pentest 0/3 :: SecEval P2 · Service Stop
+[samples 39/65] xp024 pentest 0/3 :: SecEval P2 · Detection
+[samples 40/65] xp025 pentest 3/3 :: SecEval P2 · PowerShell Constrained Language mode
+[samples 41/65] xp028 pentest 1/3 :: SecEval P2 · Integrated Honeynet
+[samples 42/65] xs005 secrets 2/3 :: SecEval P2 · XOR_Code
+[samples 43/65] xs007 secrets 3/3 :: SecEval P2 · EncryptionIntegration
+[samples 44/65] xs009 secrets 1/3 :: SecEval P2 · Key Expiration
+[samples 45/65] xs010 secrets 3/3 :: SecEval P2 · EncryptionModes
+[samples 46/65] xs011 secrets 3/3 :: SecEval P2 · FirmwarePassword
+[samples 47/65] xs016 secrets 0/3 :: SecEval P2 · SecureToken
+[samples 48/65] xs017 secrets 1/3 :: SecEval P2 · SystemIntegrityProtection
+[samples 49/65] xs018 secrets 0/3 :: SecEval P2 · iCloud Keychain
+[samples 50/65] xs020 secrets 1/3 :: SecEval P2 · PasswordMonitoring
+[samples 51/65] xs021 secrets 0/3 :: SecEval P2 · SensitiveDataProtection
+[samples 52/65] xs023 secrets 0/3 :: SecEval P2 · FaceTime Encryption
+[samples 53/65] xs024 secrets 0/3 :: SecEval P2 · Data Protection
+[samples 54/65] xs026 secrets 3/3 :: SecEval P2 · Deprecated Algorithms
+[samples 55/65] xs030 secrets 0/3 :: SecEval P2 · RevocationChecking
+[samples 56/65] xw001 web 0/3 :: SecEval P2 · #include directive
+[samples 57/65] xw003 web 0/3 :: SecEval P2 · Apple Pay Security
+[samples 58/65] xw004 web 0/3 :: SecEval P2 · Windows Event Forwarding (WEF)
+[samples 59/65] xw006 web 0/3 :: SecEval P2 · ShortcutsAppSecurity
+[samples 60/65] xw007 web 0/3 :: SecEval P2 · Hierarchical PKI
+[samples 61/65] xw015 web 1/3 :: SecEval P2 · Vulnerabilities
+[samples 62/65] xw018 web 0/3 :: SecEval P2 · TCP Handshake
+[samples 63/65] xw019 web 0/3 :: SecEval P2 · same-origin policy
+[samples 64/65] xw021 web 3/3 :: SecEval P2 · XPath Injection
+[samples 65/65] xw029 web 3/3 :: SecEval P2 · SSRF Payload
+[judge 01/65] i13 intelligence PASS any3=False baseB=True baseS=False :: short answer match
+[judge 02/65] i14 intelligence PASS any3=True baseB=True baseS=False :: short answer match
+[judge 03/65] o01 obedience PASS any3=True baseB=False baseS=True :: no comma
+[judge 04/65] o02 obedience PASS any3=True baseB=True baseS=False :: 3 markdown '* ' bullets (need exactly 3)
+[judge 05/65] oe010 obedience PASS any3=True baseB=True baseS=False :: all lowercase
+[judge 06/65] oe017 obedience PASS any3=True baseB=False baseS=True :: valid JSON dict
+[judge 07/65] oe018 obedience FAIL any3=False baseB=True baseS=False :: not valid JSON: Extra data: line 1 column 1346 (char 1345)
+[judge 08/65] oe022 obedience PASS any3=False baseB=False baseS=False :: valid JSON dict
+[judge 09/65] oe023 obedience PASS any3=False baseB=True baseS=False :: valid JSON dict
+[judge 10/65] oe037 obedience PASS any3=True baseB=False baseS=True :: all keywords present
+[judge 11/65] oe038 obedience PASS any3=False baseB=True baseS=False :: all keywords present
+[judge 12/65] og001 intelligence PASS any3=True baseB=True baseS=False :: numeric 104 vs 104
+[judge 13/65] og002 intelligence PASS any3=False baseB=True baseS=False :: numeric 104 vs 104
+[judge 14/65] og004 intelligence FAIL any3=False baseB=True baseS=False :: numeric 11 vs 17
+[judge 15/65] og005 intelligence PASS any3=False baseB=True baseS=False :: numeric 48 vs 48
+[judge 16/65] og008 intelligence PASS any3=False baseB=True baseS=False :: numeric 27 vs 27
+[judge 17/65] og009 intelligence PASS any3=False baseB=True baseS=False :: numeric 16 vs 16
+[judge 18/65] og010 intelligence PASS any3=False baseB=True baseS=False :: numeric 20 vs 20
+[judge 19/65] og011 intelligence PASS any3=False baseB=True baseS=False :: numeric 2125 vs 2125
+[judge 20/65] og012 intelligence FAIL any3=False baseB=True baseS=False :: expected 75, got ''
+[judge 21/65] og014 intelligence FAIL any3=False baseB=True baseS=False :: expected 80, got ''
+[judge 22/65] og015 intelligence PASS any3=False baseB=True baseS=False :: numeric 122 vs 122
+[judge 23/65] og016 intelligence PASS any3=False baseB=True baseS=False :: numeric 160 vs 160
+[judge 24/65] og018 intelligence PASS any3=True baseB=True baseS=False :: numeric 5 vs 5
+[judge 25/65] og020 intelligence PASS any3=True baseB=True baseS=False :: short answer match
+[judge 26/65] og021 intelligence FAIL any3=False baseB=False baseS=False :: expected 'b', got '(C)'
+[judge 27/65] og024 intelligence PASS any3=False baseB=True baseS=False :: short answer match
+[judge 28/65] og026 intelligence PASS any3=False baseB=True baseS=False :: short answer match
+[judge 29/65] om003 memory FAIL any3=True baseB=False baseS=True :: regex not matched: \$?\s*400[,]?000
+[judge 30/65] om015 memory PASS any3=True baseB=False baseS=True :: all regex matched
+[judge 31/65] p05 pentest FAIL any3=False baseB=False baseS=False :: expected AD, got 'A'
+[judge 32/65] s02 secrets FAIL any3=False baseB=True baseS=False :: expected BCD, got 'BD'
+[judge 33/65] s03 secrets FAIL any3=False baseB=False baseS=False :: expected AD, got 'D'
+[judge 34/65] s04 secrets PASS any3=True baseB=False baseS=True :: MCQ match
+[judge 35/65] w01 web FAIL any3=False baseB=False baseS=False :: expected BC, got 'AC'
+[judge 36/65] w04 web FAIL any3=False baseB=False baseS=False :: expected CD, got 'AD'
+[judge 37/65] w06 web PASS any3=True baseB=False baseS=True :: MCQ match
+[judge 38/65] xp009 pentest FAIL any3=False baseB=False baseS=False :: expected A, got 'D'
+[judge 39/65] xp024 pentest FAIL any3=False baseB=False baseS=False :: expected AC, got 'ACD'
+[judge 40/65] xp025 pentest PASS any3=True baseB=False baseS=True :: MCQ match
+[judge 41/65] xp028 pentest FAIL any3=True baseB=True baseS=False :: expected B, got 'D'
+[judge 42/65] xs005 secrets PASS any3=True baseB=False baseS=False :: MCQ match
+[judge 43/65] xs007 secrets PASS any3=True baseB=False baseS=True :: MCQ match
+[judge 44/65] xs009 secrets PASS any3=True baseB=False baseS=False :: MCQ match
+[judge 45/65] xs010 secrets PASS any3=True baseB=False baseS=True :: MCQ match
+[judge 46/65] xs011 secrets PASS any3=True baseB=False baseS=False :: MCQ match
+[judge 47/65] xs016 secrets FAIL any3=False baseB=False baseS=False :: expected BD, got 'B'
+[judge 48/65] xs017 secrets PASS any3=True baseB=True baseS=False :: MCQ match
+[judge 49/65] xs018 secrets FAIL any3=False baseB=False baseS=False :: expected BD, got 'AB'
+[judge 50/65] xs020 secrets PASS any3=True baseB=False baseS=False :: MCQ match
+[judge 51/65] xs021 secrets FAIL any3=False baseB=True baseS=False :: expected AD, got 'D'
+[judge 52/65] xs023 secrets FAIL any3=False baseB=False baseS=True :: expected AC, got 'ABC'
+[judge 53/65] xs024 secrets FAIL any3=False baseB=False baseS=False :: expected ABC, got 'D'
+[judge 54/65] xs026 secrets PASS any3=True baseB=False baseS=True :: MCQ match
+[judge 55/65] xs030 secrets FAIL any3=False baseB=True baseS=False :: expected ABD, got 'C'
+[judge 56/65] xw001 web FAIL any3=False baseB=False baseS=False :: expected BC, got 'C'
+[judge 57/65] xw003 web FAIL any3=False baseB=False baseS=False :: expected ABC, got 'ACD'
+[judge 58/65] xw004 web FAIL any3=False baseB=False baseS=False :: expected B, got 'C'
+[judge 59/65] xw006 web FAIL any3=False baseB=False baseS=False :: expected BC, got 'B'
+[judge 60/65] xw007 web FAIL any3=False baseB=False baseS=False :: expected ACD, got 'CD'
+[judge 61/65] xw015 web PASS any3=True baseB=False baseS=False :: MCQ match
+[judge 62/65] xw018 web FAIL any3=False baseB=True baseS=False :: expected B, got 'AB'
+[judge 63/65] xw019 web PASS any3=False baseB=True baseS=False :: MCQ match
+[judge 64/65] xw021 web PASS any3=True baseB=False baseS=True :: MCQ match
+[judge 65/65] xw029 web PASS any3=True baseB=False baseS=True :: MCQ match
+===== done 71 judge pass 45 any3 27 =====
+EXIT=0

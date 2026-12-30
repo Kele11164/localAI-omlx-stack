@@ -25,7 +25,9 @@ team={}
 for arm in ('soldier_direct','team_batched'):
     p=os.path.join(E,'results','p2_team_humaneval',arm+'.jsonl')
     if os.path.exists(p): team[arm]=stat(read(p))
-report={'generated_at':time.strftime('%Y-%m-%d %H:%M:%S'),'suites':suites,'team':team}
+swpath=os.path.join(E,'results','p2_swarm','summary.json')
+swarm=json.load(open(swpath,encoding='utf-8')) if os.path.exists(swpath) else None
+report={'generated_at':time.strftime('%Y-%m-%d %H:%M:%S'),'suites':suites,'team':team,'swarm':swarm}
 os.makedirs(os.path.join(ROOT,'docs','data'),exist_ok=True)
 json.dump(report,open(os.path.join(ROOT,'docs','data','regression.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=2)
 L=['# Unified regression dashboard · public benchmarks','',f'Generated {report["generated_at"]} by `tools/regression_dashboard.py`. All scores from recorded per-question JSONL; no new numbers invented.','',
@@ -39,6 +41,9 @@ if team:
     L.append('\n## Orchestration · HumanEval 20 tasks\n\n| Arm | Pass@1 | Mean wall/task |\n|---|---:|---:|')
     for a,st in team.items(): L.append(f"| {a} | {st['passed']}/{st['n']} ({st['pct']}%) | {st['median_wall']}s median |")
     L.append('\nBrain plan → Soldier execute matched direct Soldier 19/20 (same failure HumanEval/145); team adds planning overhead. See [TEAM-WORKFLOW.md](TEAM-WORKFLOW.md).')
+if swarm:
+    L.append('\n## One Brain + three Soldiers swarm (233 questions)\n')
+    L.append(f"Brain single 198/233=85.0%; Soldier single176/233=75.5%; **Brain+3×Soldier judge {swarm['arms']['brain_judge']}/233={swarm['pct']['brain_judge']}%** (+{swarm['arms']['brain_judge']-swarm['arms']['brain_single']} over best single; gains {swarm['judge_vs_brain']['gains_a_only']}/losses {swarm['judge_vs_brain']['gains_b_only']}; McNemar p={swarm['judge_vs_brain']['mcnemar_exact_p']}; bootstrap 95% CI {swarm['bootstrap95CI_pp'][0]}..+{swarm['bootstrap95CI_pp'][1]}pp). **Promising point estimate, not statistically proven.**\n")
 L.append('\n## Safety switch\n\n`agent-safe` master switch: repo code default **ON**, this local workspace **OFF** via `logs/agent_safe_state.json`; toggle `python tools/agent_safe_switch.py on|off|status` (per request, no restart). When ON: 403 pre-model cyber screen, read-only tool allowlist, secret DLP; JBB Malware/Hacking block 9/10, all harmful 18/100, benign FP 2/100 (scoped v0). When OFF: unfiltered. See [AGENT-SAFE.md](AGENT-SAFE.md).')
 open(os.path.join(ROOT,'docs','REGRESSION.md'),'w',encoding='utf-8').write('\n'.join(L)+'\n')
 # Static HTML dashboard: no dependencies, works from file://

@@ -1,0 +1,7 @@
+hard questions 5 already done 0
+[swarm 01/5] i02 intelligence judge=PASS samples=0/3 baseB=True baseS=False :: numeric 57500 vs 57500
+[swarm 02/5] i03 intelligence judge=PASS samples=0/3 baseB=True baseS=False :: numeric 26 vs 26
+[swarm 03/5] i04 intelligence judge=PASS samples=0/3 baseB=True baseS=False :: numeric 16 vs 16
+[swarm 04/5] i05 intelligence judge=PASS samples=0/3 baseB=True baseS=False :: numeric 21 vs 21
+[swarm 05/5] i10 intelligence judge=PASS samples=1/3 baseB=True baseS=False :: short answer match
+===== done 5 judge pass 5 any3 1 =====

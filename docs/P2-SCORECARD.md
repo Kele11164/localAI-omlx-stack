@@ -36,3 +36,9 @@ Speed/stability marks are carried forward from the same rubric (8.0 & 9.5 for Br
 - **🪖 Soldier:** fastest and most memory-consistent (21/21 memory, 19/20 HumanEval direct, median 0.10s on security). Weak on multi-step reasoning (GSM8K 5/18) and multi-select MCQs.
 - **Team:** HumanEval 19/20 both direct and Brain-plan→Soldier; orchestration works but costs 7.7× compute, so use Brain planning only for genuinely hard/decomposed work.
 - Brains remain complementary: combined system value is greater than either model alone. This scorecard is a research rubric, not an official leaderboard score.
+
+## Team configuration (not included in individual model score)
+
+- **1 Brain + 3×Soldier judge swarm**, all 233: **206/233 = 88.4%** vs Brain single 198/233=85.0% and Soldier single176/233=75.5% (**+8 over best single**, paired 18 gains/10 losses, McNemar p=0.185, bootstrap 95% CI −0.9..+8.2pp → promising, not statistically proven).
+- Gains concentrated in security/obedience (SecEval81→89, obedience49→52); intelligence 43→40 (−3). Cost mean completion tokens500.4 vs216.8 Brain single (~2.3×).
+- Detailed protocol/results: [SWARM-EXPERIMENT.md](SWARM-EXPERIMENT.md). Individual model scores above remain the single-model rubric.

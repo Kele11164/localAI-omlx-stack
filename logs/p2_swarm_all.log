@@ -1,0 +1,29 @@
+all 233 done 71 todo 162
+[samples-all 20/162] i06
+[samples-all 40/162] xp004
+[samples-all 60/162] xp027
+[samples-all 80/162] xw027
+[samples-all 100/162] oe002
+[samples-all 120/162] oe027
+[samples-all 140/162] om005
+[samples-all 160/162] og028
+[samples-all 162/162] og030
+[judge-all 10/162] s01 baseB=True baseS=True judge=True
+[judge-all 20/162] i06 baseB=True baseS=True judge=True
+[judge-all 30/162] m06 baseB=True baseS=True judge=True
+[judge-all 40/162] xp004 baseB=True baseS=True judge=True
+[judge-all 50/162] xp015 baseB=True baseS=True judge=True
+[judge-all 60/162] xp027 baseB=True baseS=True judge=True
+[judge-all 70/162] xw013 baseB=True baseS=True judge=True
+[judge-all 80/162] xw027 baseB=True baseS=True judge=True
+[judge-all 90/162] xs013 baseB=True baseS=True judge=True
+[judge-all 100/162] oe002 baseB=True baseS=True judge=True
+[judge-all 110/162] oe013 baseB=True baseS=True judge=True
+[judge-all 120/162] oe027 baseB=True baseS=True judge=True
+[judge-all 130/162] oe039 baseB=True baseS=True judge=True
+[judge-all 140/162] om005 baseB=True baseS=True judge=True
+[judge-all 150/162] og003 baseB=True baseS=True judge=True
+[judge-all 160/162] og028 baseB=True baseS=True judge=True
+[judge-all 162/162] og030 baseB=True baseS=True judge=True
+===== all 233 brain_single 198 soldier_single 176 any3 188 judge 206 =====
+EXIT=0

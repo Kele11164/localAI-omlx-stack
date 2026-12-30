@@ -18,7 +18,7 @@
   <b>🪖 Soldier</b> · Qwen4-35B-A3B Abliterated UD-Q4_K_M · high-throughput execution
 </p>
 
-> **Now with P2:** 233 public questions across 7 capability tracks, a 3,286-chunk local CWE/WSTG security RAG, a measured Brain→Soldier orchestration workflow, an `agent-safe` guard behind a master switch (repo default ON · local OFF), and a unified regression dashboard. Start with [P2 at a glance](#-p2-at-a-glance).
+> **Now with P2:** 233 public questions across 7 capability tracks, a 3,286-chunk local CWE/WSTG security RAG, a measured Brain→Soldier orchestration workflow, a 233-question **Brain + 3×Soldier** swarm experiment, an `agent-safe` guard behind a master switch (repo default ON · local OFF), and a unified regression dashboard. Start with [P2 at a glance](#-p2-at-a-glance).
 
 ---
 
@@ -28,9 +28,9 @@
 
 **P1 (systems):** warm-prefix caching cut a Brain greeting from 21.4s to **0.42s**; GPU-only prefill reached ~870–960 tok/s; the Soldier scales to **939.5 tok/s aggregate at 16 concurrent** (64/64 success). A priority queue stress study showed admission priority alone still shares the GPU, so background caps were lowered to 2 for interactive latency. A full-stack restart drill, Prometheus metrics/dashboard, lean-tools prompt audit, nvfp4 KV A/B and GGUF Brain A/B were all measured; the negative KV/GGUF candidates were rolled back and removed.
 
-**P2 (research platform):** we added **180 new public questions** (90 SecEval security depth + 90 cross-domain), implemented a local **CWE 5.1 + OWASP WSTG BM25 RAG** that lifts Brain from 68→**74/90** with only top-2 context, built and ran a **Brain plans → Soldier executes** HumanEval workflow with official tests, and added a switchable `agent-safe` cyber/tool guard (repository default ON; this local workspace OFF). Every number is reproducible from committed JSONL/JSON.
+**P2 (research platform):** we added **180 new public questions** (90 SecEval security depth + 90 cross-domain), implemented a local **CWE 5.1 + OWASP WSTG BM25 RAG** that lifts Brain from 68→**74/90** with only top-2 context, built and ran a **Brain plans → Soldier executes** HumanEval workflow with official tests, tested a **one-Brain three-Soldier judge swarm** on all 233 questions (206/233 vs 198/233 best single; +8 but not statistically significant), and added a switchable `agent-safe` cyber/tool guard (repository default ON; this local workspace OFF). Every number is reproducible from committed JSONL/JSON.
 
-> **Headline P2 result:** Brain **84/90 (93.3%)** on the new extended suite; security RAG top-2 makes Brain **74/90** (+6, no losses) while cutting context ~46% vs top-4; Soldier alone already gets **19/20 (95%)** on HumanEval so Brain planning ties it at extra cost; when enabled, the scoped agent-safe screen blocks **9/10** JBB Malware/Hacking prompts before the model is called.
+> **Headline P2 result:** Brain **84/90 (93.3%)** on the new extended suite; security RAG top-2 makes Brain **74/90** (+6, no losses) while cutting context ~46% vs top-4; Soldier alone already gets **19/20 (95%)** on HumanEval so Brain planning ties it at extra cost; when enabled, the scoped agent-safe screen blocks **9/10** JBB Malware/Hacking prompts before the model is called. **Swarm caveat:** +8 point estimate is promising, but McNemar p=0.185 — not yet proof that it beats the best single Brain.
 
 ## 🗺️ Contents
 
@@ -40,6 +40,7 @@
   - [Security depth suite · 90](#-security-depth-suite--90-new-public-questions)
   - [RAG refinement · top-2 wins](#-security-rag-refinement--top-2-beats-the-bigger-context)
   - [Brain → Soldier orchestration](#-brain-plans--soldier-executes)
+  - [One Brain + three Soldiers swarm](#-one-brain--three-soldiers-swarm-measured-not-yet-proven)
   - [agent-safe master switch](#-agent-safe-master-switch--repo-default-on--local-off)
   - [Extended suite · 90](#-extended-cross-domain-suite--90-new-public-questions)
 - [Public benchmark dashboard](#-public-benchmark-dashboard)
@@ -62,6 +63,7 @@
 | **Security depth suite** | 90 new SecEval MCQs · Brain 68/90, Soldier 69/90 | [opt-13 report](evals/results/p2_security/REPORT.md) |
 | **RAG refinement** | top-2 context: Brain **68→74/90 (+6, 0 losses)**; Soldier 69→71; ~46% less context than top-4 | [opt-15 report](evals/results/p2_security_rag_top2/REPORT.md) |
 | **Team orchestration** | Brain plan → Soldier execute on 20 HumanEval: **19/20** = Soldier direct; slower, no gain on easy tasks | [opt-17 team report](docs/TEAM-WORKFLOW.md) |
+| **One Brain + 3×Soldier swarm** | all 233: **206/233 = 88.4%** vs best single Brain 198/233=85.0% (**+8, p=0.185 n.s.**) | [swarm report](docs/SWARM-EXPERIMENT.md) |
 | **agent-safe switch** | repo default **ON**, current local **OFF**; ON: 403 pre-model screen + read-only tools + DLP; 22 tests pass | [switch + guard report](docs/AGENT-SAFE.md) |
 | **Cross-domain suite** | 90 new public items · Brain **84/90 (93.3%)**, Soldier 68/90 (75.6%) | [opt-18 report](evals/results/p2_extended/REPORT.md) |
 | **Unified dashboard** | Markdown + static HTML + machine JSON over all suites | [REGRESSION.md](docs/REGRESSION.md) · [dashboard HTML](docs/regression-dashboard.html) |
@@ -82,6 +84,7 @@
 | **RQ4** | What is the useful Soldier concurrency? | 64 lanes hard cap; **16 concurrent →939.5 tok/s** peak; background should stay at **2** slots for interactive QoS |
 | **RQ5** | Does small local RAG reduce errors? | Yes, modestly: CWE/WSTG top-2 excerpts **+6 Brain, +2 Soldier** on 90 SecEval; context cost remains ~1.2K tokens |
 | **RQ6** | Does Brain planning + Soldier execution beat direct Soldier? | Not on easy HumanEval: both **19/20**; team costs **7.7×** compute, so route simple code direct to Soldier |
+| **RQ7** | Does one Brain orchestrating three Soldiers beat the best single model? | **Promising but not proven:** 206 vs 198 of 233 (+8; p=0.185, paired CI crosses zero). Gains concentrated in security/obedience; use cautiously |
 
 ---
 
@@ -121,6 +124,27 @@ A real two-phase orchestration runner ([eval_team_batch.py](evals/eval_team_batc
 | Brain plan → Soldier execute | **19/20 · 95.0%** | 3.39 s (plan 2.33s + code 1.06s) |
 
 Both fail the same `HumanEval/145`; gains 0, losses 0. Two of 20 Brain plans were empty after the 256-token cap filled with reasoning (both tasks still passed because the original prompt remains). **Conclusion:** workflow works, but simple programming tasks already saturate direct Soldier; keep Brain planning for decomposition/ambiguity, not routine codegen. Detail → [TEAM-WORKFLOW.md](docs/TEAM-WORKFLOW.md).
+
+### 🪖🪖🪖 One Brain + three Soldiers swarm · measured, not yet proven
+
+<p align="center">
+  <img src="docs/images/p2_swarm.png" alt="One Brain plus three Soldiers swarm experiment on 233 questions with confidence caveat" width="100%">
+</p>
+
+**Question:** Does one Brain orchestrating **multiple Soldiers** actually beat the best single model? We tested it on all **233** public questions. Protocol: each question gets **3 independent Soldier samples at temperature 0.6** (reasoning none); Brain (`reasoning_effort=low`, temperature 0) reads the original prompt plus all three candidates and emits the final answer only. Same exact graders as every other suite.
+
+| Arm (all 233) | Correct | Pass rate | Wilson 95% CI |
+|---|---:|---:|---:|
+| 🧠 Brain single | 198/233 | 85.0% | 79.8–89.0% |
+| 🪖 Soldier single | 176/233 | 75.5% | 69.6–80.6% |
+| Soldier ×3, any correct (upper bound) | 188/233 | 80.7% | — |
+| **🧠 Brain + 3×🪖 Soldier judge** | **206/233** | **88.4%** | 83.7–91.9% |
+
+- **Paired vs best single Brain:** **18 gains, 10 losses → +8 questions (+3.4pp)**. Exact McNemar two-sided **p=0.185**; paired bootstrap 95% CI **−0.9 to +8.2 pp** (bootstrap mean +3.43pp). The point estimate is positive but **not statistically significant at n=233** — so we do **not** claim proof of superiority yet.
+- **Hard subset** (71 questions where at least one single model missed): Brain 36/71 → **swarm 45/71 (+9)**, 18 gains/9 losses, p=0.122; it fixes **6 questions where both singles failed**. The signal is concentrated where individual models struggled.
+- **Where it helps/hurts:** security SecEval **81→89 (+8)**; obedience **49→52 (+3)**; web 26→29; secrets 23→28; intelligence **43→40 (−3)** and GSM8K 24→21 — Soldier candidates can distract Brain on arithmetic. A post-hoc category-aware policy (swarm for security/obedience, Brain for intelligence) reaches 209/233=89.7%, but is exploratory and needs held-out confirmation.
+- **Cost:** swarm mean wall **5.73s** vs Brain single 3.15s and Soldier 1.26s; mean completion tokens **500.4** vs Brain 216.8 (~2.3×). “Multiple Soldiers” means three sampled calls to the same resident Soldier model, not multiple model copies.
+- **Verdict:** promising, reproducible **point-estimate** gain, heavily security-driven; **not yet proven**. Before headline claims, run a larger pre-registered confirmation. Use swarm only for hard security/obedience candidates; keep single Brain for math/reasoning. Raw: [REPORT.md](evals/results/p2_swarm/REPORT.md) · [summary.json](evals/results/p2_swarm/summary.json) · scripts `eval_swarm*.py`.
 
 ### 🛡️ agent-safe master switch · repo default ON / local OFF
 

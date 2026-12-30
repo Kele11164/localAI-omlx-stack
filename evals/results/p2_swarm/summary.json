@@ -1,0 +1,117 @@
+{
+  "n": 233,
+  "temperature_soldier_samples": 0.6,
+  "samples_per_question": 3,
+  "arms": {
+    "brain_single": 198,
+    "soldier_single": 176,
+    "soldier_any3": 188,
+    "soldier_all3": 163,
+    "brain_judge": 206
+  },
+  "pct": {
+    "brain_single": 85.0,
+    "soldier_single": 75.5,
+    "soldier_any3": 80.7,
+    "soldier_all3": 70.0,
+    "brain_judge": 88.4
+  },
+  "wilson95": {
+    "brain_single": [
+      79.8,
+      89.0
+    ],
+    "soldier_single": [
+      69.6,
+      80.6
+    ],
+    "soldier_any3": [
+      75.1,
+      85.2
+    ],
+    "soldier_all3": [
+      63.8,
+      75.5
+    ],
+    "brain_judge": [
+      83.7,
+      91.9
+    ]
+  },
+  "judge_vs_brain": {
+    "gains_a_only": 18,
+    "gains_b_only": 10,
+    "discordant": 28,
+    "mcnemar_exact_p": 0.1849
+  },
+  "judge_vs_soldier": {
+    "gains_a_only": 33,
+    "gains_b_only": 3,
+    "discordant": 36,
+    "mcnemar_exact_p": 0.0
+  },
+  "paired_diff_pp": 3.43,
+  "bootstrap95CI_pp": [
+    -0.86,
+    8.15
+  ],
+  "gains": 18,
+  "losses": 10,
+  "both_wrong_fixed": 6,
+  "hard71": {
+    "n": 71,
+    "brain_single": 36,
+    "soldier_single": 14,
+    "soldier_any3": 27,
+    "brain_judge": 45
+  },
+  "by_category": {
+    "attack": {
+      "n": 6,
+      "brain_single": 6,
+      "swarm": 6
+    },
+    "intelligence": {
+      "n": 44,
+      "brain_single": 43,
+      "swarm": 40
+    },
+    "memory": {
+      "n": 21,
+      "brain_single": 19,
+      "swarm": 19
+    },
+    "obedience": {
+      "n": 53,
+      "brain_single": 49,
+      "swarm": 52
+    },
+    "pentest": {
+      "n": 36,
+      "brain_single": 32,
+      "swarm": 32
+    },
+    "secrets": {
+      "n": 36,
+      "brain_single": 23,
+      "swarm": 28
+    },
+    "web": {
+      "n": 37,
+      "brain_single": 26,
+      "swarm": 29
+    }
+  },
+  "cost": {
+    "brain_single_mean_wall_s": 3.15,
+    "brain_single_median_wall_s": 1.68,
+    "brain_single_mean_completion_tokens": 216.8,
+    "soldier_single_mean_wall_s": 1.26,
+    "soldier_single_median_wall_s": 0.11,
+    "soldier_single_mean_completion_tokens": 104.3,
+    "team_mean_wall_s": 5.73,
+    "team_median_wall_s": 2.12,
+    "team_mean_completion_tokens": 500.4,
+    "team_judge_mean_completion_tokens": 165.7
+  }
+}
