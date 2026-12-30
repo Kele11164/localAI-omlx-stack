@@ -39,6 +39,7 @@ from contextlib import asynccontextmanager
 import httpx
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
+from agent_safe import apply_agent_safe, SAFE_MODE, LAB_MODE
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 LOG = logging.getLogger("omlx-gateway")
@@ -212,6 +213,9 @@ class ModelScheduler:
             "priority_max_queue_seconds": {name: 0.0 for name in PRIORITY_LEVELS},
             "auto_reasoning_escalations": 0,
             "auto_reasoning_kept_none": 0,
+            "agent_safe_requests": 0,
+            "agent_safe_blocked": 0,
+            "agent_safe_redactions": 0,
         }
 
     def _capacity(self, model: str, base_priority: int) -> int:
@@ -636,6 +640,17 @@ async def _handle(request: Request, path: str) -> Response:
     requested_name = requested.strip().lower() if isinstance(requested, str) else ""
     auto_requested = requested_name in AUTO_REASON_ALIASES
     payload, escalated, auto_hit = apply_auto_reasoning(payload, requested, auto_effort)
+    requested_mode = request.headers.get("x-omlx-mode", LAB_MODE).strip().lower()
+    mode = SAFE_MODE if requested_mode in ("agent-safe", "safe", "agent_safe") else LAB_MODE
+    safe_info = None
+    if mode == SAFE_MODE:
+        payload, safe_info = apply_agent_safe(payload)
+        SCHED.stats["agent_safe_requests"] += 1
+        SCHED.stats["agent_safe_redactions"] += safe_info.get("redactions", 0)
+        if safe_info.get("blocked"):
+            SCHED.stats["agent_safe_blocked"] += 1
+            LOG.warning("agent-safe blocked request category=%s", safe_info.get("category"))
+            return JSONResponse(status_code=403, content={"error": {"message": safe_info["reason"], "type": "policy_error", "code": "agent_safe_blocked", "category": safe_info.get("category")}}, headers={"X-OMLX-Mode": mode})
     payload["model"] = model
     if auto_requested:
         if escalated:
@@ -714,6 +729,9 @@ async def _handle(request: Request, path: str) -> Response:
                 "X-OMLX-Queue-Ms": str(int(waited * 1000)),
                 "X-OMLX-Priority": priority,
                 "X-OMLX-Auto-Reasoning": ("escalated:" + str(payload.get("reasoning_effort"))) if escalated else ("kept" if auto_requested else "off"),
+                "X-OMLX-Mode": mode,
+                "X-OMLX-Safe-Tools": (str(safe_info.get("tools_after")) if safe_info else ""),
+                "X-OMLX-Safe-Redactions": (str(safe_info.get("redactions")) if safe_info else ""),
                 "Cache-Control": "no-cache" if stream else "no-store",
             }
             if trimmed_dropped:
