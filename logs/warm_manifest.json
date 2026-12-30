@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-30 07:27:22",
+  "sessions_dir": "/Users/404jailbreak/.dsh/sessions",
+  "payloads": {
+    "brain": {
+      "payload_file": "warm_brain_payload.json",
+      "payload_sha256": "02a47032e2d0a137a8bf6a1a2ba71c1198b1b6e4cc7ab555316b090a78d7a5f2",
+      "changed": true,
+      "source_session": "session-4a402b54-91ec-40d6-a33c-01392c47bec2",
+      "provider": "omlx-brain",
+      "model": "Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX",
+      "system_chars": 26123,
+      "tools": 48,
+      "user_messages": 4
+    },
+    "soldier": {
+      "payload_file": "warm_soldier_payload.json",
+      "payload_sha256": "80fe4b2b2ce8b91c49488de61fdba630717a2549772f87c87d182dc076b62b7e",
+      "changed": true,
+      "source_session": "session-94a42bfb-15e3-4092-b3c0-8208f283ba54",
+      "provider": "omlx-soldier",
+      "model": "Qwen4-35B-A3B-abliterated-UD-Q4_K_M",
+      "system_chars": 26106,
+      "tools": 48,
+      "user_messages": 4
+    }
+  }
+}

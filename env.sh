@@ -22,6 +22,7 @@ export OMLX_PRIORITY_AGING_SECONDS="60"
 export OMLX_PRIORITY_AGING_MAX="2.5"
 # soldier-auto alias: escalate hard math/logic/debug prompts from none to this effort.
 export OMLX_AUTO_REASON_EFFORT="low"
+export PREWARM_MIN_CACHE_RATIO="0.75"
 # CLI tools from the workspace install.
 case ":$PATH:" in
   *":/Users/404jailbreak/localAI/.venv/bin:"*) ;;
