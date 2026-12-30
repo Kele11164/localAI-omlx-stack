@@ -38,7 +38,7 @@ from contextlib import asynccontextmanager
 
 import httpx
 from fastapi import FastAPI, Request, Response
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 LOG = logging.getLogger("omlx-gateway")
@@ -314,6 +314,142 @@ SCHED = ModelScheduler()
 STARTED_AT = time.time()
 
 
+class Observability:
+    """In-memory request/usage observations for status, Prometheus and dashboard."""
+
+    def __init__(self, maxlen: int = 200) -> None:
+        self.recent: deque[dict] = deque(maxlen=maxlen)
+        self.totals = {
+            "requests": 0,
+            "ok": 0,
+            "failed": 0,
+            "wall_seconds_sum": 0.0,
+            "queue_seconds_sum": 0.0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "cached_tokens": 0,
+            "ttft_seconds_sum": 0.0,
+            "ttft_samples": 0,
+            "by_model": {name: {"requests": 0, "ok": 0, "failed": 0, "wall_seconds_sum": 0.0, "prompt_tokens": 0, "completion_tokens": 0, "cached_tokens": 0, "ttft_seconds_sum": 0.0, "ttft_samples": 0} for name in ("brain", "soldier")},
+            "by_priority": {p: {"requests": 0, "failed": 0, "queue_seconds_sum": 0.0} for p in PRIORITY_LEVELS},
+        }
+
+    def record(self, rec: dict) -> None:
+        self.recent.append(rec)
+        t = self.totals
+        t["requests"] += 1
+        ok = rec.get("outcome") == "ok"
+        t["ok" if ok else "failed"] += 1
+        t["wall_seconds_sum"] += rec.get("wall_seconds", 0.0) or 0.0
+        t["queue_seconds_sum"] += rec.get("queue_seconds", 0.0) or 0.0
+        m = t["by_model"].setdefault(rec["model"], {"requests": 0, "ok": 0, "failed": 0, "wall_seconds_sum": 0.0, "prompt_tokens": 0, "completion_tokens": 0, "cached_tokens": 0, "ttft_seconds_sum": 0.0, "ttft_samples": 0})
+        m["requests"] += 1; m["ok" if ok else "failed"] += 1; m["wall_seconds_sum"] += rec.get("wall_seconds", 0.0) or 0.0
+        for key in ("prompt_tokens", "completion_tokens", "cached_tokens"):
+            v = rec.get(key)
+            if isinstance(v, (int, float)):
+                t[key] += int(v); m[key] += int(v)
+        ttft = rec.get("ttft_seconds")
+        if isinstance(ttft, (int, float)):
+            t["ttft_seconds_sum"] += ttft; t["ttft_samples"] += 1; m["ttft_seconds_sum"] += ttft; m["ttft_samples"] += 1
+        p = t["by_priority"].setdefault(rec.get("priority", "normal"), {"requests": 0, "failed": 0, "queue_seconds_sum": 0.0})
+        p["requests"] += 1; p["failed"] += 0 if ok else 1; p["queue_seconds_sum"] += rec.get("queue_seconds", 0.0) or 0.0
+
+    def snapshot(self) -> dict:
+        return {"totals": json.loads(json.dumps(self.totals)), "recent": list(self.recent)}
+
+    def render_prometheus(self) -> str:
+        t = self.totals
+        out = ["# HELP omlx_gateway_requests_total Gateway requests by model and outcome",
+               "# TYPE omlx_gateway_requests_total counter"]
+        # Derive outcome totals per model from model counters (total - ok = failed).
+        for m, v in t["by_model"].items():
+            name = "brain" if m == "brain" else "soldier"
+            out.append(f'omlx_gateway_requests_total{{model="{name}",outcome="ok"}} {v["ok"]}')
+            out.append(f'omlx_gateway_requests_total{{model="{name}",outcome="failed"}} {v["failed"]}')
+        out.append("# HELP omlx_gateway_request_wall_seconds_sum End-to-end gateway wall time")
+        out.append("# TYPE omlx_gateway_request_wall_seconds_sum summary")
+        for m, v in t["by_model"].items():
+            name = "brain" if m == "brain" else "soldier"
+            out.append(f'omlx_gateway_request_wall_seconds_sum{{model="{name}"}} {v["wall_seconds_sum"]:.6f}')
+            out.append(f'omlx_gateway_request_wall_seconds_count{{model="{name}"}} {v["requests"]}')
+        out.append("# TYPE omlx_gateway_queue_seconds_sum summary")
+        for name, v in t["by_priority"].items():
+            out.append(f'omlx_gateway_queue_seconds_sum{{priority="{name}"}} {v["queue_seconds_sum"]:.6f}')
+            out.append(f'omlx_gateway_queue_seconds_count{{priority="{name}"}} {v["requests"]}')
+        out.append("# TYPE omlx_gateway_tokens_total counter")
+        for m, v in t["by_model"].items():
+            name = "brain" if m == "brain" else "soldier"
+            for kind in ("prompt_tokens", "completion_tokens", "cached_tokens"):
+                out.append(f'omlx_gateway_tokens_total{{model="{name}",kind="{kind}"}} {v[kind]}')
+        out.append("# TYPE omlx_gateway_cache_hit_ratio gauge")
+        for m, v in t["by_model"].items():
+            name = "brain" if m == "brain" else "soldier"
+            ratio = (v["cached_tokens"] / v["prompt_tokens"]) if v["prompt_tokens"] else 0.0
+            out.append(f'omlx_gateway_cache_hit_ratio{{model="{name}"}} {ratio:.6f}')
+        out.append("# TYPE omlx_gateway_ttft_seconds_sum summary")
+        for m, v in t["by_model"].items():
+            name = "brain" if m == "brain" else "soldier"
+            out.append(f'omlx_gateway_ttft_seconds_sum{{model="{name}"}} {v["ttft_seconds_sum"]:.6f}')
+            out.append(f'omlx_gateway_ttft_seconds_count{{model="{name}"}} {v["ttft_samples"]}')
+        snap = SCHED.snapshot()
+        out.append("# TYPE omlx_gateway_active_requests gauge")
+        for m, v in snap["active"].items():
+            name = "brain" if m == "brain" else "soldier"
+            out.append(f'omlx_gateway_active_requests{{model="{name}"}} {v}')
+        out.append("# TYPE omlx_gateway_queue_waiting gauge")
+        out.append(f"omlx_gateway_queue_waiting {len(snap['waiting'])}")
+        out.append("# TYPE omlx_gateway_background_cap gauge")
+        for k, v in snap["background_caps"].items():
+            out.append(f'omlx_gateway_background_cap{{model="{k}"}} {v}')
+        for k, v in snap["stats"].items():
+            if isinstance(v, (int, float)) and k not in ("requests", "completed", "failed"):
+                safe = "omlx_gateway_" + k
+                out.append(f"# TYPE {safe} gauge"); out.append(f"{safe} {v}")
+        return "\n".join(out) + "\n"
+
+
+OBS = Observability(int(os.environ.get("OMLX_GATEWAY_RECENT_LOG", "200")))
+
+
+def _extract_usage(value: object) -> dict:
+    """Pull token/TTFT fields from a JSON response object (non-stream or SSE chunk)."""
+    if not isinstance(value, dict):
+        return {}
+    usage = value.get("usage") or {}
+    if not isinstance(usage, dict):
+        return {}
+    if not usage:
+        return {}
+    details = usage.get("prompt_tokens_details") or {}
+    prompt = usage.get("prompt_tokens", usage.get("input_tokens"))
+    completion = usage.get("completion_tokens", usage.get("output_tokens"))
+    cached = details.get("cached_tokens") if isinstance(details, dict) else usage.get("cached_tokens")
+    return {"prompt_tokens": prompt, "completion_tokens": completion, "cached_tokens": cached,
+            "ttft_seconds": usage.get("time_to_first_token"), "generation_tps": usage.get("generation_tokens_per_second")}
+
+
+def _parse_sse_usage(buf: str, chunk: str) -> tuple[str, dict]:
+    """Consume complete SSE lines from buf+chunk and return (remainder, last usage)."""
+    buf += chunk
+    found: dict = {}
+    while "\n" in buf:
+        line, buf = buf.split("\n", 1)
+        line = line.strip()
+        if not line.startswith("data:"):
+            continue
+        data = line[5:].strip()
+        if not data or data == "[DONE]":
+            continue
+        try:
+            obj = json.loads(data)
+        except Exception:
+            continue
+        usage = _extract_usage(obj)
+        if usage:
+            found.update(usage)
+    return buf, found
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.client = httpx.AsyncClient(
@@ -509,6 +645,30 @@ async def _handle(request: Request, path: str) -> Response:
             SCHED.stats["auto_reasoning_kept_none"] += 1
     SCHED.stats["requests"] += 1
     started = time.monotonic()
+    recorded = False
+    auto_label = ("escalated:" + str(payload.get("reasoning_effort"))) if escalated else ("kept" if auto_requested else "off")
+
+    def record_request(outcome: str, status_code: int, meta: dict | None = None) -> None:
+        nonlocal recorded
+        if recorded:
+            return
+        recorded = True
+        m = meta or {}
+        prompt = m.get("prompt_tokens")
+        cached = m.get("cached_tokens")
+        try:
+            hit = round(100.0 * float(cached) / float(prompt), 2) if prompt else None
+        except Exception:
+            hit = None
+        OBS.record({
+            "ts": round(time.time(), 3), "request_id": request.headers.get("x-request-id"),
+            "model": "brain" if model == BRAIN_ID else "soldier", "priority": priority, "stream": stream,
+            "outcome": outcome, "http_status": status_code, "queue_seconds": round(waited, 3),
+            "wall_seconds": round(time.monotonic() - started, 3), "prompt_tokens": prompt,
+            "completion_tokens": m.get("completion_tokens"), "cached_tokens": cached, "cache_hit_pct": hit,
+            "ttft_seconds": m.get("ttft_seconds"), "generation_tps": m.get("generation_tps"),
+            "auto_reasoning": auto_label, "context_trimmed": trimmed_dropped,
+        })
 
     # Queue admission happens before contacting oMLX. A different model waits
     # here until every in-flight request on the resident model has finished,
@@ -543,6 +703,7 @@ async def _handle(request: Request, path: str) -> Response:
         except Exception as exc:  # noqa: BLE001
             await release()
             SCHED.stats["failed"] += 1
+            record_request("error", 503, {"error": str(exc)[:200]})
             LOG.error("upstream failure: %s", exc)
             return _error_body(f"oMLX upstream unavailable: {exc}", "upstream_unavailable", 503)
 
@@ -559,14 +720,25 @@ async def _handle(request: Request, path: str) -> Response:
                 base_headers["X-OMLX-Context-Guard"] = f"trimmed-{trimmed_dropped}-messages"
             if stream:
                 async def body_iter():
+                    sse_buf = ""
+                    usage_meta: dict = {}
+                    finished = False
                     try:
                         async for chunk in resp.aiter_raw():
                             if chunk:
                                 yield chunk
+                                try:
+                                    sse_buf, found = _parse_sse_usage(sse_buf, chunk.decode("utf-8", "ignore"))
+                                    if found:
+                                        usage_meta.update(found)
+                                except Exception:
+                                    pass
+                        finished = True
                     finally:
                         await resp.aclose()
                         await release()
                         SCHED.stats["completed"] += 1
+                        record_request("ok" if finished else "disconnected", 200 if finished else 499, usage_meta)
 
                 return StreamingResponse(body_iter(), status_code=200, media_type=ctype, headers=base_headers)
 
@@ -574,6 +746,12 @@ async def _handle(request: Request, path: str) -> Response:
             await resp.aclose()
             await release()
             SCHED.stats["completed"] += 1
+            meta = {}
+            try:
+                meta = _extract_usage(json.loads(content))
+            except Exception:
+                pass
+            record_request("ok", 200, meta)
             LOG.info("%s completed in %.2fs (queued %.2fs)%s", "brain" if model == BRAIN_ID else "soldier",
                      time.monotonic() - started, waited, f", guard trimmed {trimmed_dropped} msgs" if trimmed_dropped else "")
             return Response(content=content, status_code=200, media_type=ctype, headers=base_headers)
@@ -604,11 +782,13 @@ async def _handle(request: Request, path: str) -> Response:
             await release()
             if not from_dsh:
                 SCHED.stats["failed"] += 1
+            record_request("error", status)
             return Response(content=err_body, status_code=status, media_type=resp.headers.get("content-type", "application/json"))
 
         # Not an overflow: pass the upstream error through unchanged.
         await release()
         SCHED.stats["failed"] += 1
+        record_request("error", status)
         LOG.warning("upstream error %s for %s: %s", status, "brain" if model == BRAIN_ID else "soldier", err_body[:300])
         return Response(content=err_body, status_code=status, media_type=resp.headers.get("content-type", "application/json"))
 
@@ -658,7 +838,31 @@ async def gateway_status() -> Response:
         "max_context": MAX_CONTEXT,
         "uptime_seconds": round(time.time() - STARTED_AT, 1),
         **SCHED.snapshot(),
+        "observability": OBS.snapshot(),
     })
+
+
+@app.get("/__gateway/metrics")
+async def gateway_metrics() -> Response:
+    return Response(content=OBS.render_prometheus(), media_type="text/plain; version=0.0.4; charset=utf-8")
+
+
+@app.get("/__gateway/dashboard")
+async def gateway_dashboard() -> Response:
+    return HTMLResponse(content=DASHBOARD_HTML)
+
+
+DASHBOARD_HTML = """<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LocalAI Gateway Observatory</title><style>
+body{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#08111f;color:#dbeafe;margin:24px}h1{font-size:22px;color:#93c5fd}
+.card{background:#0f1e33;border:1px solid #24415e;border-radius:12px;padding:16px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.big{font-size:30px;font-weight:bold;color:#5eead4}.muted{color:#94a3b8;font-size:12px}table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:6px;border-bottom:1px solid #24415e;text-align:left}th{color:#93c5fd}a{color:#7dd3fc}</style></head><body>
+<h1>LocalAI · Gateway Observatory</h1><div class="muted">Auto-refresh every 2s · <a href="/__gateway/status">JSON</a> · <a href="/__gateway/metrics">Prometheus</a></div>
+<div class="grid" id="cards"></div><div class="card"><div class="muted">Recent requests (latest first)</div><table id="rt"><thead><tr><th>time</th><th>model</th><th>priority</th><th>outcome</th><th>queue</th><th>wall</th><th>prompt</th><th>cached</th><th>completion</th><th>TTFT</th><th>tok/s</th><th>auto</th></tr></thead><tbody></tbody></table></div>
+<script>
+async function tick(){try{const d=await (await fetch('/__gateway/status')).json();const o=d.observability.totals;const cards=[['Active model',d.active_model||'idle'],['Active requests',JSON.stringify(d.active)],['Background caps',JSON.stringify(d.background_caps)],['Requests / ok / failed',`${o.requests} / ${o.ok} / ${o.failed}`],['Prompt tokens',o.prompt_tokens],['Cached tokens',o.cached_tokens],['Completion tokens',o.completion_tokens],['Avg TTFT (s)',o.ttft_samples?(o.ttft_seconds_sum/o.ttft_samples).toFixed(3):'—'],['Avg wall (s)',o.requests?(o.wall_seconds_sum/o.requests).toFixed(3):'—'],['Waiting',d.waiting.length]];document.getElementById('cards').innerHTML=cards.map(([k,v])=>`<div class="card"><div class="muted">${k}</div><div class="big">${v}</div></div>`).join('');document.querySelector('#rt tbody').innerHTML=o.recent.slice().reverse().map(r=>`<tr><td>${new Date(r.ts*1000).toLocaleTimeString()}</td><td>${r.model}</td><td>${r.priority}</td><td>${r.outcome}</td><td>${r.queue_seconds}s</td><td>${r.wall_seconds}s</td><td>${r.prompt_tokens??''}</td><td>${r.cached_tokens??''}</td><td>${r.completion_tokens??''}</td><td>${r.ttft_seconds??''}</td><td>${r.generation_tps??''}</td><td>${r.auto_reasoning}</td></tr>`).join('');}catch(e){document.getElementById('cards').innerHTML='<div class="card">'+e+'</div>'}}tick();setInterval(tick,2000);
+</script></body></html>"""
 
 
 def main() -> None:

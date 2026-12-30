@@ -110,6 +110,10 @@ The two interactive sessions were **not decode-bound**. DSH desktop sends a ~18.
 | 🪖 Soldier greeting · cold switch from Brain | 25.0 s | **8.18 s** | ×3.1 |
 | 🪖 Soldier greeting · resident, warm prefix | — | **0.39 s** | — |
 
+### 📈 Live observability
+
+`GET /__gateway/status` now includes cumulative token/cache/TTFT/queue totals and a ring of the last 200 requests. `GET /__gateway/metrics` exposes Prometheus text (`omlx_gateway_requests_total`, queue/wall/TTFT summaries, `omlx_gateway_cache_hit_ratio`, active requests, caps), and `GET /__gateway/dashboard` is a zero-dependency auto-refreshing HTML panel. DSH streams include `stream_options.include_usage`, so gateway parses real `prompt/completion/cached_tokens` and `time_to_first_token` from the final SSE chunk; plain non-stream requests always report usage. See [docs/OBSERVABILITY.md](docs/OBSERVABILITY.md).
+
 ### 🔎 Prompt budget audit · why “lean” must not cut behavioural constraints
 
 <p align="center">
