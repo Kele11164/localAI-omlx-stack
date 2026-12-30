@@ -1,0 +1,2 @@
+wrote 90 /Users/404jailbreak/localAI/evals/questions_p2.json {'pentest': 30, 'web': 30, 'secrets': 30}
+pool sizes before sample {'pentest': 469, 'web': 695, 'secrets': 166}

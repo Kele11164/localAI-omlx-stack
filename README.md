@@ -181,6 +181,10 @@ The Soldier uses up to **64 request lanes** (`--max-concurrent-requests 64`) and
 - ⏱️ **Latency profile.** Across 53 questions: Brain median wall **1.40 s**, mean TTFT 0.66 s, mean pure decode **148.2 tok/s**; Soldier median wall **0.12 s**, mean TTFT 0.10 s, mean pure decode **163.6 tok/s**; **0 failed requests**. Soldier's mean wall is inflated by one cold load and a 17 s cross-model queue from a concurrent DSH session.
 - ⚖️ **Architecture takeaway.** One cannot simply declare one model "better": route planning/reasoning/memory to the Brain and high-volume web/format/code execution to the Soldier. The fair gateway makes that division practical on one 48 GB machine.
 
+### P2 depth suite · 90 extra SecEval questions
+
+Deterministic sample (seed 20261230) of 30 unused SecEval MCQs per track → [evals/questions_p2.json](evals/questions_p2.json). Brain **68/90 (75.6%, Wilson 95% CI 65.8–83.3%)**, Soldier **69/90 (76.7%, CI 66.9–84.2%)**; by track: pentest 27/30 both, web 22/30 both, secrets brain 19/30 vs soldier 20/30. Combined with the original 19 security items: Brain 81/109 (74.3%), Soldier 83/109 (76.1%). Full tables → [P2 report](evals/results/p2_security/REPORT.md).
+
 > **Reproduce evaluation:** raw per-question records → [evals/results/brain.jsonl](evals/results/brain.jsonl) / [soldier.jsonl](evals/results/soldier.jsonl); Chinese report with every source id, grade reason and answer snippet → **[evals/results/REPORT.md](evals/results/REPORT.md)**; methodology → [evals/README.md](evals/README.md).
 
 ---
