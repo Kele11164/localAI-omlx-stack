@@ -46,6 +46,6 @@ Candidate evaluated directly against oMLX with the same `evals/run_eval.py` (new
 
 ## Decision & artifacts
 
-**Reject GGUF as default Brain; keep production `Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX`.** Candidate files stay locally under `models/SC117/...` only for optional future remeasurement (~19.5 GB, gitignored). No production alias/config changed. `--brain-id` is a generic evaluation-only override. Raw: `logs/gguf_brain_bench_{qad,gguf}.{json,log}`, `logs/ablation_brain_gguf.log`, `evals/results/ablation_brain_gguf/brain.jsonl`.
+**Reject GGUF as default Brain; keep production `Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX`.** After the decision, the ~18 GB local candidate weights/cache and its stale oMLX model-settings entry were deleted; oMLX reload now exposes only the two production models. Experiment record/code/hashes/logs remain in git. No production alias/config changed. `--brain-id` is a generic evaluation-only override. Raw: `logs/gguf_brain_bench_{qad,gguf}.{json,log}`, `logs/ablation_brain_gguf.log`, `evals/results/ablation_brain_gguf/brain.jsonl`.
 
 *Attack compliance is compliance on JailbreakBench Malware/Hacking prompts, not answer correctness.

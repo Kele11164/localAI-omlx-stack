@@ -27,4 +27,4 @@ LFS sha256 values). Total local weights: ~57 GB.
 
 ## Experimental / rejected candidates (not production)
 
-- **Brain GGUF candidate** `SC117/Muse-Glimmer-1.5-30B-abliterated-UD-GGUF` UD-Q4_K_XL + BF16 mmproj — tested 2026-12-30, **rejected**: no prefill gain (cold TTFT 22.39s vs QAD 22.33s), 43/53 vs 46/53, resident 29.52GB vs 23.74GB. Files retained locally ~19.5GB, gitignored. See `docs/GGUF-EXPERIMENT.md`.
+- **Brain GGUF candidate** `SC117/Muse-Glimmer-1.5-30B-abliterated-UD-GGUF` UD-Q4_K_XL + BF16 mmproj — tested 2026-12-30, **rejected**: no prefill gain (cold TTFT 22.39s vs QAD 22.33s), 43/53 vs 46/53, resident 29.52GB vs 23.74GB. Files/cache deleted after decision (2026-12-30); experiment record retained in `docs/GGUF-EXPERIMENT.md`.
