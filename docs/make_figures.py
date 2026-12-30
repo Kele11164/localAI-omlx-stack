@@ -395,6 +395,55 @@ def scatter():
     save(fig, "accuracy_vs_latency.png")
 
 
+
+# --------------------------------------------------- 9. prompt budget (opt-04)
+def prompt_budget():
+    data = json.load(open(os.path.join(HERE, "data", "prompt_budget.json"), encoding="utf-8"))
+    fig = plt.figure(figsize=(14.2, 6.4))
+    gs = fig.add_gridspec(1, 2, width_ratios=[0.92, 1.42], wspace=0.48)
+    fig.subplots_adjust(left=0.035, right=0.985, top=0.86, bottom=0.16)
+    ax1 = fig.add_subplot(gs[0, 0])
+    parts = [
+        ("System instructions", data["system_instruction_tokens"], BRAIN),
+        ("Core tools", data["core_tools_tokens"], TEAL),
+        ("Optional tools", data["optional_tools_tokens"], SOLDIER),
+        ("Skills + reminders", data["skill_and_reminder_tokens"], "#38BDF8"),
+        ("User text", data["user_greeting_tokens"], "#94A3B8"),
+    ]
+    vals = [p[1] for p in parts]; cols = [p[2] for p in parts]
+    wedges, _ = ax1.pie(vals, colors=cols, startangle=90, counterclock=False, wedgeprops=dict(width=0.36, edgecolor="white", linewidth=2))
+    ax1.text(0, 0.10, f"{data['estimated_total']/1000:.1f}K", ha="center", va="center", fontsize=30, fontweight="bold", color=INK)
+    ax1.text(0, -0.14, "est. tokens", ha="center", va="center", fontsize=10.5, color=MUTED)
+    ax1.text(0, -0.30, f"actual Splash: {data['actual_prompt_tokens_splash']:,}", ha="center", va="center", fontsize=8.6, color="#94A3B8")
+    labels = [f"{n} · {v:,} ({v/data['estimated_total']*100:.0f}%)" for n, v, _ in parts[:4]]
+    ax1.legend(wedges[:4], labels, loc="upper center", bbox_to_anchor=(0.5, 0.02), frameon=False, fontsize=9.0, ncol=1)
+    ax1.set_title("Where 17.8K estimated tokens go", fontsize=13.5, fontweight="bold", pad=16)
+
+    ax2 = fig.add_subplot(gs[0, 1])
+    groups = [(g, v) for g, v in data["groups"].items()]
+    groups.sort(key=lambda kv: kv[1]["tokens"])
+    y = np.arange(len(groups))
+    bar_cols = [TEAL if v["keep"] else SOLDIER for _, v in groups]
+    vals = [v["tokens"] for _, v in groups]
+    ax2.barh(y, vals, color=bar_cols, height=0.62, zorder=3, edgecolor="white")
+    en_labels = {"core_coding": "Core coding / search", "multi_agent": "Multi-agent", "planning_ux": "Planning / UX",
+                 "discord_mcp": "Discord MCP (plugin)", "cua": "CUA desktop (optional)", "workflow": "Workflow (optional)",
+                 "scheduling": "Scheduling (optional)", "meta_inspect": "Plugin / meta (optional)"}
+    ax2.set_yticks(y)
+    ax2.set_yticklabels([en_labels.get(g, g) for g, _ in groups], fontsize=9.2)
+    for yi, (g, v) in zip(y, groups):
+        ax2.text(v["tokens"] + 25, yi, f"{v['tokens']:,} tok  ·  {'KEEP' if v['keep'] else 'DEFER candidate'}", va="center", fontsize=8.8, color="#0F766E" if v["keep"] else "#B45309", fontweight="bold")
+    ax2.set_xlim(0, 1950)
+    ax2.set_xlabel("Estimated tokens in tool schema (tiktoken cl100k_base)", fontsize=10.2)
+    ax2.set_title("Tool budget by group  ·  optional = 5,226 tok (49% of tools)", fontsize=13.5, fontweight="bold", pad=16)
+    ax2.grid(axis="x", color=GRID, lw=1, zorder=0)
+    for sp in ["top", "right", "left"]:
+        ax2.spines[sp].set_visible(False)
+    pr = data["projected"]
+    fig.text(0.5, 0.015, f"Projection: defer optional tool schemas → {pr['lean_tools_total_est']/1000:.1f}K tokens (−{pr['lean_tools_reduction_pct']}%), cold Brain prefill ≈ {pr['cold_brain_prefill_after_lean_est_s']} s   |   + lazy skills → {pr['lean_tools_plus_lazy_skills_est']/1000:.1f}K (−{pr['max_reduction_pct']}%), ≈ {pr['cold_brain_prefill_after_max_est_s']} s", ha="center", fontsize=9.6, color="#334155", bbox=dict(boxstyle="round,pad=0.45", fc="#F8FAFC", ec="#CBD5E1"))
+    save(fig, "prompt_budget.png")
+
+
 if __name__ == "__main__":
     hero()
     architecture()
@@ -404,3 +453,4 @@ if __name__ == "__main__":
     radar()
     composition()
     scatter()
+    prompt_budget()

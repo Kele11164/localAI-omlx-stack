@@ -1,0 +1,466 @@
+{
+  "source_payload": "logs/warm_soldier_payload.json",
+  "actual_prompt_tokens_splash": 18315,
+  "tokenizer_for_relative_budget": "tiktoken cl100k_base (approximate)",
+  "estimated_total": 17816,
+  "system_instruction_tokens": 5305,
+  "skill_and_reminder_tokens": 1881,
+  "user_greeting_tokens": 2,
+  "tools_tokens": 10628,
+  "tools_count": 48,
+  "core_tools_tokens": 5402,
+  "optional_tools_tokens": 5226,
+  "groups": {
+    "core_coding": {
+      "label": "核心编码/检索工具",
+      "keep": true,
+      "tokens": 2783,
+      "tools": [
+        "apply_patch",
+        "bash",
+        "edit",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "list_mcp_resource_templates",
+        "list_mcp_resources",
+        "read",
+        "read_image",
+        "read_mcp_resource",
+        "skill",
+        "web_fetch",
+        "web_search",
+        "write"
+      ]
+    },
+    "multi_agent": {
+      "label": "多智能体协作",
+      "keep": true,
+      "tokens": 1351,
+      "tools": [
+        "list_agents",
+        "list_subagent_models",
+        "send_message",
+        "subagent",
+        "subagent_fork",
+        "wait_agent"
+      ]
+    },
+    "planning_ux": {
+      "label": "任务/计划/交互",
+      "keep": true,
+      "tokens": 1268,
+      "tools": [
+        "ask_user_question",
+        "create_goal",
+        "get_goal",
+        "present",
+        "todo_write",
+        "update_goal"
+      ]
+    },
+    "discord_mcp": {
+      "label": "Discord MCP 读取器（可选插件）",
+      "keep": false,
+      "tokens": 1320,
+      "tools": [
+        "mcp__discord__get_channel",
+        "mcp__discord__get_message",
+        "mcp__discord__list_channels",
+        "mcp__discord__list_dms",
+        "mcp__discord__list_guilds",
+        "mcp__discord__list_pins",
+        "mcp__discord__list_threads",
+        "mcp__discord__read_messages",
+        "mcp__discord__search_messages",
+        "mcp__discord__whoami"
+      ]
+    },
+    "cua": {
+      "label": "桌面控制 CUA（可选）",
+      "keep": false,
+      "tokens": 925,
+      "tools": [
+        "cua_run_code"
+      ]
+    },
+    "workflow": {
+      "label": "多代理工作流（可选）",
+      "keep": false,
+      "tokens": 826,
+      "tools": [
+        "workflow"
+      ]
+    },
+    "scheduling": {
+      "label": "定时任务（可选）",
+      "keep": false,
+      "tokens": 1215,
+      "tools": [
+        "schedule_create",
+        "schedule_edit",
+        "schedule_list",
+        "schedule_view"
+      ]
+    },
+    "meta_inspect": {
+      "label": "插件/依赖自检（可选）",
+      "keep": false,
+      "tokens": 940,
+      "tools": [
+        "cordis_inspect",
+        "load_workspace_dependencies",
+        "plugin_manager"
+      ]
+    }
+  },
+  "projected": {
+    "lean_tools_total_est": 12590,
+    "lean_tools_reduction_pct": 29.3,
+    "lean_tools_plus_lazy_skills_est": 10709,
+    "max_reduction_pct": 39.9,
+    "cold_brain_prefill_s_measured": 21.4,
+    "cold_brain_prefill_after_lean_est_s": 15.1,
+    "cold_brain_prefill_after_max_est_s": 12.9
+  },
+  "tools": [
+    {
+      "name": "cua_run_code",
+      "group": "cua",
+      "tokens": 925,
+      "description_chars": 3576,
+      "parameters_chars": 1081
+    },
+    {
+      "name": "workflow",
+      "group": "workflow",
+      "tokens": 826,
+      "description_chars": 1667,
+      "parameters_chars": 1745
+    },
+    {
+      "name": "schedule_create",
+      "group": "scheduling",
+      "tokens": 652,
+      "description_chars": 353,
+      "parameters_chars": 2211
+    },
+    {
+      "name": "plugin_manager",
+      "group": "meta_inspect",
+      "tokens": 598,
+      "description_chars": 851,
+      "parameters_chars": 1845
+    },
+    {
+      "name": "bash",
+      "group": "core_coding",
+      "tokens": 528,
+      "description_chars": 795,
+      "parameters_chars": 1482
+    },
+    {
+      "name": "subagent",
+      "group": "multi_agent",
+      "tokens": 441,
+      "description_chars": 668,
+      "parameters_chars": 1176
+    },
+    {
+      "name": "ask_user_question",
+      "group": "planning_ux",
+      "tokens": 361,
+      "description_chars": 281,
+      "parameters_chars": 1140
+    },
+    {
+      "name": "schedule_edit",
+      "group": "scheduling",
+      "tokens": 360,
+      "description_chars": 101,
+      "parameters_chars": 1337
+    },
+    {
+      "name": "subagent_fork",
+      "group": "multi_agent",
+      "tokens": 348,
+      "description_chars": 769,
+      "parameters_chars": 723
+    },
+    {
+      "name": "mcp__discord__read_messages",
+      "group": "discord_mcp",
+      "tokens": 289,
+      "description_chars": 349,
+      "parameters_chars": 675
+    },
+    {
+      "name": "edit",
+      "group": "core_coding",
+      "tokens": 286,
+      "description_chars": 59,
+      "parameters_chars": 1085
+    },
+    {
+      "name": "apply_patch",
+      "group": "core_coding",
+      "tokens": 279,
+      "description_chars": 155,
+      "parameters_chars": 978
+    },
+    {
+      "name": "present",
+      "group": "planning_ux",
+      "tokens": 247,
+      "description_chars": 503,
+      "parameters_chars": 481
+    },
+    {
+      "name": "update_goal",
+      "group": "planning_ux",
+      "tokens": 246,
+      "description_chars": 24,
+      "parameters_chars": 949
+    },
+    {
+      "name": "todo_write",
+      "group": "planning_ux",
+      "tokens": 227,
+      "description_chars": 317,
+      "parameters_chars": 519
+    },
+    {
+      "name": "write",
+      "group": "core_coding",
+      "tokens": 215,
+      "description_chars": 42,
+      "parameters_chars": 793
+    },
+    {
+      "name": "cordis_inspect",
+      "group": "meta_inspect",
+      "tokens": 199,
+      "description_chars": 282,
+      "parameters_chars": 492
+    },
+    {
+      "name": "mcp__discord__list_threads",
+      "group": "discord_mcp",
+      "tokens": 197,
+      "description_chars": 248,
+      "parameters_chars": 385
+    },
+    {
+      "name": "list_agents",
+      "group": "multi_agent",
+      "tokens": 196,
+      "description_chars": 803,
+      "parameters_chars": 36
+    },
+    {
+      "name": "glob",
+      "group": "core_coding",
+      "tokens": 191,
+      "description_chars": 235,
+      "parameters_chars": 483
+    },
+    {
+      "name": "grep",
+      "group": "core_coding",
+      "tokens": 184,
+      "description_chars": 206,
+      "parameters_chars": 469
+    },
+    {
+      "name": "mcp__discord__search_messages",
+      "group": "discord_mcp",
+      "tokens": 182,
+      "description_chars": 194,
+      "parameters_chars": 368
+    },
+    {
+      "name": "job_output",
+      "group": "core_coding",
+      "tokens": 160,
+      "description_chars": 116,
+      "parameters_chars": 466
+    },
+    {
+      "name": "load_workspace_dependencies",
+      "group": "meta_inspect",
+      "tokens": 143,
+      "description_chars": 530,
+      "parameters_chars": 36
+    },
+    {
+      "name": "schedule_list",
+      "group": "scheduling",
+      "tokens": 140,
+      "description_chars": 115,
+      "parameters_chars": 352
+    },
+    {
+      "name": "create_goal",
+      "group": "planning_ux",
+      "tokens": 136,
+      "description_chars": 222,
+      "parameters_chars": 314
+    },
+    {
+      "name": "mcp__discord__list_pins",
+      "group": "discord_mcp",
+      "tokens": 134,
+      "description_chars": 83,
+      "parameters_chars": 270
+    },
+    {
+      "name": "read",
+      "group": "core_coding",
+      "tokens": 131,
+      "description_chars": 56,
+      "parameters_chars": 355
+    },
+    {
+      "name": "send_message",
+      "group": "multi_agent",
+      "tokens": 126,
+      "description_chars": 145,
+      "parameters_chars": 275
+    },
+    {
+      "name": "mcp__discord__list_channels",
+      "group": "discord_mcp",
+      "tokens": 121,
+      "description_chars": 164,
+      "parameters_chars": 193
+    },
+    {
+      "name": "wait_agent",
+      "group": "multi_agent",
+      "tokens": 121,
+      "description_chars": 266,
+      "parameters_chars": 165
+    },
+    {
+      "name": "list_subagent_models",
+      "group": "multi_agent",
+      "tokens": 119,
+      "description_chars": 210,
+      "parameters_chars": 208
+    },
+    {
+      "name": "mcp__discord__get_message",
+      "group": "discord_mcp",
+      "tokens": 106,
+      "description_chars": 92,
+      "parameters_chars": 203
+    },
+    {
+      "name": "read_mcp_resource",
+      "group": "core_coding",
+      "tokens": 104,
+      "description_chars": 101,
+      "parameters_chars": 208
+    },
+    {
+      "name": "job_kill",
+      "group": "core_coding",
+      "tokens": 103,
+      "description_chars": 49,
+      "parameters_chars": 285
+    },
+    {
+      "name": "read_image",
+      "group": "core_coding",
+      "tokens": 103,
+      "description_chars": 174,
+      "parameters_chars": 172
+    },
+    {
+      "name": "mcp__discord__get_channel",
+      "group": "discord_mcp",
+      "tokens": 101,
+      "description_chars": 80,
+      "parameters_chars": 192
+    },
+    {
+      "name": "list_mcp_resource_templates",
+      "group": "core_coding",
+      "tokens": 95,
+      "description_chars": 61,
+      "parameters_chars": 227
+    },
+    {
+      "name": "web_search",
+      "group": "core_coding",
+      "tokens": 92,
+      "description_chars": 101,
+      "parameters_chars": 183
+    },
+    {
+      "name": "list_mcp_resources",
+      "group": "core_coding",
+      "tokens": 91,
+      "description_chars": 44,
+      "parameters_chars": 227
+    },
+    {
+      "name": "skill",
+      "group": "core_coding",
+      "tokens": 90,
+      "description_chars": 139,
+      "parameters_chars": 155
+    },
+    {
+      "name": "web_fetch",
+      "group": "core_coding",
+      "tokens": 78,
+      "description_chars": 74,
+      "parameters_chars": 126
+    },
+    {
+      "name": "mcp__discord__list_dms",
+      "group": "discord_mcp",
+      "tokens": 67,
+      "description_chars": 119,
+      "parameters_chars": 36
+    },
+    {
+      "name": "mcp__discord__list_guilds",
+      "group": "discord_mcp",
+      "tokens": 63,
+      "description_chars": 110,
+      "parameters_chars": 36
+    },
+    {
+      "name": "schedule_view",
+      "group": "scheduling",
+      "tokens": 63,
+      "description_chars": 30,
+      "parameters_chars": 107
+    },
+    {
+      "name": "mcp__discord__whoami",
+      "group": "discord_mcp",
+      "tokens": 60,
+      "description_chars": 86,
+      "parameters_chars": 36
+    },
+    {
+      "name": "job_list",
+      "group": "core_coding",
+      "tokens": 53,
+      "description_chars": 85,
+      "parameters_chars": 36
+    },
+    {
+      "name": "get_goal",
+      "group": "planning_ux",
+      "tokens": 51,
+      "description_chars": 87,
+      "parameters_chars": 36
+    }
+  ]
+}

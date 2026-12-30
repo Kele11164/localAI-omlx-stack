@@ -110,6 +110,14 @@ The two interactive sessions were **not decode-bound**. DSH desktop sends a ~18.
 | 🪖 Soldier greeting · cold switch from Brain | 25.0 s | **8.18 s** | ×3.1 |
 | 🪖 Soldier greeting · resident, warm prefix | — | **0.39 s** | — |
 
+### 🔎 Prompt budget audit · why “lean” must not cut behavioural constraints
+
+<p align="center">
+  <img src="docs/images/prompt_budget.png" alt="Prompt token budget by component and tool group" width="100%">
+</p>
+
+Measured on the real 18,315-token Soldier DSH request: **System instructions 5,305 tokens (30%) stay untouched**; optional plugin tool schemas (Discord MCP, CUA, workflow, schedules, plugin/meta inspection) are **5,226 tokens (49% of all tool schemas)**. Deferring only those optional schemas cuts the estimated prompt budget **29.3%** and cold Brain prefill from 21.4 s to about **15.1 s** while keeping every coding, multi-agent, planning and interaction tool. Lazy-loading the 1,881-token skill catalog could reach **−39.9% / ~12.9 s**, but requires a regression run first. Full breakdown → [docs/PROMPT-BUDGET.md](docs/PROMPT-BUDGET.md).
+
 ---
 
 ## 🚀 Concurrency & throughput scaling
