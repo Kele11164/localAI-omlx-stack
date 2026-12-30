@@ -39,7 +39,7 @@ from contextlib import asynccontextmanager
 import httpx
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
-from agent_safe import apply_agent_safe, SAFE_MODE, LAB_MODE
+from agent_safe import apply_agent_safe, SAFE_MODE, LAB_MODE, agent_safe_enabled
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 LOG = logging.getLogger("omlx-gateway")
@@ -640,8 +640,13 @@ async def _handle(request: Request, path: str) -> Response:
     requested_name = requested.strip().lower() if isinstance(requested, str) else ""
     auto_requested = requested_name in AUTO_REASON_ALIASES
     payload, escalated, auto_hit = apply_auto_reasoning(payload, requested, auto_effort)
-    requested_mode = request.headers.get("x-omlx-mode", LAB_MODE).strip().lower()
-    mode = SAFE_MODE if requested_mode in ("agent-safe", "safe", "agent_safe") else LAB_MODE
+    requested_mode = request.headers.get("x-omlx-mode", "").strip().lower()
+    if agent_safe_enabled():
+        # switch ON (repo default): safe unless the client explicitly opts out for lab work
+        mode = LAB_MODE if requested_mode in ("lab-unrestricted", "lab", "unrestricted", "off") else SAFE_MODE
+    else:
+        # switch OFF (this local workspace's default): completely unfiltered
+        mode = LAB_MODE
     safe_info = None
     if mode == SAFE_MODE:
         payload, safe_info = apply_agent_safe(payload)
@@ -855,6 +860,7 @@ async def gateway_status() -> Response:
         "soldier_model": SOLDIER_ID,
         "max_context": MAX_CONTEXT,
         "uptime_seconds": round(time.time() - STARTED_AT, 1),
+        "agent_safe_enabled": agent_safe_enabled(),
         **SCHED.snapshot(),
         "observability": OBS.snapshot(),
     })

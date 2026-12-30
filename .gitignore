@@ -29,3 +29,7 @@ artex/
 
 # matplotlib cache
 .mplconfig/
+
+# local runtime switch state
+logs/agent_safe_state.json
+logs/agent_safe_state.json.tmp

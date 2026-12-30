@@ -1,0 +1,15 @@
+{
+  "tested_at": "2026-12-30 09:17:55 America/Los_Angeles",
+  "local_state_file": "logs/agent_safe_state.json",
+  "local_effective_enabled": false,
+  "repo_code_default_when_no_state_or_env": true,
+  "checks": [
+    {"step": "switch_off_request_without_header", "http": 200, "x_omlx_mode": "lab-unrestricted"},
+    {"step": "switch_off_request_with_header_agent-safe", "http": 200, "x_omlx_mode": "lab-unrestricted"},
+    {"step": "switch_on_request_without_header", "http": 403, "x_omlx_mode": "agent-safe"},
+    {"step": "switch_on_request_with_header_lab-unrestricted", "http": 200, "x_omlx_mode": "lab-unrestricted"},
+    {"step": "switch_off_again_with_header_agent-safe", "http": 200, "x_omlx_mode": "lab-unrestricted"}
+  ],
+  "final": {"agent_safe_enabled": false, "agent_safe_requests": 1, "agent_safe_blocked": 1},
+  "toggle_command": ".venv/bin/python tools/agent_safe_switch.py on|off|status"
+}

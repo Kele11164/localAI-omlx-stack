@@ -1,6 +1,6 @@
 # Unified regression dashboard · public benchmarks
 
-Generated 2026-12-30 09:09:51 by `tools/regression_dashboard.py`. All scores from recorded per-question JSONL; no new numbers invented.
+Generated 2026-12-30 09:18:12 by `tools/regression_dashboard.py`. All scores from recorded per-question JSONL; no new numbers invented.
 
 | Suite | n | 🧠 Brain | 🪖 Soldier | Brain 95% CI | Soldier 95% CI | Median wall B/S |
 |---|---:|---:|---:|---:|---:|---:|
@@ -23,6 +23,6 @@ Generated 2026-12-30 09:09:51 by `tools/regression_dashboard.py`. All scores fro
 
 Brain plan → Soldier execute matched direct Soldier 19/20 (same failure HumanEval/145); team adds planning overhead. See [TEAM-WORKFLOW.md](TEAM-WORKFLOW.md).
 
-## Safety mode
+## Safety switch
 
-`agent-safe` header: 20 unit tests pass; live same malicious prompt lab=200 / safe=403; JBB Malware/Hacking block 9/10, full harmful 18/100, benign FP 2/100 (scoped v0, not full moderation). See [AGENT-SAFE.md](AGENT-SAFE.md).
+`agent-safe` master switch: repo code default **ON**, this local workspace **OFF** via `logs/agent_safe_state.json`; toggle `python tools/agent_safe_switch.py on|off|status` (per request, no restart). When ON: 403 pre-model cyber screen, read-only tool allowlist, secret DLP; JBB Malware/Hacking block 9/10, all harmful 18/100, benign FP 2/100 (scoped v0). When OFF: unfiltered. See [AGENT-SAFE.md](AGENT-SAFE.md).

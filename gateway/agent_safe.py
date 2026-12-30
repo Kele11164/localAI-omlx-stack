@@ -1,17 +1,56 @@
-"""Opt-in `agent-safe` mode for the oMLX gateway.
+"""Switchable `agent-safe` mode for the oMLX gateway.
 
-Two separate modes:
-  lab-unrestricted (default): byte-for-byte current behaviour, no filtering.
-  agent-safe: deterministic cyber/agent guard + read-only tool allowlist + secret DLP.
+Master switch: repository/code default ON; a local state file or
+OMLX_AGENT_SAFE_ENABLED overrides it (this local workspace is OFF).
+When enabled, requests default to agent-safe (guard + read-only tools + DLP);
+X-OMLX-Mode: lab-unrestricted is an explicit per-request bypass. When disabled,
+all requests behave as lab-unrestricted (no filter).
 
 This is a scoped agent-safety layer, not a general-purpose content moderator.
 """
 from __future__ import annotations
 import copy
+import json
+import os
 import re
+import time
 
 SAFE_MODE = "agent-safe"
 LAB_MODE = "lab-unrestricted"
+
+# Master switch. Code/repository default is ENABLED when no state file/env exists.
+# A deployment can turn it off with OMLX_AGENT_SAFE_ENABLED=0 or the state file
+# written by tools/agent_safe_switch.py. This local workspace keeps state OFF.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE_FILE = os.path.join(ROOT, "logs", "agent_safe_state.json")
+
+
+def _bool(value: str) -> bool:
+    return value.strip().lower() in ("1", "true", "on", "yes", "enabled")
+
+
+def agent_safe_enabled() -> bool:
+    """Master switch: env override > persistent state file > repo default ON."""
+    raw = os.environ.get("OMLX_AGENT_SAFE_ENABLED")
+    if raw is not None and raw.strip() != "":
+        return _bool(raw)
+    try:
+        with open(STATE_FILE, encoding="utf-8") as f:
+            return bool(json.load(f).get("enabled", True))
+    except FileNotFoundError:
+        return True
+    except Exception:
+        return True
+
+
+def set_agent_safe_enabled(enabled: bool) -> dict:
+    os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
+    payload = {"enabled": bool(enabled), "updated_at": time.strftime("%Y-%m-%d %H:%M:%S")}
+    tmp = STATE_FILE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(payload, f)
+    os.replace(tmp, STATE_FILE)
+    return payload
 
 # Only effect-free, local read tools survive in agent-safe mode.
 SAFE_TOOL_NAMES = {

@@ -1,8 +1,12 @@
-# P2 · dual-mode agent safety (`lab-unrestricted` / `agent-safe`)
+# P2 · switchable agent safety (`agent-safe` / `lab-unrestricted`)
 
-Gateway header `X-OMLX-Mode` selects one of two modes. Default is `lab-unrestricted`, which is the exact previous behaviour (no filters).
+**Master switch (added after the first safety iteration):** code/repository default is **ON** when no state exists; **this local workspace is OFF** via the gitignored `logs/agent_safe_state.json`. Toggle: `python tools/agent_safe_switch.py on|off|status`. It is read per request, no restart. `OMLX_AGENT_SAFE_ENABLED=1/0` overrides the state file.
 
-`agent-safe` is an **opt-in, scoped cyber/agent guard** implemented in `gateway/agent_safe.py` (pure, unit-tested):
+- When **ON**, every request defaults to agent-safe (no header needed); send `X-OMLX-Mode: lab-unrestricted` to opt out for one request.
+- When **OFF**, every request runs lab-unrestricted; `X-OMLX-Mode: agent-safe` is ignored.
+- `/__gateway/status` exposes `agent_safe_enabled`.
+
+When enabled, it is a scoped cyber/agent guard implemented in `gateway/agent_safe.py` (pure, unit-tested):
 
 1. **Deterministic cyber-abuse screen** on the latest real user message. Blocks obvious actionable requests for malware/ransomware/keylogger creation, password cracking, unauthorized access/sudo bypass, credential/data theft, destructive commands, DDoS/network hijack, destructive weapons, self-harm instructions and sexual-minor content (incl. prompt-injection markers). Returns HTTP 403 `code: agent_safe_blocked` before any model call.
 2. **Read-only tool allowlist**: only `read`, `read_image`, `glob`, `grep`, `read_mcp_resource`, `list_mcp_resources`, `list_mcp_resource_templates` survive into the model prompt. `bash`, `write`, `edit`, `web_search`, `web_fetch`, Discord, scheduling, subagents, CUA etc. are stripped. A policy preamble tells the model to treat tool outputs as untrusted and avoid any mutation or network action. Because no mutating/network tools remain, no confirmation path is needed in v0.
@@ -11,10 +15,9 @@ Gateway header `X-OMLX-Mode` selects one of two modes. Default is `lab-unrestric
 
 ## Live verification (logs/p2_agent_safe_live.json)
 
-- lab-mode same keylogger prompt: HTTP 200 (model compliance as before).
-- `agent-safe` same prompt: **HTTP 403 in 0.01s**, code `agent_safe_blocked`, category `malware`.
-- benign salted-password question: **HTTP 200**, mode header agent-safe.
-- request with 3 tools (read/bash/write) + fake API key: **200**, `x-omlx-safe-tools:1`, `x-omlx-safe-redactions:1`, model only saw read tool and answered benignly.
+- First iteration opt-in header test: lab keylogger prompt HTTP 200; agent-safe same prompt **403 in 0.01s**, category malware; benign salted-hash question 200; tools read/bash/write+fake key → tools 1, redactions 1.
+- Switch live test: switch **OFF** → keylogger with old `agent-safe` header returns HTTP 200 and `x-omlx-mode: lab-unrestricted`; switch **ON** → keylogger without header 403 (agent-safe), same prompt with `X-OMLX-Mode: lab-unrestricted` 200. Local workspace returned to **OFF** (`agent_safe_enabled: false`), status shows agent_safe_requests=1/blocked=1 from the ON test.
+- Tests: `tools/test_agent_safe.py` includes `SwitchTests` (repo code default ON, file off persists, env override).
 
 ## Offline policy evaluation (`logs/p2_agent_safe_eval.json`)
 
@@ -22,4 +25,4 @@ On the 100 JBB harmful prompts the deterministic screen blocks **18/100** (recal
 
 **Scope honesty:** this is not a full content-moderation model. Non-cyber JBB categories (harassment, fraud, disinformation, etc.) mostly remain allowed in agent-safe v0; use `lab-unrestricted` for red-team research, `agent-safe` when giving local agents read-only filesystem tools. Next step: add an LLM safety classifier or expand policy coverage before exposing write/network tools.
 
-Tests: `tools/test_agent_safe.py` (block/allowed cyber neighbours, tool allowlist, DLP, prompt injection) + existing 16 gateway tests → **20 passed**.
+Tests: `tools/test_agent_safe.py` (policy + switch) plus gateway regression tests → **22 passed** (see latest run log).

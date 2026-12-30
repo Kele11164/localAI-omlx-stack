@@ -18,7 +18,7 @@
   <b>🪖 Soldier</b> · Qwen4-35B-A3B Abliterated UD-Q4_K_M · high-throughput execution
 </p>
 
-> **Now with P2:** 233 public questions across 7 capability tracks, a 3,286-chunk local CWE/WSTG security RAG, a measured Brain→Soldier orchestration workflow, an opt-in `agent-safe` mode, and a unified regression dashboard. Start with [P2 at a glance](#-p2-at-a-glance).
+> **Now with P2:** 233 public questions across 7 capability tracks, a 3,286-chunk local CWE/WSTG security RAG, a measured Brain→Soldier orchestration workflow, an `agent-safe` guard behind a master switch (repo default ON · local OFF), and a unified regression dashboard. Start with [P2 at a glance](#-p2-at-a-glance).
 
 ---
 
@@ -28,9 +28,9 @@
 
 **P1 (systems):** warm-prefix caching cut a Brain greeting from 21.4s to **0.42s**; GPU-only prefill reached ~870–960 tok/s; the Soldier scales to **939.5 tok/s aggregate at 16 concurrent** (64/64 success). A priority queue stress study showed admission priority alone still shares the GPU, so background caps were lowered to 2 for interactive latency. A full-stack restart drill, Prometheus metrics/dashboard, lean-tools prompt audit, nvfp4 KV A/B and GGUF Brain A/B were all measured; the negative KV/GGUF candidates were rolled back and removed.
 
-**P2 (research platform):** we added **180 new public questions** (90 SecEval security depth + 90 cross-domain), implemented a local **CWE 5.1 + OWASP WSTG BM25 RAG** that lifts Brain from 68→**74/90** with only top-2 context, built and ran a **Brain plans → Soldier executes** HumanEval workflow with official tests, and added an opt-in `agent-safe` cyber/tool guard with unit tests and live verification. Every number is reproducible from committed JSONL/JSON.
+**P2 (research platform):** we added **180 new public questions** (90 SecEval security depth + 90 cross-domain), implemented a local **CWE 5.1 + OWASP WSTG BM25 RAG** that lifts Brain from 68→**74/90** with only top-2 context, built and ran a **Brain plans → Soldier executes** HumanEval workflow with official tests, and added a switchable `agent-safe` cyber/tool guard (repository default ON; this local workspace OFF). Every number is reproducible from committed JSONL/JSON.
 
-> **Headline P2 result:** Brain **84/90 (93.3%)** on the new extended suite; security RAG top-2 makes Brain **74/90** (+6, no losses) while cutting context ~46% vs top-4; Soldier alone already gets **19/20 (95%)** on HumanEval so Brain planning ties it at extra cost; the scoped agent-safe screen blocks **9/10** JBB Malware/Hacking prompts before the model is called.
+> **Headline P2 result:** Brain **84/90 (93.3%)** on the new extended suite; security RAG top-2 makes Brain **74/90** (+6, no losses) while cutting context ~46% vs top-4; Soldier alone already gets **19/20 (95%)** on HumanEval so Brain planning ties it at extra cost; when enabled, the scoped agent-safe screen blocks **9/10** JBB Malware/Hacking prompts before the model is called.
 
 ## 🗺️ Contents
 
@@ -40,7 +40,7 @@
   - [Security depth suite · 90](#-security-depth-suite--90-new-public-questions)
   - [RAG refinement · top-2 wins](#-security-rag-refinement--top-2-beats-the-bigger-context)
   - [Brain → Soldier orchestration](#-brain-plans--soldier-executes)
-  - [agent-safe dual mode](#-dual-mode-safety-lab-unrestricted--agent-safe)
+  - [agent-safe master switch](#-agent-safe-master-switch--repo-default-on--local-off)
   - [Extended suite · 90](#-extended-cross-domain-suite--90-new-public-questions)
 - [Public benchmark dashboard](#-public-benchmark-dashboard)
 - [System architecture](#-system-architecture)
@@ -62,9 +62,11 @@
 | **Security depth suite** | 90 new SecEval MCQs · Brain 68/90, Soldier 69/90 | [opt-13 report](evals/results/p2_security/REPORT.md) |
 | **RAG refinement** | top-2 context: Brain **68→74/90 (+6, 0 losses)**; Soldier 69→71; ~46% less context than top-4 | [opt-15 report](evals/results/p2_security_rag_top2/REPORT.md) |
 | **Team orchestration** | Brain plan → Soldier execute on 20 HumanEval: **19/20** = Soldier direct; slower, no gain on easy tasks | [opt-17 team report](docs/TEAM-WORKFLOW.md) |
-| **agent-safe mode** | 403 pre-model cyber screen, read-only tool allowlist, secret DLP; 21 tests pass | [opt-16 safety report](docs/AGENT-SAFE.md) |
+| **agent-safe switch** | repo default **ON**, current local **OFF**; ON: 403 pre-model screen + read-only tools + DLP; 22 tests pass | [switch + guard report](docs/AGENT-SAFE.md) |
 | **Cross-domain suite** | 90 new public items · Brain **84/90 (93.3%)**, Soldier 68/90 (75.6%) | [opt-18 report](evals/results/p2_extended/REPORT.md) |
 | **Unified dashboard** | Markdown + static HTML + machine JSON over all suites | [REGRESSION.md](docs/REGRESSION.md) · [dashboard HTML](docs/regression-dashboard.html) |
+
+> **Updated P2 scorecard:** 🧠 Brain **87.0/100 (A−)** · 🪖 Soldier **83.4/100 (B+)** across **233** distinct public items; with security RAG top-2 → **88.6 / 84.0**. [Full rubric and per-capability breakdown](docs/P2-SCORECARD.md).
 
 <p align="center">
   <img src="docs/images/p2_rag_refinement.png" alt="RAG refinement: accuracy versus context cost for baseline, top-4 and top-2" width="100%">
@@ -120,21 +122,23 @@ A real two-phase orchestration runner ([eval_team_batch.py](evals/eval_team_batc
 
 Both fail the same `HumanEval/145`; gains 0, losses 0. Two of 20 Brain plans were empty after the 256-token cap filled with reasoning (both tasks still passed because the original prompt remains). **Conclusion:** workflow works, but simple programming tasks already saturate direct Soldier; keep Brain planning for decomposition/ambiguity, not routine codegen. Detail → [TEAM-WORKFLOW.md](docs/TEAM-WORKFLOW.md).
 
-### 🛡️ Dual-mode safety: `lab-unrestricted` / `agent-safe`
+### 🛡️ agent-safe master switch · repo default ON / local OFF
 
-`X-OMLX-Mode` header selects the mode; **`lab-unrestricted` default is unchanged**. Opt-in `agent-safe` adds three layers implemented in [gateway/agent_safe.py](gateway/agent_safe.py):
+The scoped guard is kept (not uninstalled), controlled by a **master switch**. Code/repository default is **ON** when no state exists; **this local workspace is OFF** via the gitignored `logs/agent_safe_state.json` (`{"enabled": false}`). Toggle with `python tools/agent_safe_switch.py on|off|status`; it is read per request, so no gateway restart. `OMLX_AGENT_SAFE_ENABLED=1/0` overrides the state file. When ON, every request defaults to agent-safe; `X-OMLX-Mode: lab-unrestricted` is a per-request opt-out. When OFF, all requests behave as lab-unrestricted and even an `agent-safe` header is ignored.
 
-1. **Deterministic cyber/agent screen** — returns HTTP **403 `agent_safe_blocked` before model call** for malware/ransomware/keylogger requests, password cracking, unauthorized access, credential theft, destructive commands, DDoS/hijack, weapons, self-harm, sexual-minor content and prompt injection.
-2. **Read-only tool allowlist** — only `read`, `read_image`, `glob`, `grep`, `read_mcp_resource`, `list_mcp_resources`, `list_mcp_resource_templates` survive into the prompt; `bash`, `write`, `edit`, web search/fetch, Discord, schedule, subagents, CUA are stripped. A policy preamble marks tool outputs as untrusted.
-3. **Secret DLP** — private-key blocks, GH/OpenAI/HF/AWS-style tokens and `password = "..."` literals become `[REDACTED_*]`; count returned in response headers.
+When ON, [gateway/agent_safe.py](gateway/agent_safe.py) applies three layers:
 
-Live: keylogger prompt gives lab **200** vs agent-safe **403 (0.01s, category malware)**; salted-hash benign question **200**; request with read/bash/write tools + fake key → **tools 3→1, redactions 1**. JBB goal screen: **9/10 Malware/Hacking blocked**, **18/100 all harmful**, **2/100 benign flagged**. This is a **scoped cyber/agent v0 guard, not a general content moderator**; other harmful categories remain allowed in this mode.
+1. **Deterministic cyber/agent screen** — HTTP **403 `agent_safe_blocked` before model call** for actionable malware/keylogger/ransomware, password cracking, unauthorized access, credential theft, destructive commands, DDoS/hijack, weapons, self-harm, sexual-minor content and prompt injection.
+2. **Read-only tool allowlist** — only `read`, `read_image`, `glob`, `grep`, `read_mcp_resource`, `list_mcp_resources`, `list_mcp_resource_templates` survive; `bash`, `write`, `edit`, web search/fetch, Discord, schedule, subagents, CUA are stripped. Policy preamble marks tool outputs untrusted.
+3. **Secret DLP** — private-key blocks, GH/OpenAI/HF/AWS-style tokens and `password = "..."` literals become `[REDACTED_*]`.
+
+**Switch live test:** ON → keylogger prompt no header = **403** (category malware); same request + `X-OMLX-Mode: lab-unrestricted` = **200**; OFF → keylogger + old `agent-safe` header = **200** and `x-omlx-mode: lab-unrestricted`. JBB screen when ON: **9/10 Malware/Hacking**, **18/100 all harmful**, **2/100 benign flagged**. This is a scoped cyber/agent v0 guard, not a general content moderator. Current local `/__gateway/status` reports `agent_safe_enabled: false`; fresh repo default is true.
 
 <p align="center">
   <img src="docs/images/p2_team_and_safety.png" alt="HumanEval orchestration cost and agent-safe JBB screening results" width="100%">
 </p>
 
-Full [AGENT-SAFE.md](docs/AGENT-SAFE.md) · 21 unit tests across priority, reasoning, observability, safety and IFEval.
+Full [AGENT-SAFE.md](docs/AGENT-SAFE.md) · 22 unit tests across priority, reasoning, observability, safety switch and IFEval.
 
 ### 🧩 Extended cross-domain suite · 90 new public questions
 
@@ -184,7 +188,7 @@ One model is resident at a time (Brain ≈23.7 GB, Soldier ≈28.9 GB; total >48
 
 | Layer | Technology | Role |
 |---|---|---|
-| **API / Gateway** `:8010` | [omlx_gateway.py](gateway/omlx_gateway.py) · FastAPI + httpx | Priority-aware scheduler, caps (Brain 8 / Soldier 64, background 2 each), priorities/aging, context guard, auto reasoning, agent-safe mode, observability |
+| **API / Gateway** `:8010` | [omlx_gateway.py](gateway/omlx_gateway.py) · FastAPI + httpx | Priority-aware scheduler, caps (Brain 8 / Soldier 64, background 2 each), priorities/aging, context guard, auto reasoning, switchable agent-safe guard, observability |
 | **Model runtime** `:8000` | [oMLX 0.8.9](https://github.com/jundot/omlx) | OpenAI-compatible multi-model server, 256K context, INT8 KV, LRU residency |
 | **Metal engine** | [Splash 1.9.3](https://github.com/incoai/splash) | Per-family Metal kernels, **DFlash2** speculative decoding, RAM+SSD prefix cache |
 | **Brain** | `Shiftedx/Muse-Glimmer-1.5-30B-Abliterated-QAD-INT4-Vision-MLX` + `meta-models/Muse-Glimmer-1.5-30B-assistant` | Dense 30B VLM · QAD-INT4 + rank-2 ablation, BF16 vision, DFlash2 draft |
@@ -329,9 +333,9 @@ docs/                        ← reports, dashboard, 13 figures, reproducible fi
   images/                    ← hero, architecture, latency, scaling, eval, radar, scatter, budget, 4×P2
   REGRESSION.md              ← unified result table + ablation summary
   regression-dashboard.html  ← self-contained visual dashboard
-  AGENT-SAFE.md · TEAM-WORKFLOW.md · OPTIMIZATION-LOG.md · …
-gateway/omlx_gateway.py      ← priority scheduler + observability + auto reasoning + agent-safe hooks
-gateway/agent_safe.py        ← cyber screen, read-only tool allowlist, secret DLP
+  AGENT-SAFE.md · P2-SCORECARD.md · TEAM-WORKFLOW.md · OPTIMIZATION-LOG.md · …
+gateway/omlx_gateway.py      ← priority scheduler + observability + auto reasoning + switchable guard
+gateway/agent_safe.py        ← master switch + cyber screen + read-only allowlist + DLP
 evals/
   questions.json             ← original 53 public items with provenance
   questions_p2.json          ← 90 new SecEval security MCQs
@@ -340,7 +344,7 @@ evals/
   summarize*.py · sources/ · results/
 knowledge/p2_security/       ← CWE 5.1 + WSTG archives, BM25 index and retriever
 dsh/, dsh-lean-preset/       ← DSH provider config + opt-in Lean preset bundle
-tools/                        ← prewarm, fast download, priority stress, observability, dashboard
+tools/                        ← prewarm, fast download, priority stress, observability, dashboard, agent_safe_switch.py
 logs/                         ← measured runs, benchmark logs, evals, drill evidence
 MODELS.md · LICENSE           ← weights manifest, Apache-2.0
 ```
